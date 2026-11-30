@@ -1,0 +1,19 @@
+# 允許所有搜尋引擎與 AI 爬蟲索引公開內容，但排除知識專區的文章範本頁
+User-agent: *
+Allow: /
+Disallow: /life/knowledge/_template.html
+
+# 明確歡迎主流 AI 搜尋與研究爬蟲抓取公開教學與作品集
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sunpochin.github.io/sitemap.xml

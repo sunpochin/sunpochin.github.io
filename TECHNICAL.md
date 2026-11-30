@@ -321,7 +321,47 @@ life/
 | **採用極高飽和度亮白 (#ffffff) 作為整個 Body 背景** | 大面積純白缺乏空間層次感，且在 OLED/高亮度螢幕上容易產生刺眼眩光。改用 `#f8fafc` 暖灰畫布搭配 `#ffffff` 卡片能營造兼具層次與護眼的現代感。 |
 | **首頁改淺色但 `/work/` 仍保留黑色電競風** | 破壞全站品牌統一性，使求職面試官在首頁與工程作品頁跳轉時感受割裂。統一為 Clean Editorial Slate 能一以貫之地展現設計敏銳度與專業水準。 |
 
+---
+
+## 12. SEO / GEO 基礎建設與知識專區範本化 (SEO, AI Search & Knowledge Authoring)
+
+### 12.1 決策背景與架構目標
+為提升原創雙人舞與拉丁音樂知識專區（`/life/knowledge/`）在 Google 搜尋（SEO）與 AI 搜尋引擎（GEO，如 ChatGPT、Perplexity、Gemini）的可見度與引用準確度，同時降低後續新增文章的門檻，本次新增以下基礎建設：
+1. **全站爬蟲與索引導引**：
+   - `robots.txt`：明確允許搜尋引擎與主流 AI 爬蟲（`GPTBot`、`PerplexityBot`、`ClaudeBot`、`Google-Extended`）抓取公開內容，並排除範本頁 `/life/knowledge/_template.html`。
+   - `sitemap.xml`：列出全站 10 個公開頁面之標準網址與優先權重。
+   - `llms.txt`：依 `llmstxt.org` 規範提供簡潔的 Markdown 網站導覽，協助 LLM 快速定位知識庫文章與工程作品集。
+2. **結構化資料與標準網址 (`JSON-LD` & `canonical`)**：
+   - 於 `life/knowledge/index.html`（`CollectionPage`）與既有文章（`Article`）補齊 `<link rel="canonical">` 與 `application/ld+json`。
+3. **文章範本 (`life/knowledge/_template.html`)**：
+   - 預先內建全站麵包屑、Clean Editorial Slate 樣式表、Open Graph、JSON-LD 與問答式標題結構，並加上 `noindex, nofollow` 防止範本頁本身被索引。
+4. **`/life/` 入口頁順序調整**：
+   - 依使用者指示將「💡 雙人舞與拉丁音樂知識專區 (Knowledge Sharing)」置頂於 `/life/index.html` 連結清單最上方。
+
+### 12.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **導入 Jekyll / Hugo / Astro 等靜態網站生成器 (SSG)** | 現有網站為零建置依賴（Zero-build）純靜態 HTML/CSS，直接在 GitHub Pages 部署最穩定且無套件維護成本；導入 SSG 會增加目錄結構與 CI 建置複雜度。透過 `_template.html` 範本搭配 AI 輔助將草稿轉為 HTML，即可兼顧快速發文與零依賴優勢。 |
+| **將原創舞蹈教學主文章放在 GitBook** | GitBook 無法自由注入 `JSON-LD` 與客製化 `<head>` 標籤，且免費平台殼層雜訊較多；將主文章保留於 GitHub Pages 可兼顧 Git 版本保存、SEO 與 AI 爬蟲擷取效果。 |
 
 
 
 
+
+
+
+## 12. 知識專區 SEO / AI 搜尋強化與文章範本架構 (SEO, GEO & Knowledge Template)
+
+### 12.1 決策背景與動機 (Context & Rationale)
+為了讓原創雙人舞與拉丁音樂教學文章（如 Salsa Conga 拍點辨識、Bachata Mambo 拆解等）更容易被 Google 搜尋引擎與 AI 搜尋服務（ChatGPT、Perplexity、Gemini、Claude）正確收錄與引用，並降低日後新增文章的維護門檻，進行本次基礎設施與入口排序優化：
+1. **搜尋與 AI 索引基礎建設**：全站補齊 `robots.txt`、`sitemap.xml` 與 `llms.txt`，並在 `/life/knowledge/` 總覽與各篇文章頁面加入 `<link rel="canonical">` 與 Schema.org `JSON-LD`（`CollectionPage` / `Article`）。
+2. **文章範本化 (`life/knowledge/_template.html`)**：提供預先接好 CSS、麵包屑、Open Graph、Canonical 與 `JSON-LD` 的 HTML 範本，同時以 `noindex, nofollow` 與 `robots.txt` 避免範本本身被搜尋引擎索引。
+3. **`/life/` 入口置頂調整**：依使用者指示將「雙人舞與拉丁音樂知識專區 (Knowledge Sharing)」卡片移至 `/life/index.html` 清單最上方，讓訪客第一眼即可進入原創知識庫。
+
+### 12.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **導入 Hugo / Jekyll / VitePress 等靜態網站生成器** | 目前知識庫屬於輕量、精緻排版且常內嵌客製化互動表格與影音時間軸的純靜態 HTML 頁面；引入建置工具鏈會增加部署複雜度與維護成本，不如保留純靜態 HTML 搭配 `_template.html` 與 AI 協作產出文章來得直接可靠。 |
+| **將原創舞蹈教學主文放於 GitBook 平台** | GitBook 免費子網域客製化技術性 SEO（如 `JSON-LD`、`llms.txt`）受限，且本專案已於 GitHub Pages 建立主題相符的 `/life/knowledge/` 專區，放於自家網域更能累積主題權威性並由 Git 完整保存。 |
