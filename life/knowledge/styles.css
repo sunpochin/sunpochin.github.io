@@ -279,6 +279,13 @@
   gap: 0.4rem;
 }
 
+/* Vercount 顯示容器時會將外層設為 inline，內層維持 inline-flex 以確保圖示與文字垂直置中對齊 */
+.article-meta-item-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 /* 長文主體內文排版 (Prose) */
 .article-body {
   font-size: 1.0625rem;
