@@ -1,0 +1,318 @@
+<!--
+  檔案用途：雙人舞與音樂知識分享專區 - 第四篇：從 2-3 Clave 到 Son Timing 切換，拆解《Toda Una Vida》的拍子秘密
+  所在層：sunpochin.github.io/life/knowledge/salsa-clave-son-timing.html
+  設計決策說明：
+  1. 承接第一篇 Conga 抓拍指南，延續「用特定歌曲反向分析腦中如何聽懂拍子」的實戰寫法，介紹 2-3 Clave 與 Son Timing。
+  2. 保留作者原創語氣、DJ V (@djv.mambo) 教學 Reels、Salsa Beat Machine 練耳法與《Toda Una Vida》精確秒數切換與聽力挑戰。
+  3. 依憲法保持謙遜，作者欄位與內文皆不自稱「DJ」，統一以「播歌者」或「社交舞者」自稱；並內建完整 SEO / JSON-LD 與 Vercount 計數器。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salsa 音樂性實戰：從 2-3 Clave 到 Son Timing 切換，拆解《Toda Una Vida》的拍子秘密 | SunPoChin 知識分享</title>
+  <meta name="description" content="承接 Conga 抓拍筆記！以 Leoni Torres《Toda Una Vida》反向拆解 Salsa 舞者腦中如何聽懂拍子：認識 2-3 Clave 兩根木棒的節奏，並解析從 Son Timing (8,2,3,4,6,7) 切換到 Salsa Basic 的精確秒數。">
+  <meta name="keywords" content="Salsa, Clave, 2-3 Clave, Son Timing, Leoni Torres, Toda Una Vida, Salsa Beat Machine, 雙人舞, 拉丁音樂, 舞者音樂性, 孫柏青, Pachinko">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <!-- Open Graph 社群卡片設定 -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sunpochin.github.io/life/knowledge/salsa-clave-son-timing.html">
+  <meta property="og:title" content="Salsa 音樂性實戰：從 2-3 Clave 到 Son Timing 切換，拆解《Toda Una Vida》">
+  <meta property="og:description" content="用一首「我知道拍子的 Salsa 歌曲」反向分析！帶你認識 2-3 Clave、Salsa Beat Machine 練耳法，以及 1:39 與 1:53 的 Son Timing 切換實戰。">
+
+  <!-- 指定標準網址與 Article 結構化資料，提升 Google 與 AI 搜尋引用率 -->
+  <link rel="canonical" href="https://sunpochin.github.io/life/knowledge/salsa-clave-son-timing.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Salsa 音樂性實戰：從 2-3 Clave 到 Son Timing 切換，拆解《Toda Una Vida》的拍子秘密",
+    "description": "以 Leoni Torres《Toda Una Vida》為例反向分析 Salsa 拍子：認識 2-3 Clave（2, 3, 5, 6 and, 8）與 Son Timing（8, 2, 3, 4, 6, 7），並標註歌曲中 Mambo 與 Son 切換的精確秒數。",
+    "url": "https://sunpochin.github.io/life/knowledge/salsa-clave-son-timing.html",
+    "inLanguage": "zh-TW",
+    "datePublished": "2026-12-02T00:32:00+08:00",
+    "dateModified": "2026-12-02T00:32:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "孫柏青 SunPoChin (Pachinko)",
+      "url": "https://sunpochin.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "孫柏青 SunPoChin (Pachinko)"
+    }
+  }
+  </script>
+
+  <!-- 向量 SVG 門牌圖示 -->
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+
+  <!-- 引入專區共用樣式表 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 門牌標頭區塊 Header -->
+  <header class="site-header" style="padding: 2.5rem 0 1.25rem;">
+    <div class="article-container">
+
+      <!-- 麵包屑導覽 -->
+      <nav class="breadcrumb-nav" aria-label="路徑導覽">
+        <a href="../../" class="breadcrumb-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          首頁
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../" class="breadcrumb-link">
+          <span aria-hidden="true">💃</span> Life 生活筆記
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="./" class="breadcrumb-link">
+          <span aria-hidden="true">💡</span> 知識分享 (Knowledge)
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">2-3 Clave 與 Son Timing</span>
+      </nav>
+
+      <!-- 文章頂部 Meta 標籤 -->
+      <div class="article-category-badge bachata-theme">
+        <span>🎶 舞者實戰筆記 · 第四篇</span>
+      </div>
+      <h1 class="article-title">Salsa 音樂性實戰：從 2-3 Clave 到 Son Timing 切換，拆解《Toda Una Vida》的拍子秘密</h1>
+
+      <div class="article-meta-row">
+        <div class="article-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <!-- 依憲法保持謙遜規範，不自稱 DJ，改以播歌者稱呼 -->
+          <span>孫柏青 Pachinko (Salsa/Bachata 播歌者 &amp; Social Dancer)</span>
+        </div>
+        <div class="article-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>閱讀時間約 5 分鐘 · 附 Clave 練耳工具與轉拍秒數</span>
+        </div>
+        <!-- 發布與最後更新時間（由 scripts/update-article-meta.py 協助維護，與 JSON-LD 同步） -->
+        <div class="article-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>發布於 <time class="article-published-time" datetime="2026-12-02T00:32:00+08:00">2026-12-02 00:32</time> · 最後更新 <time class="article-modified-time" datetime="2026-12-02T00:32:00+08:00">2026-12-02 00:32</time></span>
+        </div>
+        <!-- 單篇瀏覽數計數器（Vercount API 載入成功後才會顯示，失敗或被攔截時保持隱藏） -->
+        <div id="vercount_container_page_pv" class="article-meta-item" style="display: none;">
+          <span class="article-meta-item-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span>瀏覽 <span id="vercount_value_page_pv">—</span> 次</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主要文章內容 Main Article -->
+  <main class="main-content">
+    <div class="article-container">
+      <article class="article-body">
+
+        <!-- 導言引言框：延續上一篇反向分析的寫作脈絡 -->
+        <div class="callout-box">
+          <div class="callout-box-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            寫在前面：用一首歌反向分析腦中的拍子
+          </div>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+            這篇文章用一首「我知道拍子的 Salsa 歌曲」作為題材，反向分析「為何我腦中能夠知道這首歌的拍子」。<br>
+            不敢說是教學或是幫助，它只是眾多方法中的一種。<br>
+            上一篇講過 <a href="./salsa-conga-1-5-beat.html">Conga（用 Conga 抓第 1 拍或第 5 拍）</a>，這篇來講 <strong>Clave</strong> 與 <strong>Son Timing</strong>。
+          </p>
+        </div>
+
+        <!-- 第一段：認識 Clave -->
+        <h2>1. Clave：看見實體與聽見兩根木棒的節奏</h2>
+        <p>
+          對我來說，一個概念如果沒有一個名字、看到實體，我的腦子就很難記住它。<br>
+          <strong>Clave</strong> 是兩根木棒，用來互相敲出「噠、噠、噠、噠、噠」的聲音。
+        </p>
+        <p>
+          首先我們來看看博學的 <strong>DJ V</strong> 介紹 Clave 是長怎樣：
+        </p>
+        <ul>
+          <li>
+            <strong>DJ V 介紹 Clave（影片一）</strong>：<br>
+            <a href="https://www.instagram.com/djv.mambo/reel/DgTHpHHK9Vy/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/djv.mambo/reel/DgTHpHHK9Vy/</a>
+          </li>
+          <li>
+            <strong>DJ V 介紹 Clave（影片二）</strong>：<br>
+            <a href="https://www.instagram.com/djv.mambo/reel/Dee-b29G__D/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/djv.mambo/reel/Dee-b29G__D/</a>
+          </li>
+        </ul>
+
+        <h3>🎧 練耳工具：只留下 Instructor 跟 2-3 Clave</h3>
+        <p>
+          在這兩個網站，可以把其他樂器關掉，只留下 <strong>Instructor</strong> 跟 <strong>Clave</strong>，選 <strong>2-3 Clave</strong>。<br>
+          <strong>2-3 Clave</strong> 是打在第 <strong>2、3</strong> 拍，跟第 <strong>5、6.5（6 和 / 6 and）、8</strong> 拍。
+        </p>
+        <ul>
+          <li>
+            <strong>Salsa Beat Rhythm Tool</strong>：
+            <a href="https://salsabeat.ru/en/rhythm/" target="_blank" rel="noopener noreferrer">https://salsabeat.ru/en/rhythm/</a>
+          </li>
+          <li>
+            <strong>Salsa Beat Machine</strong>：
+            <a href="https://salsabeatmachine.org/" target="_blank" rel="noopener noreferrer">https://salsabeatmachine.org/</a>
+          </li>
+        </ul>
+
+        <!-- 第二段：今日選歌 -->
+        <h2>2. 今日選歌：Leoni Torres -《Toda Una Vida》</h2>
+        <p>
+          DJ V 示範了 Clave 的模樣、聲音跟時間，接著我們來看看怎樣應用在歌裡面：
+        </p>
+        <div class="callout-box">
+          <div class="callout-box-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+            Leoni Torres - Toda Una Vida (0:18 起)
+          </div>
+          <p style="margin: 0; font-size: 0.95rem; overflow-wrap: anywhere;">
+            <a href="https://www.youtube.com/watch?v=WOaVhrDLVzQ&list=PLEPho1hgCMq0&index=19&t=18s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WOaVhrDLVzQ&amp;list=PLEPho1hgCMq0&amp;index=19&amp;t=18s</a>
+          </p>
+        </div>
+
+        <p>
+          這首歌因為速度太慢，在 Salsa 舞會中幾乎不會放在實戰區，只能拿來當作開頭，或是放在「新手友善」區。<br>
+          跟其他「新手友善歌曲」一樣，它們的價值其實被低估了：
+        </p>
+        <ul>
+          <li>在 <strong>Lady Styling</strong> 的課可以慢慢練習動作（我太好奇的時候會去上一些 Follower 課）。</li>
+          <li>也可以訓練自己更聽懂 Salsa 音樂的結構與層次。</li>
+        </ul>
+        <p>
+          因為這首歌非常單純，所以從頭到尾打「<code>2, 3, 5, 6 and, 8</code>」就結束了……<br>
+          我開玩笑的！接下來講這首歌的另一個重要元素：<strong>Son Timing</strong>。
+        </p>
+
+        <!-- 第三段：Son Timing -->
+        <h2>3. Son Timing：把 Basic 全部延後一拍</h2>
+        <p>
+          這個在 <strong>Copa</strong> 或是 <strong>Brass Monkey</strong> 其實常常會跳到（是啦是啦，有些人會說 BM 只能跳好玩跳氣氛的，省省吧，酒吧是 Salsa 重要的起源之一）。
+        </p>
+        <p>
+          現在我們先忽略 Son 歷史來由的 3000 字……<br>
+          <strong>Son Timing 就像是：有人把星期日當作一個星期的開始，有人是從星期一開始。</strong>
+        </p>
+        <p>
+          相對於 (Mambo) Basic 一開始教的 <code>1, 2, 3, 5, 6, 7</code> 的數拍，<strong>Son Timing</strong> 它是用 <code>8, 2, 3, 4, 6, 7</code> 的數法，就是把 Basic 全部延後一拍。<br>
+          而 Son 的重拍是在第 <strong>4</strong> 拍跟第 <strong>8</strong> 拍。
+        </p>
+
+        <div class="table-responsive">
+          <table class="music-structure-table">
+            <thead>
+              <tr>
+                <th>Timing 類型</th>
+                <th>踩步數拍方式</th>
+                <th>重拍 / 身體記憶重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>(Mambo) Basic (On1)</strong></td>
+                <td><code>1, 2, 3</code> · (4 停) · <code>5, 6, 7</code> · (8 停)</td>
+                <td>以 1 與 5 作為方向切換起點</td>
+              </tr>
+              <tr>
+                <td><strong>Son Timing</strong></td>
+                <td><code>8</code> · (1 停) · <code>2, 3, 4</code> · (5 停) · <code>6, 7</code></td>
+                <td>將 Basic 全部延後一拍，重拍落在 <strong>4</strong> 跟 <strong>8</strong> 拍</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 第四段：實戰秒數切換 -->
+        <h2>4. 實戰秒數拆解：Mambo vs Son Timing 的切換</h2>
+        <p>
+          聽懂了 Clave 與 Son Timing 的差別後，回到《Toda Una Vida》這首歌，注意聽這兩個精確的時間點：
+        </p>
+        <ul>
+          <li>
+            <strong>約 1:39（建議從 1:33 開始聽）</strong>：從 <strong>Son Timing</strong> 切換到 <strong>Salsa Basic</strong><br>
+            <a href="https://www.youtube.com/watch?v=WOaVhrDLVzQ&list=PLEPho1hgCMq0&index=20&t=1m33s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WOaVhrDLVzQ&amp;list=PLEPho1hgCMq0&amp;index=20&amp;t=1m33s</a>
+          </li>
+          <li>
+            <strong>約 1:53（建議從 1:50 開始聽）</strong>：從 <strong>Salsa timing</strong> 切換回 <strong>Son Timing</strong>（低音打在 8）<br>
+            <a href="https://www.youtube.com/watch?v=WOaVhrDLVzQ&list=PLEPho1hgCMq0&index=21&t=1m50s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WOaVhrDLVzQ&amp;list=PLEPho1hgCMq0&amp;index=21&amp;t=1m50s</a>
+          </li>
+        </ul>
+
+        <!-- 結語與挑戰 -->
+        <h2>CHALLENGE!!! 聽力挑戰</h2>
+        <div class="callout-box">
+          <div class="callout-box-title">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            找出更多的 Mambo vs Son Timing 轉換
+          </div>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+            除了我剛剛寫出來的兩個 Mambo vs Son timing 轉換（1:39 與 1:53），這首歌還有哪裡有這兩者的轉換？<br>
+            留言告訴我，或是直接錄影數拍給大家看吧～
+          </p>
+        </div>
+
+        <!-- 撰寫者簡介卡片 -->
+        <div class="author-box">
+          <div class="author-name" style="font-size: 1.2rem;">孫柏青 SunPoChin (Pachinko)</div>
+          <div class="author-bio">
+            前端工程師、家庭照護產品開發者，同時也是活躍於雙人舞社群的 Salsa &amp; Bachata 播歌者與社交舞者。熱衷於將舞池實戰經驗轉化為最容易理解的身體動作指引與音樂脈絡剖析。
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- 頁尾 Footer -->
+  <footer class="site-footer" style="margin-top: 4rem;">
+    <div class="article-container">
+      <div class="footer-content" style="text-align: center;">
+        <p>&copy; <span id="year">2026</span> 孫柏青 SunPoChin (Pachinko). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+          <a href="./" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">← 返回知識分享專區</a>
+          &bull;
+          <a href="../" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">Life 生活專區</a>
+          &bull;
+          <a href="../../" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">首頁作品集</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 原生 Vanilla JS 動態年份更新 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
+  <!-- 單篇瀏覽數計數（Vercount，非同步載入不阻塞畫面） -->
+  <script defer src="https://events.vercount.one/js"></script>
+</body>
+</html>
