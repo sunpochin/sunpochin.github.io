@@ -365,3 +365,25 @@ life/
 | :--- | :--- |
 | **導入 Hugo / Jekyll / VitePress 等靜態網站生成器** | 目前知識庫屬於輕量、精緻排版且常內嵌客製化互動表格與影音時間軸的純靜態 HTML 頁面；引入建置工具鏈會增加部署複雜度與維護成本，不如保留純靜態 HTML 搭配 `_template.html` 與 AI 協作產出文章來得直接可靠。 |
 | **將原創舞蹈教學主文放於 GitBook 平台** | GitBook 免費子網域客製化技術性 SEO（如 `JSON-LD`、`llms.txt`）受限，且本專案已於 GitHub Pages 建立主題相符的 `/life/knowledge/` 專區，放於自家網域更能累積主題權威性並由 Git 完整保存。 |
+
+---
+
+## 13. 知識文章時間戳記與單篇瀏覽數統計架構 (Article Timestamps & Page Views)
+
+### 13.1 決策背景與動機 (Context & Rationale)
+為了讓讀者清楚掌握每篇知識文章的發布時間與最後修訂時間，並能即時查看單篇文章的瀏覽人次，在維持純靜態網站零建置工具鏈（Zero-Build）的前提下，導入以下雙軌機制：
+1. **憲法規範 + 輔助腳本管理發布／修改時間**：
+   - 於 [`AGENTS.md`](AGENTS.md) 第 7 條規範所有 `/life/knowledge/` 文章（含 `_template.html`）須在 `.article-meta-row` 顯示語意化 `<time>`（精確至 `YYYY-MM-DD HH:mm`），並與 `JSON-LD` 的 `datePublished` / `dateModified`（ISO 8601 `+08:00`）完全同步。
+   - 新增 [`scripts/update-article-meta.py`](scripts/update-article-meta.py)，支援一鍵更新「最後更新時間」與 `--check` 一致性檢查，避免人工編輯時漏改。
+2. **Vercount 單篇瀏覽數計數**：
+   - 於每篇文章頁尾非同步載入 `https://events.vercount.one/js`，並於 `.article-meta-row` 放置預設隱藏（`display: none;`）的 `vercount_container_page_pv` 容器。當 API 成功回應時才顯示瀏覽次數；若遭廣告阻擋器攔截或連線逾時，則維持隱藏以確保版面完整。
+   - 內層搭配 `.article-meta-item-inner`（`inline-flex`），避免 Vercount 將外層容器切換為 `display: inline` 時破壞 SVG 圖示與文字的垂直置中對齊。
+
+### 13.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **使用瀏覽器端 `document.lastModified` 自動顯示修改時間** | GitHub Pages 為靜態部署，HTTP header 中的 `Last-Modified` 反映的是最近一次全站部署時間，而非單篇文章真實修訂時間，會導致所有文章顯示相同的過期／錯誤日期。 |
+| **使用 `counterapi.dev/v1` 或 `busuanzi.ibruce.info`** | `counterapi.dev` v1 API 已棄用（HTTP 410）且 v2 需註冊與金鑰；傳統不蒜子（`busuanzi.ibruce.info`）偶有海外連線不穩或憑證問題，相較之下 Vercount 透過 Cloudflare CDN 派送且支援 localStorage 快取降級，穩定度更佳。 |
+| **在 `/life/knowledge/index.html` 總覽頁批次查詢各篇瀏覽數** | Vercount 端點以「造訪紀錄」方式計數，若在總覽頁循環呼叫各篇文章 URL，會導致訪客僅瀏覽目錄頁就灌水所有文章的瀏覽次數，造成數據失真。 |
+

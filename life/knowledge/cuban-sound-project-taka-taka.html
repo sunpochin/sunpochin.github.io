@@ -34,8 +34,8 @@
     "description": "一場跨越 43 年的奇妙音樂煉金術！解析 Buena Vista Social Club 音樂總監 Demetrio Muñiz 如何將 1972 年 Joe Dassin 描寫鬥牛士妻子的歐洲洗腦曲，改寫成震撼 Salsa 舞池的古巴大樂團狂暴傑作。",
     "url": "https://sunpochin.github.io/life/knowledge/cuban-sound-project-taka-taka.html",
     "inLanguage": "zh-TW",
-    "datePublished": "2026-10-31",
-    "dateModified": "2026-10-31",
+    "datePublished": "2026-09-12T02:41:00+08:00",
+    "dateModified": "2026-10-31T16:19:00+08:00",
     "author": {
       "@type": "Person",
       "name": "孫柏青 SunPoChin (Pachinko)",
@@ -99,6 +99,23 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span>閱讀時間約 8 分鐘 · 附雙版本完整影音對照</span>
+        </div>
+        <!-- 發布與最後更新時間（由 scripts/update-article-meta.py 協助維護，與 JSON-LD 同步） -->
+        <div class="article-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>發布於 <time class="article-published-time" datetime="2026-09-12T02:41:00+08:00">2026-09-12 02:41</time> · 最後更新 <time class="article-modified-time" datetime="2026-10-31T16:19:00+08:00">2026-10-31 16:19</time></span>
+        </div>
+        <!-- 單篇瀏覽數計數器（Vercount API 載入成功後才會顯示，失敗或被攔截時保持隱藏） -->
+        <div id="vercount_container_page_pv" class="article-meta-item" style="display: none;">
+          <span class="article-meta-item-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span>瀏覽 <span id="vercount_value_page_pv">—</span> 次</span>
+          </span>
         </div>
       </div>
 
@@ -410,5 +427,7 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
   </script>
+  <!-- 單篇瀏覽數計數（Vercount，非同步載入不阻塞畫面） -->
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>

@@ -100,3 +100,18 @@ When finishing implementation or git-related work, the final response must end w
 * **防範原則**：
   - 未來任何新增或更新之頁面、代碼註解與活動紀錄，皆不得再次出現自稱「DJ」或「DJ 碎碎念」之字眼。
 
+---
+
+## 7. Knowledge Article Metadata & Analytics Constitution (知識文章時間戳記與瀏覽數規範)
+
+所有位於 `/life/knowledge/` 之知識分享文章（含範本 `_template.html`）皆須遵守以下可追溯性與統計規範：
+
+* **發布與最後修改時間雙軌同步（顯示 + SEO）**：
+  - **畫面呈現**：每篇文章頂部的 `.article-meta-row` 必須使用語意化 `<time datetime="...">` 顯示「發布於 `YYYY-MM-DD HH:mm`」與「最後更新 `YYYY-MM-DD HH:mm`」（採用台灣時區 `+08:00`）。
+  - **結構化資料同步**：`JSON-LD` 中的 `datePublished` 與 `dateModified` 必須使用完整 ISO 8601 格式（`YYYY-MM-DDTHH:mm:00+08:00`），與畫面顯示時間保持一致。
+  - **自動更新工具**：修改現有文章內容後，執行 `python3 scripts/update-article-meta.py <文章路徑>`（或使用 `--all` 檢查）自動更新「最後更新」時間與 `dateModified`，禁止只改內文而漏改時間，亦禁止依賴 `document.lastModified`（因靜態託管會回傳整站部署時間而非單篇真實時間）。
+* **單篇瀏覽數計數（Vercount）**：
+  - 每篇知識文章須內嵌 Vercount 容器（`id="vercount_container_page_pv"` 預設 `display: none;`、數值 `id="vercount_value_page_pv"`）並於頁尾載入 `<script defer src="https://events.vercount.one/js"></script>`，使外部 API 失敗或被廣告阻擋器攔截時能優雅隱藏，不破壞版面。
+  - 嚴禁在 `/life/knowledge/index.html` 總覽頁以循環呼叫計數 API 的方式讀取各篇數值，避免僅瀏覽目錄頁就灌水各篇文章之瀏覽數。
+
+
