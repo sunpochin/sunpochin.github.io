@@ -1,0 +1,20 @@
+# 孫柏青 SunPoChin (Pachinko)
+
+> 前端工程師、家庭照護產品開發者，同時也是活躍於台北社交舞社群的 Salsa & Bachata 播歌者與社交舞者。本網站收錄工程作品集與原創雙人舞／拉丁音樂實戰教學筆記。
+
+## 雙人舞與拉丁音樂知識專區 (Knowledge Sharing)
+- [雙人舞與拉丁音樂知識專區總覽](https://sunpochin.github.io/life/knowledge/): 原創舞池實戰指南、音樂結構辨識與經典舞曲歷史對比索引。
+- [Bachata 舞者實戰教學：Mambo 段聽覺判斷與 Footwork 步法拆解](https://sunpochin.github.io/life/knowledge/bachata-mambo.html): 以 5 部 YouTube 影片精確秒數示範如何聽辨 Bachata Mambo 段落過門訊號與對應 Shines 步法。
+- [從法國香頌歪歌到古巴大樂團狂想：Demetrio Muñiz《Taka Taka》與 1972 年原版對比賞析](https://sunpochin.github.io/life/knowledge/cuban-sound-project-taka-taka.html): 解析 Buena Vista Social Club 音樂總監如何改編 1972 年 Joe Dassin 名曲為 Salsa 舞池經典。
+- [Salsa 舞會實戰：如何用 Conga 抓到第 1 拍或第 5 拍？](https://sunpochin.github.io/life/knowledge/salsa-conga-1-5-beat.html): 給初學 Salsa 舞友的抓拍指南，利用 Conga 的 4、8 拍「咚咚」聲找回 1 或 5 拍，並附上第八拍重音範例。
+
+## 生活與社交舞連結 (Life & Music)
+- [雙人舞與音樂生活筆記入口](https://sunpochin.github.io/life/): 收納知識分享、現場播歌歌單、Podcast 翻譯與歌詞翻譯部落格。
+- [pachinko 的 Spotify 歌單與活動回饋列表](https://sunpochin.github.io/life/playlist.html): 歷次派對現場播歌 Spotify 歌單與舞者匿名回饋。
+- [血壓測量計時器 (722 雙次量測休息倒數)](https://sunpochin.github.io/life/blood-pressure.html): 專為長輩與高血壓患者設計的 60 秒量測倒數工具。
+
+## 工程作品與履歷 (Work & Projects)
+- [首頁作品集](https://sunpochin.github.io/): 個人簡介與核心專案總覽。
+- [完整工程履歷 (/work/)](https://sunpochin.github.io/work/): 前端架構、自動化測試與產品開發經歷。
+- [家健錄 Family Health Note](https://sunpochin.github.io/family-health-note/): 家庭健康紀錄與血壓管理應用介紹。
+- [Care Translate](https://sunpochin.github.io/care-translate/): 照護情境翻譯工具介紹。

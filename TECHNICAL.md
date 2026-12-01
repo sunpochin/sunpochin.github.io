@@ -10,25 +10,25 @@
 
 ```text
 sunpochin.github.io/
-├── index.html       # [作品集首頁] 以孫柏青為核心的前端工程作品集 (包含家健錄旗艦案例與音樂/DJ 介紹)
-├── styles.css       # Hallmark 典雅出版物感 (Editorial Warm) 樣式表 (摒棄發光漸層與 Glassmorphism AI 樣板)
+├── index.html       # [作品集首頁] 以孫柏青為核心的前端工程作品集 (包含家健錄旗艦案例與音樂/播歌介紹)
+├── styles.css       # Clean Editorial Slate 全站樣式表 (高閱讀舒適度與 WCAG AAA 對比度)
 ├── favicon.svg      # 門牌徽章標誌
 ├── assets/
 │   └── images/
 │       ├── sunpochin-outdoor.jpg  # 孫柏青野外照片 (配置於 Hero / 工程師簡介區塊)
-│       └── sunpochin-dj.jpg       # 孫柏青 DJ 照片 (配置於 Life / 音樂與社交雙人舞區塊)
+│       └── sunpochin-dj.jpg       # 孫柏青耳機播歌照片 (配置於 Life / 音樂與社交雙人舞區塊)
 ├── services.json    # 服務與連結數據
 │
 └── work/
     ├── index.html   # [Work 履歷專頁] 💻 資深前端/架構師履歷、全棧作品與技術棧展演
-    └── styles.css   # 作品集專屬高階暗色主題 CSS
+    └── styles.css   # 作品集專屬 Clean Editorial Slate 樣式表
 ```
 
 * **作品集首頁 (`/`)**：
   - **Hero 工程師定位**：展示孫柏青前端工程特質，搭配高山草原野外照片（`sunpochin-outdoor.jpg`），建立真實自信的第一印象。
   - **旗艦案例（家健錄 JiaJian Log）**：深入展示「媽媽今天吃的是新藥單，還是上週的舊藥單？」真實需求、中印雙語 UI、Supabase RLS 資料庫層存取防護與 92.9% Vitest 測試。
   - **精選專案 (Care Translate & Cloudflare Workers)**：收納印尼語照護翻譯 LINE Bot 與無伺服器通知整合。
-  - **人生的地方（Salsa DJ & Social Dancing）**：搭配 DJ 耳機照（`sunpochin-dj.jpg`），展示對介面流暢度與使用者感情脈動的敏銳觀察。
+  - **人生的地方（Salsa 播歌 & Social Dancing）**：搭配耳機播歌照片（`sunpochin-dj.jpg`），展示對介面流暢度與使用者感情脈動的敏銳觀察。
 * **Work 履歷專頁 (`/work/`)**：提供求職面試官與獵頭極詳細的全棧技術棧、系統架構設計決策與工作履歷展演。
 
 ---
@@ -58,7 +58,7 @@ pm2 serve . 4173 --name sunpochin-preview
 | :--- | :--- |
 | **使用典型暗色 Glassmorphism 與藍紫發光漸層** | 容易形成同質化的「AI SaaS Template / API Response 穿西裝」廉價感。改採 Hallmark Editorial Warm 典雅溫暖風格，更具個性與專業度。 |
 | **首頁僅作為純服務選單 (Service Catalog)** | 無法在 5 秒內讓面試官理解「孫柏青是誰、能力為何」，缺乏前端工程師個人辨識度。 |
-| **完全刪除社交雙人舞與音樂筆記** | 個人跨領域愛好（Salsa DJ）是強大的記憶點與人文辨識度，能使工程形象更加立體生動。 |
+| **完全刪除社交雙人舞與音樂筆記** | 個人跨領域愛好（Salsa 播歌）是強大的記憶點與人文辨識度，能使工程形象更加立體生動。 |
 | **採用 `/portfolio/` 或 `/hire-me/` 路徑** | `/work/` 比 `/portfolio/` 更簡潔專業，且不若 `/hire-me/` 過於著急求職。 |
 
 ---
@@ -104,7 +104,7 @@ life/
 1. **跨世代雙版本對比**：
    - **原版 (1972)**：Joe Dassin《Taka takata (La femme du toréro)》（改編自 Paco Paco 與 Al Verlane），聚焦於幽默法語香頌、西班牙鬥牛步 (Paso Doble) 與佛朗明哥響板。
    - **古巴大樂團改編版 (2015)**：Buena Vista Social Club 音樂總監 Demetrio Muñiz & Cuban Sound Project，將歐洲流行歌改造成純血古巴 Big Band Salsa / Son Montuno。
-2. **舞者與 DJ 視角解析**：
+2. **舞者與播歌視角解析**：
    - 拆解長號組重擊（Trombone Breaks）、鋼琴 Montuno 滾動與天巴鼓牛鈴（Campana）推進機制。
    - 分析古巴傳統呼應結構（Coro-Pregón）如何將「Taka-taka」轉化為舞池全場的狂歡號角。
    - 附上雙 YouTube 播放器嵌入與雙人舞實戰應對技巧（前奏、主歌、Solo Shines）。
@@ -182,27 +182,27 @@ life/
 | **使用 AI SaaS 常見的高彩度霓虹漸層與大型玻璃擬態 (Glassmorphism)** | 造成浮誇不實的「AI 套版 Startup」廉價感，減損照護家庭對醫療溝通與金流交易的真實信賴度。 |
 ---
 
-## 7. DJ 現場播歌歌單與匿名回饋專頁架構 (DJ Playlists & Feedback Subpage Architecture)
+## 7. 現場播歌歌單與匿名回饋專頁架構 (Playlists & Feedback Subpage Architecture)
 
-為滿足 Salsa DJ (Pachinko) 於各社交舞會（Social）放歌後的現場歌單公開與舞客匿名回饋蒐集需求，建立專屬頁面 `/life/playlist.html`，並於 `/life/` 門牌提供一致的導覽入口：
+為滿足社交舞會（Social）現場播歌後的歌單公開與舞客匿名回饋蒐集需求，並恪遵「稱謂謙遜憲法規範（不自稱 DJ，統一代稱為現場播歌；心得欄標籤正名為播歌心裡話）」，建立專屬頁面 `/life/playlist.html`，並於 `/life/` 門牌提供一致的導覽入口：
 
 ### 7.1 目錄結構與架構設計 (Architecture & Navigation)
 ```text
 life/
 ├── index.html       # [Life 入口] 雙人舞與生活筆記 (提供 /life/playlist.html 入口卡片)
 ├── styles.css       # 生活專區與播放清單專頁共用樣式表
-├── playlist.html    # [DJ 歌單專頁] 🎧 現場播歌 Spotify 歌單與匿名回饋專屬歷史紀錄
+├── playlist.html    # [播歌歌單專頁] 🎧 現場播歌 Spotify 歌單與匿名回饋專屬歷史紀錄
 └── knowledge/       # 雙人舞與拉丁音樂知識專區
 ```
 
 1. **門牌目錄與專頁職責分離 (`/life/` vs `/life/playlist.html`)**：
-   - `/life/index.html` 維持高概括性門牌目錄，避免單一項目包含過多詳細活動紀錄而破壞全頁視覺平衡。
+   - `/life/index.html` 維持高概括性門牌目錄，將 `/life/playlist.html` 播歌與回饋入口置頂呈現，並依謙遜原則不自稱 DJ，專注於高效實用的生活與音樂連結導覽。
    - `/life/playlist.html` 作為專用紀錄專頁，具備麵包屑導覽（Breadcrumb Nav），供舞者在各頁面間順暢切換。
 2. **常駐點歌推薦專區 (`.playlist-banner-box`)**：
    - 頁面頂部以柔和漸層與天藍邊框設立獨立橫幅，保留 Google Forms 常駐點歌與舞曲推薦連結（`https://forms.gle/BX6eccCHhBU4E4f98`），供舞客平日隨時推薦新歌。
 3. **活動時間軸與卡片設計 (`.dj-events-timeline`, `.dj-event-card`)**：
-   - **日期與場次標籤 (`.dj-event-date`, `.dj-event-badge`)**：採用石墨暗色等寬字體與天藍色標籤（如 `10.02 (五)`、`Copa Friday social 上半場`），支援直覺按時間排序。
-   - **DJ 心得備忘欄 (`.dj-event-note`)**：以暖琥珀邊條提示 DJ 的即時心得或重要備註（例如：音檔失誤致歉或感謝舞客）。
+   - **日期與場次標籤 (`.dj-event-date`, `.dj-event-badge`)**：採用石墨暗色等寬字體與琥珀/天藍色標籤（如 `11.10 (二) Brass Monkey 週二 Salsa Bachata night`、`10.30 (五) Copa Friday Social 上半場`、`10.27 (二) Brass Monkey 週二 Latin Night`、`10.02 (五) Copa Friday social 上半場`），支援直覺由新至舊按時間倒序排列。
+   - **播歌心裡話備忘欄 (`.dj-event-note`)**：以暖琥珀邊條提示現場播歌者的即時心得或重要備註（例如：致謝舞客與現場即時提醒之調整心得），標籤固定為「播歌心裡話」，不使用「DJ 碎碎念」或「DJ 心得」。
    - **雙操作按鈕 (`.dj-event-actions`)**：
      - **Spotify 歌單按鈕 (`.dj-btn-spotify`)**：採用 Spotify 官方綠色調，一鍵直達當晚播放清單。
      - **Tally 匿名回饋按鈕 (`.dj-btn-tally`)**：採用天藍對比色調，引導舞客填寫匿名點評與曲風喜好。
@@ -211,6 +211,7 @@ life/
 
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
+| **自稱「DJ」或使用「DJ 碎碎念」標籤** | 違反音樂謙遜憲法原則。老師提醒放歌要保持謙遜，不用自稱 DJ。以「現場播歌」與「播歌心裡話」更能傳遞對音樂的尊重與舞客真實平等的交流。 |
 | **直接將多次活動紀錄內嵌在 `/life/` 門牌頁面** | 隨著活動場次增加，大量卡片會使 `/life/` 頁面極端膨脹，干擾知識專區與舞班推薦等其他重要資訊的瀏覽。獨立成專頁（`/life/playlist.html`）能提供最好的擴展性與閱讀沉浸感。 |
 | **直接嵌入 Spotify 播放器 iframe** | iframe 載入資源繁重，顯著拉長頁面 LCP (Largest Contentful Paint) 與增加第三方 Cookie，在手機版面亦會佔據過大版面空間。改採輕量按鈕引導外開原生 App 或 Web 播放。 |
 | **直接覆蓋刪除原 Google Forms 常駐表單** | 常駐表單用於平時長期蒐集舞曲推薦，與特定單場活動的放歌回饋性質不同。保留兩者入口能滿足不同場景。 |
@@ -290,20 +291,97 @@ life/
 
 ---
 
-## 11. 靜態站點開發效能優化與批次工具鏈 (Static Site Performance & Batch Toolchain)
+## 11. UI/UX 全站色彩系統重構：Clean Editorial Slate 設計系統 (High-Readability Clean Editorial Slate Design System)
 
-### 11.1 決策背景與痛點分析 (Context & Pain Points)
+### 11.1 決策背景與動機 (Context & Rationale)
+原有站點採用深暗石墨底色 (`#090d16`)、Slate 400 低對比灰字 (`#94a3b8`) 搭配高飽和電競天藍 (`#38bdf8`) 按鈕。此配色在使用者體驗與視覺設計上存在以下關鍵缺陷：
+1. **閱讀眩光與眼部疲勞 (Halation & Visual Fatigue)**：在深暗底色下閱讀長篇文章、工程架構與案例解說時，散光使用者容易產生邊緣模糊光暈，灰底白字長時間注視易引發眼睛乾澀與閱讀疲憊。
+2. **色彩語彙廉價且同質化**：純黑底搭配霓虹天藍與漸層，常呈現早期加密貨幣或 AI 玩具專案的模板感，與孫柏青資深工程師背景、以及旗艦代表作「家健錄 (JiaJian Log)」以家人與看護長照健康為核心的溫潤、嚴謹信賴形象格格不入。
+3. **站內頁面斷層與割裂**：子專頁（如 `/care-translate/` 與 `/family-health-note/`）已採用溫暖清爽的淺色照護信任色盤，但首頁 (`/`)、履歷 (`/work/`) 與生活專區 (`/life/`) 卻維持深黑底色，造成站內跳轉時強烈的視覺割裂感。
+
+### 11.2 設計系統重構規格 (Design Tokens Specification)
+依據 `ui-ux-pro-max` 現代無障礙標準與 WCAG AAA 規範，全面確立 **Clean Editorial Slate** 統一設計語彙：
+- **畫布底色 (Page Canvas)**：採用微藍暖灰 `--bg-page: #f8fafc;`，避免純白眩光，營造紙本般平靜舒適的閱讀基底。
+- **卡片容器 (Card Surface)**：採用純白 `--bg-surface: #ffffff;` 搭配柔和邊框 `--border-subtle: #e2e8f0;` 與微層次陰影，形成明確的視覺容器層次。
+- **文字系統 (Typography Hierarchy)**：
+  - 標題與重點：深墨石板黑 `--text-main: #0f172a;`（對比度 >15:1，WCAG AAA 極高標準）。
+  - 內文與段落：高易讀石板深灰 `--text-body: #334155;`（對比度 >7:1，保證長時間閱讀流暢無負擔）。
+  - 次要輔助資訊：石板中灰 `--text-muted: #64748b;`（對比度 >4.5:1）。
+- **品牌強調色 (Accents & Buttons)**：
+  - 核心行動按鈕：採用沈穩內斂的深石板黑 (`#0f172a`) 與白色字體，懸停時微升與陰影擴散，展現資深軟體工程師之穩健質感。
+  - 主強調色：專業海洋藍 `--accent-primary: #0284c7;`，搭配淺藍標籤背景 (`#e0f2fe`)。
+  - 健康照護語意：自然翡翠綠 `--accent-emerald: #059669;`，用於家健錄狀態燈號與成功標記。
+  - 生活與音樂語意：暖調金琥珀 `--accent-warm: #d97706;`，用於雙人舞與拉丁音樂文化標註。
+
+### 11.3 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **維持黑底僅調亮文字顏色** | 根本問題在於暗黑底色與家健錄照護主題之溫暖專業特質衝突，且在一般日常日光環境下文字閱讀性仍不如淺色底紙本感。 |
+| **採用極高飽和度亮白 (#ffffff) 作為整個 Body 背景** | 大面積純白缺乏空間層次感，且在 OLED/高亮度螢幕上容易產生刺眼眩光。改用 `#f8fafc` 暖灰畫布搭配 `#ffffff` 卡片能營造兼具層次與護眼的現代感。 |
+| **首頁改淺色但 `/work/` 仍保留黑色電競風** | 破壞全站品牌統一性，使求職面試官在首頁與工程作品頁跳轉時感受割裂。統一為 Clean Editorial Slate 能一以貫之地展現設計敏銳度與專業水準。 |
+
+---
+
+## 12. SEO / GEO 基礎建設與知識專區範本化 (SEO, AI Search & Knowledge Authoring)
+
+### 12.1 決策背景與架構目標
+為提升原創雙人舞與拉丁音樂知識專區（`/life/knowledge/`）在 Google 搜尋（SEO）與 AI 搜尋引擎（GEO，如 ChatGPT、Perplexity、Gemini）的可見度與引用準確度，同時降低後續新增文章的門檻，本次新增以下基礎建設：
+1. **全站爬蟲與索引導引**：
+   - `robots.txt`：明確允許搜尋引擎與主流 AI 爬蟲（`GPTBot`、`PerplexityBot`、`ClaudeBot`、`Google-Extended`）抓取公開內容，並排除範本頁 `/life/knowledge/_template.html`。
+   - `sitemap.xml`：列出全站 10 個公開頁面之標準網址與優先權重。
+   - `llms.txt`：依 `llmstxt.org` 規範提供簡潔的 Markdown 網站導覽，協助 LLM 快速定位知識庫文章與工程作品集。
+2. **結構化資料與標準網址 (`JSON-LD` & `canonical`)**：
+   - 於 `life/knowledge/index.html`（`CollectionPage`）與既有文章（`Article`）補齊 `<link rel="canonical">` 與 `application/ld+json`。
+3. **文章範本 (`life/knowledge/_template.html`)**：
+   - 預先內建全站麵包屑、Clean Editorial Slate 樣式表、Open Graph、JSON-LD 與問答式標題結構，並加上 `noindex, nofollow` 防止範本頁本身被索引。
+4. **`/life/` 入口頁順序調整**：
+   - 依使用者指示將「💡 雙人舞與拉丁音樂知識專區 (Knowledge Sharing)」置頂於 `/life/index.html` 連結清單最上方。
+
+### 12.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **導入 Jekyll / Hugo / Astro 等靜態網站生成器 (SSG)** | 現有網站為零建置依賴（Zero-build）純靜態 HTML/CSS，直接在 GitHub Pages 部署最穩定且無套件維護成本；導入 SSG 會增加目錄結構與 CI 建置複雜度。透過 `_template.html` 範本搭配 AI 輔助將草稿轉為 HTML，即可兼顧快速發文與零依賴優勢。 |
+| **將原創舞蹈教學主文章放在 GitBook** | GitBook 無法自由注入 `JSON-LD` 與客製化 `<head>` 標籤，且免費平台殼層雜訊較多；將主文章保留於 GitHub Pages 可兼顧 Git 版本保存、SEO 與 AI 爬蟲擷取效果。 |
+
+
+
+
+
+
+
+## 12. 知識專區 SEO / AI 搜尋強化與文章範本架構 (SEO, GEO & Knowledge Template)
+
+### 12.1 決策背景與動機 (Context & Rationale)
+為了讓原創雙人舞與拉丁音樂教學文章（如 Salsa Conga 拍點辨識、Bachata Mambo 拆解等）更容易被 Google 搜尋引擎與 AI 搜尋服務（ChatGPT、Perplexity、Gemini、Claude）正確收錄與引用，並降低日後新增文章的維護門檻，進行本次基礎設施與入口排序優化：
+1. **搜尋與 AI 索引基礎建設**：全站補齊 `robots.txt`、`sitemap.xml` 與 `llms.txt`，並在 `/life/knowledge/` 總覽與各篇文章頁面加入 `<link rel="canonical">` 與 Schema.org `JSON-LD`（`CollectionPage` / `Article`）。
+2. **文章範本化 (`life/knowledge/_template.html`)**：提供預先接好 CSS、麵包屑、Open Graph、Canonical 與 `JSON-LD` 的 HTML 範本，同時以 `noindex, nofollow` 與 `robots.txt` 避免範本本身被搜尋引擎索引。
+3. **`/life/` 入口置頂調整**：依使用者指示將「雙人舞與拉丁音樂知識專區 (Knowledge Sharing)」卡片移至 `/life/index.html` 清單最上方，讓訪客第一眼即可進入原創知識庫。
+
+### 12.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **導入 Hugo / Jekyll / VitePress 等靜態網站生成器** | 目前知識庫屬於輕量、精緻排版且常內嵌客製化互動表格與影音時間軸的純靜態 HTML 頁面；引入建置工具鏈會增加部署複雜度與維護成本，不如保留純靜態 HTML 搭配 `_template.html` 與 AI 協作產出文章來得直接可靠。 |
+| **將原創舞蹈教學主文放於 GitBook 平台** | GitBook 免費子網域客製化技術性 SEO（如 `JSON-LD`、`llms.txt`）受限，且本專案已於 GitHub Pages 建立主題相符的 `/life/knowledge/` 專區，放於自家網域更能累積主題權威性並由 Git 完整保存。 |
+
+---
+
+## 13. 靜態站點開發效能優化與批次工具鏈 (Static Site Performance & Batch Toolchain)
+
+### 13.1 決策背景與痛點分析 (Context & Pain Points)
 在進行全站專案代號（如 `jia-jian-log` 遷移至 `family-health-note`）或品牌正名（如「家簡錄」更正為「家健錄」）時，若 AI 代理器採取「單檔開啟 ➔ 單一區塊修改 ➔ 再次開啟」的微操迴圈（Micro-loop），會產生以下嚴重瓶頸：
 1. **極度漫長之 LLM Round-trip**：一次全局改名可能耗費超過 200 個 Tool Call 步驟與 12 分鐘以上等待時間，絕大部分時間浪費在網路傳輸與微小字詞推論。
 2. **缺乏單一指令的自動化驗證機制**：AI 依賴反覆執行 `grep` 與人工比對，容易遺漏邊角檔案（如特定樣式表註解或 JSON 鍵值）。
 
-### 11.2 為什麼不採用 Code Review Graph (CRG)？
+### 13.2 為什麼不採用 Code Review Graph (CRG)？
 經實測評估，在 `sunpochin.github.io` 靜態專案中引入 CRG 具備以下負面效應：
 * **AST 節點為 0**：CRG 基於 Tree-sitter 針對 TypeScript、JavaScript、Python、Swift、SQL 等高階語言建立 AST 函式調用與依賴半徑（在隔壁 `jia-jian-log` 具有 12,382 個節點與 128,273 條邊）。而本作品集為純靜態網站（HTML、CSS、JSON、Markdown），CRG 掃描結果為 0 檔案、0 節點，完全無法建立關聯圖譜。
 * **無法支援文字替換**：CRG 是「架構查詢工具」，不具備重構與批次字串替換能力。
 * **Prompt 膨脹與推論延遲**：引入 CRG MCP Server 會在每輪對話的 System Prompt 中注入整套工具規格，增加無謂的 Token 開銷並降低回應速度。
 
-### 11.3 批次工具鏈架構設計 (Batch Toolchain Design)
+### 13.3 批次工具鏈架構設計 (Batch Toolchain Design)
 
 為此專案量身打造輕量無外部依賴的自動化工具：
 1. **`scripts/fast-replace.sh`（全專案安全批次替換工具）**：
@@ -318,15 +396,10 @@ life/
      - 關鍵靜態資源（圖片與專頁）是否存在（防止破圖與 404）。
    - 結合 `AGENTS.md` 憲法 §4.1，作為提交與發布前之強制驗證防線。
 
-### 11.4 排除的替代方案 (Rejected Alternatives)
+### 13.4 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
 | **引入 Code Review Graph (CRG) MCP Server** | 本專案為純 HTML/CSS 靜態站點，CRG 索引結果為 0 節點，且徒增每輪 LLM 的 Prompt Token 消耗。 |
 | **依賴 AI `replace_file_content` 逐段替換** | 單次任務需耗費 200+ 步驟與十數分鐘，大幅浪費 API 費用與開發者等待時間。 |
 | **使用 Bash `sed -i` 進行替換** | macOS (BSD) 與 Linux (GNU) 的 `-i` 參數行為不一致（macOS 強制要求 `-i ''`），且替換包含 `/` 之 URL 時容易因分隔符錯誤損毀檔案。改用 Python 3 純字串字面量替換最穩定安全。 |
-
-
-
-
-
