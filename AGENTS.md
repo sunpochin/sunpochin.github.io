@@ -65,6 +65,17 @@ Never run destructive commands without explicit user approval.
 * **強制優先使用批次工具**：跨檔案字串更名必須優先使用 `scripts/fast-replace.sh` 或 Shell 批次指令一鍵替換，並以 `git diff` 審查變更。
 * **自動化全站驗證**：提交變更前必須執行 `./scripts/check-brand.sh`，確保無殘留舊品牌名稱、無無效網域、JSON 語法完好且關鍵靜態資產齊全。
 
+### 4.2 Git Worktree 隔離工作流 (Git Worktree Isolation Workflow)
+為避免多對話同時作業時在主目錄切換分支導致互相覆蓋或干擾，所有需要修改檔案的任務皆須遵守：
+* **主目錄鎖定 `main`**：禁止在主工作目錄執行 `git checkout -b` 切換分支（若主目錄當前不在 `main`，應先切回乾淨的 `main`）。
+* **獨立 Worktree 開發**：接到修改任務時，先從最新 `origin/main` 建立獨立 worktree 進行編輯、驗證、Commit、Push 與開立 PR：
+  ```bash
+  git fetch origin main
+  git worktree add ../sunpochin-worktrees/<worktree-name> -b <branch-name> origin/main
+  ```
+* **完成後清理**：PR 推上遠端並完成開立（或依例行快速通道 `--merge`）後，執行 `git worktree remove ../sunpochin-worktrees/<worktree-name>` 清理暫存工作區，並視需要執行 `git worktree prune`。
+
+
 ---
 
 ## 5. Task Completion Report (任務完成回報規範)
