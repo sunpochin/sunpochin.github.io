@@ -424,3 +424,44 @@ life/
 | **引入 Code Review Graph (CRG) MCP Server** | 本專案為純 HTML/CSS 靜態站點，CRG 索引結果為 0 節點，且徒增每輪 LLM 的 Prompt Token 消耗。 |
 | **依賴 AI `replace_file_content` 逐段替換** | 單次任務需耗費 200+ 步驟與十數分鐘，大幅浪費 API 費用與開發者等待時間。 |
 | **使用 Bash `sed -i` 進行替換** | macOS (BSD) 與 Linux (GNU) 的 `-i` 參數行為不一致（macOS 強制要求 `-i ''`），且替換包含 `/` 之 URL 時容易因分隔符錯誤損毀檔案。改用 Python 3 純字串字面量替換最穩定安全。 |
+
+---
+
+## 15. 內容自動分流與雙層規範架構 (Content Routing Architecture)
+
+為解決使用者提供新文章、曲目筆記、活動回顧或歌單時，需每次手動指定應放入 `/life/knowledge/` 或 `/life/playlist.html` 的問題，專案採用「**憲法原則 + Skill SOP**」雙層架構：
+
+1. **憲法層（`AGENTS.md` 第 8 節）**：
+   - 作為所有 AI Agent（Claude Code、Antigravity 等）必讀的單一事實來源（Single Source of Truth），定義三條分流路線（路線 A 現場播歌、路線 B 知識長文、路線 C 雙軌互連）與曖昧邊界處理原則。
+2. **執行層（`.agents/skills/life-content-router/SKILL.md`）**：
+   - 封裝兩條路線的具體發布檢查清單（包含 `_template.html`、`index.html`、`sitemap.xml`、`llms.txt`、`update-article-meta.py` 與 `check-brand.sh`），避免將冗長的操作步驟塞入 `AGENTS.md` 造成日常對話的 Context 膨脹。
+
+### 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **把所有發布清單與模板規則全寫進 `AGENTS.md`** | 會使 `AGENTS.md` 過於冗長，讓處理其他任務的 Agent 每次都載入不必要的出版細節（違反精簡憲法原則）。 |
+| **僅靠使用者口頭提醒或單純寫在記憶體中** | 跨工具（例如切換 Claude Code 與 Antigravity）時容易失憶或標準不一，寫入版本控制的 `AGENTS.md` 與專案 Skill 才能確保所有 Agent 行為一致。 |
+| **將混合型內容硬塞入同一頁面** | 現場派對歌單有時效性與 Tally 互動屬性，知識文章有 SEO 與長期閱讀價值；硬塞會破壞 `/life/playlist.html` 的時間軸輕量感，也不利知識文章被搜尋與引用。 |
+
+
+---
+
+## 15. 內容自動分流與雙層規範架構 (Content Routing Architecture)
+
+### 15.1 問題背景
+隨著 `/life/knowledge/`（知識長文）與 `/life/playlist.html`（現場播歌紀錄與 Tally 回饋）持續累積，過去僅在 `AGENTS.md` §6 規範了 Tally 連結固定寫入 `playlist.html`，卻缺少統一的「新文章／素材自動分流準則」，導致每次新增內容仍需使用者口頭指定目標頁面。
+
+### 15.2 設計決策：雙層架構（憲法決策矩陣 + Skill 發布 SOP）
+1. **憲法層（`AGENTS.md` §8）**：
+   - 所有 AI Agent 於對話起始皆會載入 `AGENTS.md`。在此定義精簡的「三路線決策矩陣」（路線 A 現場播歌進 `playlist.html`、路線 B 長期知識進 `knowledge/`、路線 C 混合內容雙軌分流並互相連結），確保任何工具都能第一時間正確判斷目標位置。
+2. **執行層（`.agents/skills/life-content-router/SKILL.md`）**：
+   - 將路線 A 與路線 B 的詳細發布檢查清單（如 `_template.html`、`index.html`、`sitemap.xml`、`llms.txt`、`update-article-meta.py`、`check-brand.sh`、例行快速通道）封裝於獨立 Skill，按需載入，避免 `AGENTS.md` 過度膨脹（恪守 Single Source of Truth + Thin/Modular SOP 原則）。
+
+### 15.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **將所有詳細發布 SOP 全塞進 `AGENTS.md`** | 會大幅拉長每次對話的系統上下文長度，增加 Token 消耗並稀釋核心規範的注意力。 |
+| **僅建立 Skill 而不在 `AGENTS.md` 立憲** | 部分未主動觸發該 Skill 的代理或跨工具工作流可能忽略分流規則；將決策準則寫入 `AGENTS.md` §8 可確保 100% 強制生效。 |
+| **混合型內容整篇塞進 `playlist.html`** | 會讓時間軸卡片過於臃腫，且無法享有 `/life/knowledge/` 的獨立 SEO 結構化資料、時間戳記與單篇 Vercount 瀏覽統計。 |
+

@@ -119,4 +119,22 @@ When finishing implementation or git-related work, the final response must end w
   - 每篇知識文章須內嵌 Vercount 容器（`id="vercount_container_page_pv"` 預設 `display: none;`、數值 `id="vercount_value_page_pv"`）並於頁尾載入 `<script defer src="https://events.vercount.one/js"></script>`，使外部 API 失敗或被廣告阻擋器攔截時能優雅隱藏，不破壞版面。
   - 嚴禁在 `/life/knowledge/index.html` 總覽頁以循環呼叫計數 API 的方式讀取各篇數值，避免僅瀏覽目錄頁就灌水各篇文章之瀏覽數。
 
+---
+
+## 8. Content Routing Constitution (內容自動分流與發布憲法)
+
+當使用者提供新文章、筆記、曲目解析、歌單或活動紀錄而未指定放置頁面時，AI Agent 須依下列特徵自動判斷目標位置（詳細發布 SOP 參見 `.agents/skills/life-content-router/SKILL.md`）：
+
+* **路線 A：`/life/playlist.html`（現場播歌紀錄與歌單時間軸）**
+  - **判斷訊號**：含特定日期與舞會場地（如 Brass Monkey、Copa）、Tally 回饋連結（`tally.so/r/...`）、Spotify 活動播放清單（`open.spotify.com/playlist/...`），或針對當晚現場的簡短「播歌心裡話」。
+  - **執行原則**：置頂新增至 `life/playlist.html` 時間軸頂端，並走第 4 節「例行快速通道」自動開 PR 並 `--merge` 部署上線。
+* **路線 B：`/life/knowledge/`（舞蹈與音樂知識專區）**
+  - **判斷訊號**：具長期保存與教學價值之內容（Evergreen），如音樂結構解析（Clave、Son Timing、Conga）、單曲深度拆解、編曲與舞步對應、播歌選曲哲學或舞池文化探討（即使內含單曲 YouTube/Spotify 示範連結亦屬此類）。
+  - **執行原則**：以 `life/knowledge/_template.html` 建立新文章，同步更新 `life/knowledge/index.html`、`sitemap.xml` 與 `llms.txt`，並恪遵第 7 節時間戳記與 Vercount 規範。
+* **路線 C：雙軌分流＋雙向互連（混合型內容）**
+  - **判斷訊號**：同時包含「某場特定派對歌單/Tally」與「可獨立成篇的深度音樂/舞蹈解析」。
+  - **執行原則**：嚴禁硬塞同一頁；將場次歌單與短心得放入 `/life/playlist.html`，知識長文獨立成篇放入 `/life/knowledge/<slug>.html`，並於兩側互相加上超連結。
+* **曖昧邊界處理**：若素材過短或資訊不足以明確歸類（例如僅數句單曲感想，既無活動日期也無知識結構），先向使用者提出 1 個簡短確認問題再動手。
+
+
 
