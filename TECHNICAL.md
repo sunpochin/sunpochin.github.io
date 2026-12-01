@@ -368,20 +368,41 @@ life/
 
 ---
 
-## 13. 靜態站點開發效能優化與批次工具鏈 (Static Site Performance & Batch Toolchain)
+## 13. 知識文章時間戳記與單篇瀏覽數統計架構 (Article Timestamps & Page Views)
 
-### 13.1 決策背景與痛點分析 (Context & Pain Points)
+### 13.1 決策背景與動機 (Context & Rationale)
+為了讓讀者清楚掌握每篇知識文章的發布時間與最後修訂時間，並能即時查看單篇文章的瀏覽人次，在維持純靜態網站零建置工具鏈（Zero-Build）的前提下，導入以下雙軌機制：
+1. **憲法規範 + 輔助腳本管理發布／修改時間**：
+   - 於 [`AGENTS.md`](AGENTS.md) 第 7 條規範所有 `/life/knowledge/` 文章（含 `_template.html`）須在 `.article-meta-row` 顯示語意化 `<time>`（精確至 `YYYY-MM-DD HH:mm`），並與 `JSON-LD` 的 `datePublished` / `dateModified`（ISO 8601 `+08:00`）完全同步。
+   - 新增 [`scripts/update-article-meta.py`](scripts/update-article-meta.py)，支援一鍵更新「最後更新時間」與 `--check` 一致性檢查，避免人工編輯時漏改。
+2. **Vercount 單篇瀏覽數計數**：
+   - 於每篇文章頁尾非同步載入 `https://events.vercount.one/js`，並於 `.article-meta-row` 放置預設隱藏（`display: none;`）的 `vercount_container_page_pv` 容器。當 API 成功回應時才顯示瀏覽次數；若遭廣告阻擋器攔截或連線逾時，則維持隱藏以確保版面完整。
+   - 內層搭配 `.article-meta-item-inner`（`inline-flex`），避免 Vercount 將外層容器切換為 `display: inline` 時破壞 SVG 圖示與文字的垂直置中對齊。
+
+### 13.2 排除的替代方案 (Rejected Alternatives)
+
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **使用瀏覽器端 `document.lastModified` 自動顯示修改時間** | GitHub Pages 為靜態部署，HTTP header 中的 `Last-Modified` 反映的是最近一次全站部署時間，而非單篇文章真實修訂時間，會導致所有文章顯示相同的過期／錯誤日期。 |
+| **使用 `counterapi.dev/v1` 或 `busuanzi.ibruce.info`** | `counterapi.dev` v1 API 已棄用（HTTP 410）且 v2 需註冊與金鑰；傳統不蒜子（`busuanzi.ibruce.info`）偶有海外連線不穩或憑證問題，相較之下 Vercount 透過 Cloudflare CDN 派送且支援 localStorage 快取降級，穩定度更佳。 |
+| **在 `/life/knowledge/index.html` 總覽頁批次查詢各篇瀏覽數** | Vercount 端點以「造訪紀錄」方式計數，若在總覽頁循環呼叫各篇文章 URL，會導致訪客僅瀏覽目錄頁就灌水所有文章的瀏覽次數，造成數據失真。 |
+
+---
+
+## 14. 靜態站點開發效能優化與批次工具鏈 (Static Site Performance & Batch Toolchain)
+
+### 14.1 決策背景與痛點分析 (Context & Pain Points)
 在進行全站專案代號（如 `jia-jian-log` 遷移至 `family-health-note`）或品牌正名（如「家簡錄」更正為「家健錄」）時，若 AI 代理器採取「單檔開啟 ➔ 單一區塊修改 ➔ 再次開啟」的微操迴圈（Micro-loop），會產生以下嚴重瓶頸：
 1. **極度漫長之 LLM Round-trip**：一次全局改名可能耗費超過 200 個 Tool Call 步驟與 12 分鐘以上等待時間，絕大部分時間浪費在網路傳輸與微小字詞推論。
 2. **缺乏單一指令的自動化驗證機制**：AI 依賴反覆執行 `grep` 與人工比對，容易遺漏邊角檔案（如特定樣式表註解或 JSON 鍵值）。
 
-### 13.2 為什麼不採用 Code Review Graph (CRG)？
+### 14.2 為什麼不採用 Code Review Graph (CRG)？
 經實測評估，在 `sunpochin.github.io` 靜態專案中引入 CRG 具備以下負面效應：
 * **AST 節點為 0**：CRG 基於 Tree-sitter 針對 TypeScript、JavaScript、Python、Swift、SQL 等高階語言建立 AST 函式調用與依賴半徑（在隔壁 `jia-jian-log` 具有 12,382 個節點與 128,273 條邊）。而本作品集為純靜態網站（HTML、CSS、JSON、Markdown），CRG 掃描結果為 0 檔案、0 節點，完全無法建立關聯圖譜。
 * **無法支援文字替換**：CRG 是「架構查詢工具」，不具備重構與批次字串替換能力。
 * **Prompt 膨脹與推論延遲**：引入 CRG MCP Server 會在每輪對話的 System Prompt 中注入整套工具規格，增加無謂的 Token 開銷並降低回應速度。
 
-### 13.3 批次工具鏈架構設計 (Batch Toolchain Design)
+### 14.3 批次工具鏈架構設計 (Batch Toolchain Design)
 
 為此專案量身打造輕量無外部依賴的自動化工具：
 1. **`scripts/fast-replace.sh`（全專案安全批次替換工具）**：
@@ -396,7 +417,7 @@ life/
      - 關鍵靜態資源（圖片與專頁）是否存在（防止破圖與 404）。
    - 結合 `AGENTS.md` 憲法 §4.1，作為提交與發布前之強制驗證防線。
 
-### 13.4 排除的替代方案 (Rejected Alternatives)
+### 14.4 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
