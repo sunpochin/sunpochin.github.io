@@ -6,6 +6,7 @@
 - [雙人舞與拉丁音樂知識專區總覽](https://sunpochin.github.io/life/knowledge/): 原創舞池實戰指南、音樂結構辨識與經典舞曲歷史對比索引。
 - [Bachata 舞者實戰教學：Mambo 段聽覺判斷與 Footwork 步法拆解](https://sunpochin.github.io/life/knowledge/bachata-mambo.html): 以 5 部 YouTube 影片精確秒數示範如何聽辨 Bachata Mambo 段落過門訊號與對應 Shines 步法。
 - [從法國香頌歪歌到古巴大樂團狂想：Demetrio Muñiz《Taka Taka》與 1972 年原版對比賞析](https://sunpochin.github.io/life/knowledge/cuban-sound-project-taka-taka.html): 解析 Buena Vista Social Club 音樂總監如何改編 1972 年 Joe Dassin 名曲為 Salsa 舞池經典。
+- [Salsa 舞會實戰：如何用 Conga 抓到第 1 拍或第 5 拍？](https://sunpochin.github.io/life/knowledge/salsa-conga-1-5-beat.html): 給初學 Salsa 舞友的抓拍指南，利用 Conga 的 4、8 拍「咚咚」聲找回 1 或 5 拍，並附上第八拍重音範例。
 
 ## 生活與社交舞連結 (Life & Music)
 - [雙人舞與音樂生活筆記入口](https://sunpochin.github.io/life/): 收納知識分享、現場播歌歌單、Podcast 翻譯與歌詞翻譯部落格。
