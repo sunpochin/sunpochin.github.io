@@ -55,6 +55,17 @@
   background: #fef3c7;
 }
 
+/* YouTube 原音來源按鈕：以柔和紅系區分影音出處，維持與 Taplink / IG 按鈕一致的視覺層級 */
+.svetlana-ext-btn.yt-btn {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.svetlana-ext-btn.yt-btn:hover {
+  background: #fee2e2;
+}
+
 /* 三語感謝區塊（繁體中文 / Русский / English） */
 .trilingual-thanks-card {
   background: #fffbeb;
