@@ -465,3 +465,19 @@ life/
 | **僅建立 Skill 而不在 `AGENTS.md` 立憲** | 部分未主動觸發該 Skill 的代理或跨工具工作流可能忽略分流規則；將決策準則寫入 `AGENTS.md` §8 可確保 100% 強制生效。 |
 | **混合型內容整篇塞進 `playlist.html`** | 會讓時間軸卡片過於臃腫，且無法享有 `/life/knowledge/` 的獨立 SEO 結構化資料、時間戳記與單篇 Vercount 瀏覽統計。 |
 
+---
+
+## 16. `/life/` 更名 `/dance/` 與 Svetlana Ray《Salsa 開外掛》專區架構
+
+### 16.1 設計決策
+1. **路徑更名與向下相容導向**：將原 `life/` 目錄更名為 `dance/`（對應 `https://sunpochin.github.io/dance/`），並同步更新全站導覽、`sitemap.xml`、`llms.txt`、`robots.txt`、`services.json` 與 `scripts/update-article-meta.py`。同時於 `life/index.html` 保留輕量 `<meta http-equiv="refresh">` 與 `window.location.replace('../dance/')` 導向頁，確保舊書籤與外部引用不致出現 404。
+2. **Svetlana Ray 獨立專區 (`/svetlana/`)**：於 `dance/index.html` 的「精選生活與音樂連結」上方新增「Svetlana Ray 的 Salsa 開外掛」入口，導向獨立目錄 `/svetlana/`。專區繼承 `dance/knowledge/styles.css` 閱讀系統，提供 Row 條列文章索引、返回 `/dance` 導覽、Svetlana Ray 官方連結（`taplink.cc/svetlanaray` 與 `@svetlana_ray`）以及中文、俄文、英文三語授權致謝區塊。
+3. **首篇全文翻譯與統計規範**：新增 `svetlana/salsa-cheat-codes-ep2-how-to-copy-movements.html`，完整收錄 Episode 2《How To Copy Movements》繁體中文翻譯，並比照知識文章納入 ISO 8601 (`+08:00`) 時間戳記、`JSON-LD` (`Article`) 與 Vercount 單篇瀏覽計數。
+
+### 16.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接刪除 `life/` 而不留任何導向** | 過去已公開分享 `/life/` 連結或被搜尋引擎收錄，直接刪除會造成舊訪客 404 斷鏈；保留輕量 `life/index.html` 導向即可零成本維持相容性。 |
+| **將 Svetlana Ray 翻譯文章直接放進 `/dance/knowledge/`** | 使用者明確指定獨立網址 `https://sunpochin.github.io/svetlana` 與專屬 Row 列表、三語致謝及老師個人連結，獨立 `/svetlana/` 目錄更符合系列授權專區的定位與擴充性。 |
+
+
