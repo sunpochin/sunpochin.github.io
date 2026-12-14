@@ -15,6 +15,7 @@
 - [Svetlana Ray 的 Salsa 開外掛](https://sunpochin.github.io/svetlana/): 經 Svetlana Ray 老師授權翻譯之《Salsa Cheat Codes》Podcast 繁體中文專區。
 - [Salsa Cheat Codes Episode 1: Find your Teacher（找到適合你的老師）](https://sunpochin.github.io/svetlana/salsa-cheat-codes-ep1-find-your-teacher.html): 完整繁體中文翻譯與 Salsa 專有名詞註解，解析三種老師類型與 10 個判斷好老師的跡象。
 - [Salsa Cheat Codes Episode 2: How To Copy Movements（如何複製動作）](https://sunpochin.github.io/svetlana/salsa-cheat-codes-ep2-how-to-copy-movements.html): 完整繁體中文翻譯，拆解分析、協調、同步與細節化四階段練舞心法。
+- [Salsa Cheat Codes Episode 4: Psychological Tricks（加速學舞的七個心理學技巧）](https://sunpochin.github.io/svetlana/salsa-cheat-codes-ep4-psychological-tricks.html): 含 YouTube 原音與完整繁體中文翻譯，介紹語言輔助、舒適圈推進、單要素疊加、自然加速、放鬆張力、意動訓練與課後自錄複習曲線。
 - [Salsa Cheat Codes Episode 5: Stay Motivated（如何在訓練中保持動力）](https://sunpochin.github.io/svetlana/salsa-cheat-codes-ep5-stay-motivated.html): 完整繁體中文翻譯（附 YouTube 原音連結），從心理學分享 8 個讓練舞保持動力與喜悅的秘訣。
 - [pachinko 的 Spotify 歌單與活動回饋列表](https://sunpochin.github.io/dance/playlist.html): 歷次派對現場播歌 Spotify 歌單與舞者匿名回饋。
 - [血壓測量計時器 (722 雙次量測休息倒數)](https://sunpochin.github.io/dance/blood-pressure.html): 專為長輩與高血壓患者設計的 60 秒量測倒數工具。
