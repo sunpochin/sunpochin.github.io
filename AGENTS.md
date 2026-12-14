@@ -79,6 +79,7 @@ Never run destructive commands without explicit user approval.
 為確保每次修改都能即時看到畫面變化，且多個並行工作在不同 worktree 進行時互不干擾，所有 AI Agent 與開發者須遵守：
 * **禁止以 Merge PR 作為預覽手段**：日常樣式微調、版面開發與新頁面製作，嚴禁透過「直接 merge 到 `main`」來觀察 GitHub Pages 變化（避免 1～2 分鐘部署延遲、污染 Git 歷史，以及未完成改動彼此覆蓋）。
 * **Worktree 獨立動態 Port 預覽**：必須在**當前開發的 worktree 目錄內**執行 `./scripts/preview.sh`（可選 `--no-browser`），腳本會自動探測未佔用的動態 Port（預設從 `4173` 起跳）並啟動僅監聽該 worktree 目錄的 `live-server` hot-reload 伺服器。嚴禁在主目錄（`main`）啟動固定 Port 的伺服器來預覽其他 worktree，亦嚴禁不同 worktree 共用同一 Port。
+* **完成後回報 Localhost Preview 位置**：每次任務完成（尤其涉及頁面、樣式或內容修改時），必須在最終回報的 `### Preview` 區塊明確告知使用者去哪裡看本機預覽——包含可點擊的 `http://127.0.0.1:<PORT>/<變更頁面路徑>` 網址、對應的 worktree 路徑與啟動指令（若預覽伺服器已於背景啟動，請保留該 worktree 至 PR 合併或使用者確認檢視完畢後再清理）。
 * **例行快速通道例外**：僅第 4 節定義之低風險純靜態內容例行更新（例如在 `/life/playlist.html` 或 `/dance/playlist.html` 新增已知格式之 Tally 連結與 Spotify 歌單），得依例行快速通道直接開立 PR 並 `--merge` 部署上線。
 
 
@@ -99,6 +100,9 @@ When finishing implementation or git-related work, the final response must end w
 - **Commit**: `<short-sha>` (if a commit was created)
 - **PR**: Query via `gh pr view --json url --jq '.url'`
   - Pull Request URL: `https://github.com/<owner>/<repo>/pull/<number>`
+
+### Preview
+- **Localhost URL**: `http://127.0.0.1:<port>/<path>` (for any visual/page/content work; state the worktree path and `./scripts/preview.sh` command if not kept running)
 
 ---
 
