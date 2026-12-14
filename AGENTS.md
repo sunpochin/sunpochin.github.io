@@ -157,5 +157,35 @@ When finishing implementation or git-related work, the final response must end w
   - **執行原則**：嚴禁硬塞同一頁；將場次歌單與短心得放入 `/life/playlist.html`，知識長文獨立成篇放入 `/life/knowledge/<slug>.html`，並於兩側互相加上超連結。
 * **曖昧邊界處理**：若素材過短或資訊不足以明確歸類（例如僅數句單曲感想，既無活動日期也無知識結構），先向使用者提出 1 個簡短確認問題再動手。
 
+---
+
+## 9. IG Reel Short Video Generation Constitution (IG Reel 短影片自動化產出規範)
+
+當使用者要求為文章（如 Svetlana Ray 系列或雙人舞知識文章）產出 **Instagram Reel 短影片（`.mp4`）** 時，所有 AI Agent 須依下列標準化流程執行，確保視覺版面、安全邊界、音樂版權與輸出規格一致：
+
+1. **版面設計與安全邊界（1080 × 1920 直式圖卡）**：
+   - 使用獨立 HTML/CSS 範本渲染為 **7 張左右**之高對比深色卡片（`1080x1920`，建議背景 `radial-gradient(circle at 80% 15%, #271515 0%, #09090b 45%, #09090b 100%)`，繁體中文黑體字型 `"PingFang TC", "Noto Sans TC", sans-serif`，重點金黃 `#fbbf24`、警示紅 `#ef4444`）。
+   - **IG Reels 安全邊界（Safe Area）**：強制保留 `padding: 190px 150px 300px 88px;`，避開頂部狀態列、右側按讚/留言圖示欄與底部文案遮罩區。
+   - **節奏與篇幅**：每張卡片停留約 `4.8s`～`6.0s`，首張放吸睛 Hook（痛點提問），中段以編號/圖示清單或重點框拆解核心觀念，末張放總結 CTA 與導流網址（如 `sunpochin.github.io/svetlana` 及原作者 `@svetlana_ray`）。
+2. **無頭瀏覽器截圖渲染（HTML → PNG）**：
+   - 透過本機 Google Chrome Headless 將每張 HTML 圖卡輸出為 `1080x1920` PNG：
+     ```bash
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+       --headless --disable-gpu --hide-scrollbars --window-size=1080,1920 \
+       --screenshot=<out.png> "file://<slide.html>"
+     ```
+   - 產出後須抽樣檢視至少首張與多項目卡片 PNG，確認無文字溢位、裁切或重疊。
+3. **無版權原生 Salsa 配樂合成（Python `wave`）**：
+   - 使用 Python 標準函式庫（`math`、`struct`、`wave`）於 44.1 kHz 合成 **180 BPM** 原生 Salsa 節奏配樂（含 **2-3 Son Clave**、正拍 **Cowbell**、切分 **Tumbao Bass** 與 **Piano Montuno** 和弦行進 `Am → F → G → E7`），並加上首尾淡入淡出（約 `0.8s`），確保無版權爭議且具備舞池律動感。
+4. **FFmpeg 轉場與成片封裝（PNG + WAV → MP4）**：
+   - 使用 `ffmpeg` 將各張 PNG 以 `fps=30,format=yuv420p` 與 `xfade=transition=fade:duration=0.4` 串接淡入淡出轉場，並混入合成音軌：
+     - 視訊編碼：`libx264`、`-preset medium`、`-crf 20`、`-pix_fmt yuv420p`
+     - 音訊編碼：`aac`、`-b:a 192k`、`-shortest`
+     - 串流最佳化：`-movflags +faststart`
+5. **產物存放與驗證**：
+   - 暫存 HTML/PNG/WAV 統一置於當前對話之 `scratch/` 目錄，最終 `.mp4` 輸出至 Artifact 目錄（如 `svetlana-cheat-code-<ep>-reel.mp4`），避免將大型二進位影片檔誤提交進 Git 倉庫（除非明確指定）。
+   - 完成後須執行 `ffprobe` 驗證 `1080x1920` 解析度、`h264` + `aac` 編碼與實際總秒數，並於最終回報提供 `.mp4` 絕對路徑。
+
+
 
 
