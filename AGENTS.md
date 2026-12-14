@@ -75,6 +75,12 @@ Never run destructive commands without explicit user approval.
   ```
 * **完成後清理**：PR 推上遠端並完成開立（或依例行快速通道 `--merge`）後，執行 `git worktree remove ../sunpochin-worktrees/<worktree-name>` 清理暫存工作區，並視需要執行 `git worktree prune`。
 
+### 4.3 本地即時預覽與多 Worktree 隔離規範 (Local Hot-Reload Preview & Multi-Worktree Isolation)
+為確保每次修改都能即時看到畫面變化，且多個並行工作在不同 worktree 進行時互不干擾，所有 AI Agent 與開發者須遵守：
+* **禁止以 Merge PR 作為預覽手段**：日常樣式微調、版面開發與新頁面製作，嚴禁透過「直接 merge 到 `main`」來觀察 GitHub Pages 變化（避免 1～2 分鐘部署延遲、污染 Git 歷史，以及未完成改動彼此覆蓋）。
+* **Worktree 獨立動態 Port 預覽**：必須在**當前開發的 worktree 目錄內**執行 `./scripts/preview.sh`（可選 `--no-browser`），腳本會自動探測未佔用的動態 Port（預設從 `4173` 起跳）並啟動僅監聽該 worktree 目錄的 `live-server` hot-reload 伺服器。嚴禁在主目錄（`main`）啟動固定 Port 的伺服器來預覽其他 worktree，亦嚴禁不同 worktree 共用同一 Port。
+* **例行快速通道例外**：僅第 4 節定義之低風險純靜態內容例行更新（例如在 `/life/playlist.html` 或 `/dance/playlist.html` 新增已知格式之 Tally 連結與 Spotify 歌單），得依例行快速通道直接開立 PR 並 `--merge` 部署上線。
+
 
 ---
 

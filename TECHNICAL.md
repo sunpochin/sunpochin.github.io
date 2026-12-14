@@ -480,4 +480,24 @@ life/
 | **直接刪除 `life/` 而不留任何導向** | 過去已公開分享 `/life/` 連結或被搜尋引擎收錄，直接刪除會造成舊訪客 404 斷鏈；保留輕量 `life/index.html` 導向即可零成本維持相容性。 |
 | **將 Svetlana Ray 翻譯文章直接放進 `/dance/knowledge/`** | 使用者明確指定獨立網址 `https://sunpochin.github.io/svetlana` 與專屬 Row 列表、三語致謝及老師個人連結，獨立 `/svetlana/` 目錄更符合系列授權專區的定位與擴充性。 |
 
+---
+
+## 17. 本地 Hot-Reload 預覽與多 Worktree 隔離機制 (Local Preview Architecture)
+
+### 17.1 問題背景
+本專案採 `AGENTS.md` §4.2 的 Git Worktree 隔離開發流程（主目錄鎖定 `main`，各任務於 `../sunpochin-worktrees/<worktree-name>` 平行推進）。若依賴每次修改後 merge PR 至 `main` 再透過 GitHub Pages 查看變化，除了等待編譯與 CDN 快取延遲外，更會導致多個並行的 worktree 互相覆蓋線上預覽並污染 Git 歷史。
+
+### 17.2 設計決策：`scripts/preview.sh` 動態 Port + `live-server`
+1. **Worktree 自我定位**：腳本以 `BASH_SOURCE[0]` 反推所在 worktree 根目錄並顯示分支名稱，確保每個 worktree 只監聽與服務自身的檔案。
+2. **動態空閒 Port 探測**：透過 Python `socket` 從 `4173` 起自動尋找未被佔用的本機 Port（`127.0.0.1`），讓多個 worktree 能同時啟動各自的 hot-reload 伺服器而互不衝突。
+3. **非侵入式零依賴與雙模式**：優先使用 `live-server`（或 `npx --yes live-server`）提供存檔即重整的 hot-reload 體驗，不須在專案內維護 `package.json` 或 `node_modules`；在非互動式終端（如 AI 背景執行）自動帶入 `--no-browser` 避免搶佔使用者桌面視窗，若離線或缺乏 Node 環境則自動降級為 `python3 -m http.server`。
+4. **憲法級規範**：於 `AGENTS.md` §4.3 明訂「日常預覽一律走本地 worktree hot-reload，禁止靠 merge PR 看畫面」，僅保留低風險例行內容（如歌單與 Tally 連結更新）走快速通道。
+
+### 17.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接 Merge PR 看 GitHub Pages** | 每次等待部署耗時數十秒至數分鐘，且多 worktree 同時推向 `main` 會互相干擾並產生大量無意義的調整 commit。 |
+| **主目錄開單一固定 Port 伺服器** | 主目錄鎖定於 `main`，無法反映各個 worktree 分支的即時修改，多任務並行時也無法同時比對不同分支畫面。 |
+| **引入 Vite / Webpack 打包工具** | 本專案為零建置步驟（Zero-Build）純靜態站點，引入 bundler 與 `package.json` 會平白增加依賴維護成本與部署複雜度。 |
+
 
