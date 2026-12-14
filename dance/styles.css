@@ -1,7 +1,7 @@
 /*
 檔案用途：生活筆記專用樣式表 (Life Portal Stylesheet)
-所在層：sunpochin.github.io/life/styles.css
-主要關聯：由 sunpochin.github.io/life/index.html 載入，繼承主門牌 Clean Editorial Slate 樣式
+所在層：sunpochin.github.io/dance/styles.css
+主要關聯：由 sunpochin.github.io/dance/index.html 載入，繼承主門牌 Clean Editorial Slate 樣式
 */
 
 /* 引入主門牌共享 Token 與基本卡片網格樣式 */
@@ -25,7 +25,7 @@
 
 /*
   生活專區共用麵包屑導覽
-  設計原因：提供由子專頁（如 /life/playlist.html）快速返回 Life 首頁與站點首頁之路徑指示
+  設計原因：提供由子專頁（如 /dance/playlist.html）快速返回 Life 首頁與站點首頁之路徑指示
 */
 .breadcrumb-nav {
   display: flex;
@@ -62,7 +62,7 @@
 /*
   現場播歌歌單專頁 (Playlist Page) 專用樣式
   設計原因：
-  1. 獨立專頁佈局提供充裕的閱讀版面，避免大量活動紀錄擠壓 /life/ 門牌目錄。
+  1. 獨立專頁佈局提供充裕的閱讀版面，避免大量活動紀錄擠壓 /dance/ 門牌目錄。
   2. 依憲法謙遜原則不自稱 DJ，心得標籤統一為「播歌心裡話」。
   3. 各活動紀錄卡片包含等寬字體日期、曲風標籤、播歌心裡話與雙操作按鈕，兼顧聽歌與填寫回饋體驗。
 */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步更新或檢查 /life/knowledge/ 文章的發布／修改時間與瀏覽數結構。
+"""同步更新或檢查 /dance/knowledge/ 文章的發布／修改時間與瀏覽數結構。
 
 用法：
   python3 scripts/update-article-meta.py <html_path>   # 將指定文章的最後更新時間改為現在 (+08:00)
@@ -16,7 +16,7 @@ from pathlib import Path
 
 # 固定使用台灣時區 (+08:00)，避免在不同 CI 環境或系統時區下產出不一致的時間字串
 TZ_TAIPEI = timezone(timedelta(hours=8))
-KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "life" / "knowledge"
+KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "dance" / "knowledge"
 
 
 def format_now_taipei() -> tuple[str, str]:
@@ -86,7 +86,7 @@ def check_article(html_path: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="更新或檢查知識文章時間戳記與瀏覽數設定")
     parser.add_argument("target", nargs="?", help="要更新最後修改時間的文章 HTML 路徑")
-    parser.add_argument("--check", action="store_true", help="檢查 /life/knowledge/ 所有文章與範本是否合規")
+    parser.add_argument("--check", action="store_true", help="檢查 /dance/knowledge/ 所有文章與範本是否合規")
     args = parser.parse_args()
 
     if args.check:
