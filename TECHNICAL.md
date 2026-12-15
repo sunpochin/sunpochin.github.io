@@ -520,5 +520,21 @@ life/
 | **引入第三方 Web Component（如 `lite-youtube-embed` npm 套件）** | 本站為 Zero-Build 純靜態架構，引入外部套件或 CDN JS 反而多出一筆請求與版本維護成本；25 行原生 JS + 既有的 `dance/knowledge/styles.css` 更輕量且完全可控。 |
 | **將封面圖下載存進 Git 倉庫** | 每部影片都下載實體 JPG 會膨脹倉庫體積，且直接讀取 YouTube 官方 CDN `i.ytimg.com` 單張縮圖僅約 20~40 KB，快取效率更佳。 |
 
+---
+
+## 19. 「Svetlana Ray 教你分析你的 Salsa 跳舞錄影」獨立專頁與 AI SEO 設計 (`/svetlana-how-to-analyze-your-salsa/`)
+
+### 19.1 設計決策與 URL 結構考量
+1. **採用根目錄資料夾 `svetlana-how-to-analyze-your-salsa/index.html`**：讓使用者指定的 `https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa` 在 GitHub Pages 與本地 `live-server` 皆能以乾淨網址（自動對應 `index.html`）正確回傳 `text/html`，並具備高辨識度的英語關鍵字 slug。
+2. **以結構化資料與雙向導覽補強 AI SEO (GEO)**：雖然根目錄 URL 在路徑層級上不位於 `/svetlana/` 之下，但透過 `BreadcrumbList` JSON-LD（`/` → `/dance/` → `/svetlana/` → `/svetlana-how-to-analyze-your-salsa/`）、`Article` JSON-LD（含 `isBasedOn` 連結至 YouTube 原片 `vUQd8c0P7So`）、`/svetlana/` 索引頁獨立區塊導流，以及 `sitemap.xml` 與 `llms.txt` 登錄，確保搜尋引擎與 LLM 爬蟲能明確理解其歸屬於 Svetlana Ray 教學知識叢集。
+3. **沿用既有基礎設施**：共用 `../svetlana/styles.css` 出版物排版樣式、`../dance/knowledge/yt-lite.js` 輕量 YouTube 封面圖點擊載入器，以及 Vercount 單篇瀏覽次數統計與 ISO 8601 (`+08:00`) 時間戳記。
+
+### 19.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **建立無副檔名檔案 `svetlana-how-to-analyze-your-salsa`** | 靜態伺服器缺少 `.html` 副檔名會無法正確推斷 `Content-Type: text/html`，可能導致瀏覽器直接下載檔案而非渲染網頁。 |
+| **強制改為 `/svetlana/how-to-analyze-your-salsa/`** | 雖在目錄階層上更緊密，但不符合使用者期望的簡短獨立網址；改以 `BreadcrumbList` JSON-LD 與 `llms.txt` 補足語意歸屬即可兼顧兩者優勢。 |
+
+
 
 
