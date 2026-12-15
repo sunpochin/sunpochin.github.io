@@ -1,9 +1,9 @@
 <!--
   檔案用途：Svetlana Ray 教你分析你的 Salsa 跳舞錄影 — 系列專頁與第一篇（標準一：重心位置）
-  所在層：sunpochin.github.io/svetlana-how-to-analyze-your-salsa/index.html
+  所在層：sunpochin.github.io/svetlana/how-to-analyze-your-salsa/index.html
   設計決策說明：
-  1. 採用獨立目錄 + index.html，使 https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa 可直接以乾淨網址提供服務，同時透過 BreadcrumbList JSON-LD 與 /svetlana/ 建立明確的語意階層關係，兼顧關鍵字 URL 與 AI SEO (GEO) 檢索。
-  2. 沿用 ../svetlana/styles.css 樣式表，維持全站一致的出版物閱讀排版、時間戳記 (ISO 8601 +08:00) 與 Vercount 單篇瀏覽數計數機制。
+  1. 採用 /svetlana/how-to-analyze-your-salsa/index.html 子目錄結構，讓 https://sunpochin.github.io/svetlana/how-to-analyze-your-salsa 直接享有明確的主題叢集（Topic Cluster）階層、AI 爬蟲前綴收錄優勢與統一的流量統計篩選。
+  2. 沿用 ../styles.css 樣式表，維持全站一致的出版物閱讀排版、時間戳記 (ISO 8601 +08:00) 與 Vercount 單篇瀏覽數計數機制。
   3. 完整保留第一篇（YouTube: vUQd8c0P7So）關於「重心位置：前腳掌 vs. 腳跟」與三位志願者（Hoda、Dasha、Raquel）實例拆解的繁體中文翻譯。
 -->
 <!DOCTYPE html>
@@ -19,11 +19,11 @@
 
   <!-- Open Graph 社群卡片設定 -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa/">
+  <meta property="og:url" content="https://sunpochin.github.io/svetlana/how-to-analyze-your-salsa/">
   <meta property="og:title" content="Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第一篇：重心位置）">
   <meta property="og:description" content="Svetlana Ray 拆解分析 Salsa 舞蹈影片的八個標準。第一篇解析如何從腳步是否 sticky（有黏性）、meaty（飽滿），判斷重心在前腳掌還是腳跟。">
 
-  <link rel="canonical" href="https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa/">
+  <link rel="canonical" href="https://sunpochin.github.io/svetlana/how-to-analyze-your-salsa/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,7 +32,7 @@
         "@type": "Article",
         "headline": "Svetlana Ray 教你分析你的 Salsa 跳舞錄影 — 第一篇：重心位置（前腳掌 vs. 腳跟）",
         "description": "Svetlana Ray 老師分享分析 Salsa 舞蹈影片的八個標準。第一篇透過三位舞者影片實例，詳解如何檢視重心是否穩定控制在前腳掌（balls of your foot）而非腳跟。",
-        "url": "https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa/",
+        "url": "https://sunpochin.github.io/svetlana/how-to-analyze-your-salsa/",
         "isBasedOn": "https://www.youtube.com/watch?v=vUQd8c0P7So",
         "inLanguage": "zh-TW",
         "datePublished": "2026-12-15T16:53:00+08:00",
@@ -77,7 +77,7 @@
             "@type": "ListItem",
             "position": 4,
             "name": "Svetlana Ray 教你分析你的 Salsa 跳舞錄影",
-            "item": "https://sunpochin.github.io/svetlana-how-to-analyze-your-salsa/"
+            "item": "https://sunpochin.github.io/svetlana/how-to-analyze-your-salsa/"
           }
         ]
       }
@@ -86,10 +86,10 @@
   </script>
 
   <!-- 向量 SVG 門牌圖示 -->
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 
   <!-- 引入 Svetlana 專區共用樣式表 -->
-  <link rel="stylesheet" href="../svetlana/styles.css">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
@@ -99,18 +99,18 @@
 
       <!-- 麵包屑導覽 -->
       <nav class="breadcrumb-nav" aria-label="路徑導覽">
-        <a href="../" class="breadcrumb-link">
+        <a href="../../" class="breadcrumb-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
           首頁
         </a>
         <span class="breadcrumb-separator">/</span>
-        <a href="../dance/" class="breadcrumb-link">
+        <a href="../../dance/" class="breadcrumb-link">
           <span aria-hidden="true">💃</span> Dance 雙人舞專區 (/dance)
         </a>
         <span class="breadcrumb-separator">/</span>
-        <a href="../svetlana/" class="breadcrumb-link">
+        <a href="../" class="breadcrumb-link">
           <span aria-hidden="true">🚀</span> Svetlana Ray 的 Salsa 開外掛
         </a>
         <span class="breadcrumb-separator">/</span>
@@ -154,10 +154,10 @@
 
       <!-- Svetlana Ray 官方連結與本集 YouTube 影片 -->
       <div class="svetlana-links-row" aria-label="Svetlana Ray 官方連結與頁面導覽">
-        <a href="../svetlana/" class="svetlana-ext-btn">
+        <a href="../" class="svetlana-ext-btn">
           <span>← 回到 /svetlana</span>
         </a>
-        <a href="../dance/" class="svetlana-ext-btn">
+        <a href="../../dance/" class="svetlana-ext-btn">
           <span>💃 回到 /dance</span>
         </a>
         <a href="https://www.youtube.com/watch?v=vUQd8c0P7So" target="_blank" rel="noopener noreferrer" class="svetlana-ext-btn yt-btn">
@@ -300,13 +300,13 @@
 
       <!-- 頁底返回導覽 -->
       <div class="article-footer-nav">
-        <a href="../svetlana/" class="back-btn">
+        <a href="../" class="back-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           回到 Svetlana Ray 的 Salsa 開外掛
         </a>
-        <a href="../dance/" class="back-btn">
+        <a href="../../dance/" class="back-btn">
           💃 回到 /dance 雙人舞專區
         </a>
       </div>
@@ -320,15 +320,15 @@
       <div class="footer-content">
         <p>&copy; <span id="year">2026</span> 孫柏青 SunPoChin (Pachinko). All rights reserved.</p>
         <p class="footer-subtext">
-          <a href="../svetlana/" style="color: var(--accent-primary); text-decoration: none;">Svetlana Ray 的 Salsa 開外掛</a> &bull;
-          <a href="../dance/" style="color: var(--accent-primary); text-decoration: none;">回到 /dance</a>
+          <a href="../" style="color: var(--accent-primary); text-decoration: none;">Svetlana Ray 的 Salsa 開外掛</a> &bull;
+          <a href="../../dance/" style="color: var(--accent-primary); text-decoration: none;">回到 /dance</a>
         </p>
       </div>
     </div>
   </footer>
 
   <!-- 載入輕量 YouTube 靜態封面圖點擊載入器與 Vercount 單篇瀏覽次數計數腳本 -->
-  <script defer src="../dance/knowledge/yt-lite.js"></script>
+  <script defer src="../../dance/knowledge/yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
