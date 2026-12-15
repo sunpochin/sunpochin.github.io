@@ -161,6 +161,19 @@
         </div>
       </section>
 
+      <!-- YouTube 原音 Podcast 輕量靜態封面圖嵌入：點擊後才動態載入 iframe，避免手機端初次載入負擔 -->
+      <div class="video-wrapper" data-yt-id="bfXCH_--leI" data-yt-query="list=PLvXeLe3LIwbcUwtmTc8hjr85GgnnbKOOu" data-yt-title="Svetlana Ray - Salsa Cheat Codes Episode 2: How To Copy Movements">
+        <button type="button" class="yt-lite-trigger" aria-label="播放影片：Svetlana Ray - Salsa Cheat Codes Episode 2: How To Copy Movements">
+          <img src="https://i.ytimg.com/vi/bfXCH_--leI/hqdefault.jpg" alt="Svetlana Ray - Salsa Cheat Codes Episode 2: How To Copy Movements" loading="lazy" decoding="async">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+      <p class="video-caption">
+        ▲ 原音 YouTube：<a href="https://www.youtube.com/watch?v=bfXCH_--leI&amp;list=PLvXeLe3LIwbcUwtmTc8hjr85GgnnbKOOu&amp;index=6" target="_blank" rel="noopener noreferrer">Salsa Cheat Codes Episode 2（播放清單第 2 集）</a>
+      </p>
+
       <div class="callout-box">
         <div class="callout-title">📝 譯註與來源說明</div>
         <p style="margin-bottom: 0.5rem;">
@@ -382,7 +395,8 @@
     </div>
   </footer>
 
-  <!-- 載入 Vercount 單篇瀏覽次數計數腳本 -->
+  <!-- 載入輕量 YouTube 靜態封面圖點擊載入器與 Vercount 瀏覽計數 -->
+  <script defer src="../dance/knowledge/yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
