@@ -543,3 +543,17 @@ life/
 
 
 
+---
+
+## 20. Svetlana 專區雙子目錄分流架構 (`/svetlana/cheatcodes/` 與 `/svetlana/analyze/`)
+
+### 20.1 設計決策與網址結構
+1. **系列分流**：將原本平鋪在 `/svetlana/` 根目錄的 Podcast 翻譯文章收攏至 `svetlana/cheatcodes/`（如 `ep1-find-your-teacher.html`），並將八大錄影分析系列收攏至 `svetlana/analyze/`（如 `part1-weight-placement.html`），讓兩個系列擁有清楚的資料夾與 URL 階層，同時保留英文語意關鍵字（slug）。
+2. **舊網址無痛轉址**：因 GitHub Pages 無伺服器端 301 Redirect，於舊路徑（`svetlana/salsa-cheat-codes-ep*.html` 與 `svetlana/how-to-analyze-your-salsa/index.html`）保留輕量 `<meta http-equiv="refresh">` + `canonical` 轉址頁，避免既有的社群連結與搜尋索引失效；同時於 `svetlana/cheatcodes/index.html` 與 `svetlana/analyze/index.html` 放置導回 `/svetlana/` 的跳轉頁，防止使用者截斷網址時出現 404。
+3. **跨站設定同步**：全面更新 `svetlana/index.html`、各文章相對路徑（`../styles.css`、`../../favicon.svg`、`../../dance/`）、`canonical` / `og:url` / `JSON-LD`、`sitemap.xml` 與 `llms.txt`。
+
+### 20.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接刪除舊 HTML 檔案** | GitHub Pages 沒有伺服器端轉址，直接刪除會讓已分享出去的舊網址立刻 404。 |
+| **純編號 URL（如 `ep1`、`analyze-1`）** | 雖較短，但會失去 URL 本身的英文主題關鍵字語意，不如 `ep1-find-your-teacher.html` 兼顧可讀性與 SEO。 |
