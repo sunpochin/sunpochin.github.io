@@ -3,7 +3,7 @@
   所在層：sunpochin.github.io/svetlana/cheatcodes/ep3-how-to-form-skills.html
   設計決策說明：
   1. 完整收錄 Svetlana Ray《Salsa Cheat Codes》第 3 集繁體中文翻譯，保留技能形成三階段（動作基礎、能力、技能）與 Salsa／心理學專有名詞。
-  2. 嵌入原音 YouTube 影片播放器（使用 youtube-nocookie.com 隱私增強網域）並附上原影片連結，方便讀者邊聽原音邊對照繁中譯文。
+  2. 採用輕量 YouTube 靜態封面圖嵌入（yt-lite.js Facade 模式，點擊後才載入 youtube-nocookie.com 播放器）並附上原影片連結，兼顧手機端載入速度與邊聽原音邊對照繁中譯文的體驗。
   3. 沿用全站知識文章的時間戳記 (ISO 8601 +08:00) 與 Vercount 單篇瀏覽數規範，並附上三語授權致謝與 Svetlana 老師官方連結。
 -->
 <!DOCTYPE html>
@@ -33,7 +33,7 @@
     "url": "https://sunpochin.github.io/svetlana/cheatcodes/ep3-how-to-form-skills.html",
     "inLanguage": "zh-TW",
     "datePublished": "2026-12-15T16:10:00+08:00",
-    "dateModified": "2026-12-16T02:02:00+08:00",
+    "dateModified": "2026-12-16T03:28:00+08:00",
     "author": {
       "@type": "Person",
       "name": "Svetlana Ray",
@@ -107,7 +107,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>最後更新 <time class="article-modified-time" datetime="2026-12-16T02:02:00+08:00">2026-12-16 02:02</time></span>
+          <span>最後更新 <time class="article-modified-time" datetime="2026-12-16T03:28:00+08:00">2026-12-16 03:28</time></span>
         </div>
         <!-- 瀏覽數統計容器：預設隱藏，待 Vercount 回傳數值後由 vercount.one 自動顯示 -->
         <div class="article-meta-item article-views-meta" id="vercount_container_page_pv" style="display: none;">
@@ -167,15 +167,14 @@
         </div>
       </section>
 
-      <!-- YouTube 原音 Podcast 嵌入區塊：使用 youtube-nocookie.com 兼顧隱私與播放體驗 -->
-      <div class="video-wrapper">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/JWGwOQ0lAwQ?list=PLvXeLe3LIwbcUwtmTc8hjr85GgnnbKOOu"
-          title="Svetlana Ray - Salsa Cheat Codes Episode 3: How To Form Skills"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+      <!-- YouTube 原音 Podcast 輕量靜態封面圖嵌入：點擊後才動態載入 iframe，避免手機端初次載入負擔 -->
+      <div class="video-wrapper" data-yt-id="JWGwOQ0lAwQ" data-yt-query="list=PLvXeLe3LIwbcUwtmTc8hjr85GgnnbKOOu" data-yt-title="Svetlana Ray - Salsa Cheat Codes Episode 3: How To Form Skills">
+        <button type="button" class="yt-lite-trigger" aria-label="播放影片：Svetlana Ray - Salsa Cheat Codes Episode 3: How To Form Skills">
+          <img src="https://i.ytimg.com/vi/JWGwOQ0lAwQ/hqdefault.jpg" alt="Svetlana Ray - Salsa Cheat Codes Episode 3: How To Form Skills" loading="lazy" decoding="async">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
       </div>
       <p class="video-caption">
         ▲ 原音 YouTube：<a href="https://www.youtube.com/watch?v=JWGwOQ0lAwQ&amp;list=PLvXeLe3LIwbcUwtmTc8hjr85GgnnbKOOu&amp;index=6" target="_blank" rel="noopener noreferrer">Salsa Cheat Codes Episode 3: How To Form Skills</a>
@@ -425,7 +424,8 @@
     </div>
   </footer>
 
-  <!-- 載入 Vercount 單篇瀏覽次數計數腳本 -->
+  <!-- 載入輕量 YouTube 靜態封面圖點擊載入器與 Vercount 單篇瀏覽次數計數腳本 -->
+  <script defer src="../../dance/knowledge/yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
   <!-- 載入 GoatCounter 單篇不重複訪客統計與顯示腳本 -->
   <script data-goatcounter="https://pachinko.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
