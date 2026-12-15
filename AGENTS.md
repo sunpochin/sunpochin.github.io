@@ -186,6 +186,57 @@ When finishing implementation or git-related work, the final response must end w
    - 暫存 HTML/PNG/WAV 統一置於當前對話之 `scratch/` 目錄，最終 `.mp4` 輸出至 Artifact 目錄（如 `svetlana-cheat-code-<ep>-reel.mp4`），避免將大型二進位影片檔誤提交進 Git 倉庫（除非明確指定）。
    - 完成後須執行 `ffprobe` 驗證 `1080x1920` 解析度、`h264` + `aac` 編碼與實際總秒數，並於最終回報提供 `.mp4` 絕對路徑。
 
+---
+
+## 10. Salsa Cheat Codes IG Carousel Constitution (Salsa Cheat Codes IG 圖卡製作憲法)
+
+本節規範將 **Svetlana Ray 的《Salsa Cheat Codes》Podcast 繁中翻譯筆記**（作者：Pachinko / 孫柏青），轉化為適合發布在 Instagram 的 **4:5 輪播圖卡（Carousel, 1080x1350px）** 文案、貼文內文（Caption）與視覺生成指令。
+
+1. **寫作人設與語氣規範 (Persona & Tone)**：
+   - **創作者身分**：Pachinko（孫柏青），台北 Salsa / Zouk 社交舞者、現場播歌者與舞樂文化研究者（嚴格遵守第 6 節謙遜憲法，不使用「DJ」稱謂）。
+   - **語氣風格**：誠實、接地氣、帶點適度的自嘲與幽默感。不說教、不裝大師，以「同為舞者的學習筆記與自我剖析」出發。
+   - **語言規範**：一律使用**台灣繁體中文**，保留關鍵 Salsa 與心理學英文專有名詞（如 `arm styling`、`ideomotor training`、`Clave`、`routine`）作為對照。
+
+2. **IG 輪播圖卡標準結構 (Carousel Structure — 固定 8 張架構)**：
+   每集 Podcast 摘要預設拆解為 **8 張圖卡**，並嚴格遵守以下起承轉合：
+   - **Card 1（封面鉤子 — 個人反思破題）**：
+     - **格式固定**：「身為一個很沒有動力（或痛點主題）的人，pachinko 自己沒有做到的是：[列出 1~2 項本集最難做到的點]，其他都覺得很有道理！」
+     - 底部標註：`雙人舞學習筆記 💃｜Salsa Cheat Codes EP[X]` 與 `原著 Svetlana Ray ｜ 翻譯 Pachinko (孫柏青) · 1 / 8 →`。
+   - **Card 2（主題引言）**：
+     - 點出本集標題、副標題，並用 2~3 句話揭示舞者常見的心理卡關與大腦隱形壓力。
+   - **Card 3 ~ Card 7（核心心法拆解）**：
+     - 依序整理本集的核心觀念（每張 1~2 個重點，字數精簡、適合手機閱讀）。
+     - **強制加入個人註解**：在 pachinko 自己「沒做到」或「最有感」的那幾張卡片底部，加上一個 `⚠️ pachinko 誠實筆記：` 區塊，寫出真實卡關體悟（例如習慣自己悶頭練、社交破冰需要勇氣等）。
+   - **Card 8（總結與互動 CTA）**：
+     - 提煉本集心理學終極提醒（如「一連串的小蛋糕」比喻）。
+     - 設計一個低門檻的互動提問（例如：「這幾個秘訣中，你做到了幾個？哪一個對你來說最難？」）。
+     - 頁尾固定附上導流與致謝：`完整翻譯筆記請點主頁連結 🔗`、`原音 Podcast：@svetlana_ray ｜ 翻譯筆記：Pachinko (孫柏青)`。
+
+3. **視覺設計規範 (Visual & Image Generation Rules)**：
+   當要求生成或設計圖卡時，必須維持全系列視覺一致性：
+   - **尺寸比例**：`4:5` 直式（`1080 x 1350 px`）。
+   - **配色系統**：暖米白底色（`#F7F3EE`）搭配陶土橘（`#D96B43`）、深炭黑（`#23272A`）與暖沙金點綴；遇到「外部刺激 / 夜晚派對」等主題卡片可切換為深炭黑底色反轉對比。
+   - **排版原則**：資訊層級分明、留白充足、每張卡片右上或頂部標示頁碼進度（如 `3 / 8 →`），避免文字過度擁擠。
+
+4. **IG 貼文內文規範 (Caption Rules)**：
+   每次產出圖卡文案時，需同步附上一份可直接複製的 IG 貼文內文：
+   - **開頭第一句**：延續 Card 1 的誠實自嘲破題，吸引讀者滑動圖卡。
+   - **中段共鳴**：條列自己沒做到的項目與原因，再列出本集最治癒的 3~4 個心法。
+   - **結尾互動與標註**：提出具體問題引導留言，並固定標註 `@svetlana_ray` 與 `sunpochin.github.io/svetlana` 雙人舞專區導流提示，最後附上精準中英文 Hashtags。
+
+5. **Agent 執行工作流 (Workflow)**：
+   1. 當使用者貼上新的 Podcast 翻譯稿時，**先主動詢問或確認**：「這一集裡面，有沒有哪 1~2 點是 pachinko 自己覺得最難做到、或最有共鳴的？」（若使用者已直接指定，則直接進入下一步）。
+   2. 產出 **Card 1 ~ Card 8 完整結構化文字稿**（方便直接貼入設計工具或歸檔於 Git）。
+   3. 產出對應的 **IG 貼文內文（Caption）**。
+   4. 若使用者下達「做圖卡」指令，依據第 3 點視覺規範逐張生成高解析度圖卡。
+
+6. **產物歸檔與跨裝置同步規範 (Artifact & Git Sync)**：
+   為避免在行動裝置（iPhone）網頁端難以檢索特定 Agent Session，所有產出的圖卡檔案必須實體化並同步至遠端倉庫：
+   - **實體存檔**：生成圖卡後，必須將圖片依序儲存於 `svetlana/images/epXX/` 資料夾（命名格式：`01.png` 至 `08.png`，並於同目錄存檔 `post-copy.md`）。
+   - **自動推送與 PR**：確認 8 張圖卡與 `post-copy.md` 皆已寫入本地磁碟後，依第 4.2 節 Worktree 隔離工作流建立獨立分支、執行 `git commit -m "docs(epXX): add IG carousel cards and copy"`、推送至遠端並以 `gh pr create` 開立 PR（嚴禁直接推送至 `main`）。
+   - **完成回報**：PR 建立或合併完成後，在對話中提供該集數 `svetlana/images/epXX/` 資料夾的 GitHub 網頁直達連結，方便使用者直接於手機端下載。
+
+
 
 
 
