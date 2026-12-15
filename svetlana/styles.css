@@ -231,3 +231,15 @@
     padding: 1.1rem 1.15rem;
   }
 }
+
+/* 文章內文超連結樣式：提供清楚的可點擊視覺線索，讓系列集數間的內部連結更易讀 */
+.article-body p a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.article-body p a:hover {
+  color: #1d4ed8;
+}
