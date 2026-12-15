@@ -557,3 +557,26 @@ life/
 | :--- | :--- |
 | **直接刪除舊 HTML 檔案** | GitHub Pages 沒有伺服器端轉址，直接刪除會讓已分享出去的舊網址立刻 404。 |
 | **純編號 URL（如 `ep1`、`analyze-1`）** | 雖較短，但會失去 URL 本身的英文主題關鍵字語意，不如 `ep1-find-your-teacher.html` 兼顧可讀性與 SEO。 |
+
+---
+
+## 21. AI 憲法模組化拆分與多平台轉接器架構 (`AGENTS.md` + `docs/ai/` + Thin Adapters)
+
+### 21.1 設計決策
+隨著專案規範擴展至 11 節（近 30 KB），單一 `AGENTS.md` 導致任何小修改都會一次載入 IG Reel `ffmpeg` 參數、IG Carousel 8 張圖卡規則與 YouTube 輕量嵌入規格，造成 Context 膨脹與跨任務注意力稀釋（context 錯亂）。本次重構採用 **Single Source of Truth + Modular Sub-docs + Thin Adapters** 架構：
+1. **精簡核心憲法 (`AGENTS.md`)**：僅保留所有任務通用的核心規範（工具定位、Prime Directive 四原則、安全邊界、Worktree 隔離與預覽規範、回報格式）及第 6 節「領域子規範按需載入索引」。
+2. **領域子檔案 (`docs/ai/`)**：將專業規範拆為三個互不干擾的模組，Agent 僅於觸發該任務時按需讀取：
+   - `docs/ai/music-and-content.md`：謙遜播歌稱謂、知識文章時間戳記與 Vercount、三路線內容分流。
+   - `docs/ai/ig-media-production.md`：IG Reel 短影片規格、Salsa Cheat Codes Carousel 圖卡與 Comment-to-DM CTA 規範。
+   - `docs/ai/frontend-performance.md`：Lite YouTube Embed 靜態封面圖嵌入規範。
+3. **跨平台 Thin Adapters（AGY / Claude / GPT）**：
+   - **Antigravity (AGY)**：`GEMINI.md`（約 20 行）指向 `AGENTS.md` 與 `docs/ai/`，補充 Scout 角色與 Worktree / `ctx_search` 習慣。
+   - **Claude Code**：`CLAUDE.md`（約 20 行）指向 `AGENTS.md` 與 `docs/ai/`，補充 Main Surgeon 角色與審查職責。
+   - **GPT / Codex / Copilot**：Codex 原生讀取 `AGENTS.md`，並新增 `.github/copilot-instructions.md`（約 20 行）供 GitHub Copilot 與 GPT 生態使用。
+
+### 21.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **在 `GEMINI.md`、`CLAUDE.md`、`.github/copilot-instructions.md` 各自維護完整規則** | 三份檔案極易產生規則漂移（Rule Drift），未來每次修改憲法需同步改三處，違背 Single Source of Truth 原則。 |
+| **繼續將所有領域規範塞在單一 `AGENTS.md`** | 檔案已達 30 KB，與當下任務無關的媒體製作或音樂規則會持續消耗 Token 並干擾模型判斷。 |
+
