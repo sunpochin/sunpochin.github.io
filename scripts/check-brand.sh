@@ -81,6 +81,22 @@ if [[ $MISSING_ASSETS -eq 0 ]]; then
   echo "✅ 靜態關鍵資產檢查通過：所有首頁引用的圖片與主要專頁均存在"
 fi
 
+# 5. 檢查是否違反 Lite YouTube 規範（HTML 中直接嵌入 YouTube iframe）
+# 為何只掃描 .html：合法的 youtube-nocookie.com/embed/ 僅允許在 dance/knowledge/yt-lite.js 動態組裝，
+# 靜態 HTML 若出現 embed URL 代表直接放置了 iframe，會造成手機端初次載入就下載數百 KB 播放器資源。
+YOUTUBE_EMBED_MATCHES=$(grep -rnE "youtube(-nocookie)?\.com/embed/" . \
+  --include="*.html" \
+  --exclude-dir=".git" \
+  --exclude-dir="node_modules" || true)
+
+if [[ -n "$YOUTUBE_EMBED_MATCHES" ]]; then
+  echo "❌ 發現違反 Lite YouTube 規範的直接 iframe 嵌入（請改用 data-yt-id + yt-lite.js 靜態封面圖）："
+  echo "$YOUTUBE_EMBED_MATCHES"
+  ERRORS=$((ERRORS + 1))
+else
+  echo "✅ Lite YouTube 規範檢查通過：全站 HTML 無直接嵌入 YouTube iframe"
+fi
+
 echo "============================================================"
 if [[ $ERRORS -eq 0 ]]; then
   echo "🎉 全站檢查通過！沒有發現命名、網域或資源異常。"
