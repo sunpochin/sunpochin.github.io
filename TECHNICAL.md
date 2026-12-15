@@ -378,6 +378,9 @@ life/
 2. **Vercount 單篇瀏覽數計數**：
    - 於每篇文章頁尾非同步載入 `https://events.vercount.one/js`，並於 `.article-meta-row` 放置預設隱藏（`display: none;`）的 `vercount_container_page_pv` 容器。當 API 成功回應時才顯示瀏覽次數；若遭廣告阻擋器攔截或連線逾時，則維持隱藏以確保版面完整。
    - 內層搭配 `.article-meta-item-inner`（`inline-flex`），避免 Vercount 將外層容器切換為 `display: inline` 時破壞 SVG 圖示與文字的垂直置中對齊。
+3. **GoatCounter 單篇不重複訪客數（Per-Page Unique Visitors）**：
+   - 由於 Vercount 僅提供單頁總瀏覽次數（`page_pv`）與全站獨立訪客數（`site_uv`），不支援單頁去重複（`page_uv`），因此保留 Vercount 既有累積次數並補上 GoatCounter（`pachinko.goatcounter.com`）。
+   - 於每篇文章頁尾載入官方 `count.js` 與共用腳本 [`assets/js/goatcounter-views.js`](assets/js/goatcounter-views.js)，讀取 `/counter/<pathname>.json` 的 `count_unique` 顯示為「`X 人讀過`」。若後台尚未開啟公開計數（HTTP 403）、尚無紀錄（HTTP 404）或遭隱私擴充套件阻擋，容器維持隱藏不影響版面。
 
 ### 13.2 排除的替代方案 (Rejected Alternatives)
 
@@ -385,6 +388,8 @@ life/
 | :--- | :--- |
 | **使用瀏覽器端 `document.lastModified` 自動顯示修改時間** | GitHub Pages 為靜態部署，HTTP header 中的 `Last-Modified` 反映的是最近一次全站部署時間，而非單篇文章真實修訂時間，會導致所有文章顯示相同的過期／錯誤日期。 |
 | **使用 `counterapi.dev/v1` 或 `busuanzi.ibruce.info`** | `counterapi.dev` v1 API 已棄用（HTTP 410）且 v2 需註冊與金鑰；傳統不蒜子（`busuanzi.ibruce.info`）偶有海外連線不穩或憑證問題，相較之下 Vercount 透過 Cloudflare CDN 派送且支援 localStorage 快取降級，穩定度更佳。 |
+| **在每篇文章內嵌獨立的 GoatCounter `fetch` 腳本** | 在十餘篇靜態 HTML 重複貼上相同邏輯會造成維護困難，抽出單一共用腳本 [`assets/js/goatcounter-views.js`](assets/js/goatcounter-views.js) 可集中處理錯誤與降級邏輯。 |
+| **僅保留單一計數器而移除 Vercount** | 保留 Vercount 可延續既有的歷史累積瀏覽次數，同時以 GoatCounter 補足去重複人數指標，兩者在 `.article-meta-row` 分別顯示為「瀏覽 X 次」與「Y 人讀過」，語意清楚不衝突。 |
 | **在 `/life/knowledge/index.html` 總覽頁批次查詢各篇瀏覽數** | Vercount 端點以「造訪紀錄」方式計數，若在總覽頁循環呼叫各篇文章 URL，會導致訪客僅瀏覽目錄頁就灌水所有文章的瀏覽次數，造成數據失真。 |
 
 ---
