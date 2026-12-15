@@ -500,4 +500,25 @@ life/
 | **主目錄開單一固定 Port 伺服器** | 主目錄鎖定於 `main`，無法反映各個 worktree 分支的即時修改，多任務並行時也無法同時比對不同分支畫面。 |
 | **引入 Vite / Webpack 打包工具** | 本專案為零建置步驟（Zero-Build）純靜態站點，引入 bundler 與 `package.json` 會平白增加依賴維護成本與部署複雜度。 |
 
+---
+
+## 18. 輕量 YouTube 靜態封面圖嵌入機制 (Lite YouTube Facade)
+
+### 18.1 問題背景
+在文章中直接嵌入 `<iframe src="https://www.youtube-nocookie.com/embed/...">`（即使加上 `loading="lazy"`），只要播放器位於手機螢幕可視範圍內或接近頂部（如 `svetlana/salsa-cheat-codes-ep4-psychological-tricks.html`），手機瀏覽器一打開頁面就會立刻向 YouTube 請求並執行數百 KB 至 1 MB 以上的播放器 JS、CSS 與額外網路連線，造成行動端首屏載入變慢與耗電。
+
+### 18.2 設計決策
+1. **Facade 靜態封面圖模式**：在 `.video-wrapper` 上標註 `data-yt-id`、`data-yt-query`（選填，如 `list=...` 或 `start=...`）與 `data-yt-title`，初始 HTML 僅渲染 `<button class="yt-lite-trigger">`、來自 `i.ytimg.com/vi/<VIDEO_ID>/hqdefault.jpg` 的靜態縮圖與純 CSS/SVG 播放按鈕。
+2. **選用 `hqdefault.jpg` 搭配 `object-fit: cover`**：並非所有 YouTube 影片都提供 `maxresdefault.jpg`（部分舊片或非 1080p 影片會回傳 404 灰底佔位圖），而 `hqdefault.jpg`（480×360）為全站影片必備縮圖，搭配 `object-fit: cover` 可自動裁切上下 4:3 黑邊並完美填滿 16:9 `.video-wrapper`。
+3. **共用點擊載入器 (`dance/knowledge/yt-lite.js`)**：以約 25 行零依賴 Vanilla JS 事件委派，在點擊 `.yt-lite-trigger` 時才動態建立 `youtube-nocookie.com/embed/...` `<iframe>` 並自動附加 `autoplay=1`，讓讀者點一次就能直接播放。
+4. **全站一致性與憲法化**：將此規則寫入 `AGENTS.md` §11，並將既有的 `svetlana/salsa-cheat-codes-ep4-psychological-tricks.html`、`dance/knowledge/cuban-sound-project-taka-taka.html` 與 `dance/knowledge/bachata-mambo.html` 共 8 處嵌入全面切換為輕量模式。
+
+### 18.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **僅靠 `<iframe loading="lazy">`** | 當影片位於頁面頂部（Above the fold）時，`loading="lazy"` 會立即觸發載入，無法解決手機初次開頁的負擔。 |
+| **引入第三方 Web Component（如 `lite-youtube-embed` npm 套件）** | 本站為 Zero-Build 純靜態架構，引入外部套件或 CDN JS 反而多出一筆請求與版本維護成本；25 行原生 JS + 既有的 `dance/knowledge/styles.css` 更輕量且完全可控。 |
+| **將封面圖下載存進 Git 倉庫** | 每部影片都下載實體 JPG 會膨脹倉庫體積，且直接讀取 YouTube 官方 CDN `i.ytimg.com` 單張縮圖僅約 20~40 KB，快取效率更佳。 |
+
+
 

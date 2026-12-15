@@ -175,15 +175,14 @@
           </div>
         </div>
 
-        <!-- 影片一：Joe Dassin 原版 -->
-        <div class="video-wrapper">
-          <iframe 
-            src="https://www.youtube-nocookie.com/embed/YdP4YkCBlms" 
-            title="Joe Dassin - Taka takata (La femme du toréro) (1972)" 
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
+        <!-- 影片一：Joe Dassin 原版（輕量靜態封面圖，點擊後才載入 iframe） -->
+        <div class="video-wrapper" data-yt-id="YdP4YkCBlms" data-yt-title="Joe Dassin - Taka takata (La femme du toréro) (1972)">
+          <button type="button" class="yt-lite-trigger" aria-label="播放影片：Joe Dassin - Taka takata (La femme du toréro) (1972)">
+            <img src="https://i.ytimg.com/vi/YdP4YkCBlms/hqdefault.jpg" alt="Joe Dassin - Taka takata (La femme du toréro) (1972)" loading="lazy" decoding="async">
+            <span class="yt-lite-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
         </div>
         <p class="video-caption">▲ Joe Dassin —《Taka takata (La femme du toréro)》(1972 Columbia)：注意聽標誌性的響板聲與歐洲 Paso Doble 輕快曲風</p>
 
@@ -217,15 +216,14 @@
           在這張同名專輯中，Demetrio 特別挑選了這首歐洲洗腦老歌作為 <strong>Bonus Track《Taka Taka》</strong>。他抽乾了原版的歐洲流行糖衣，注入最純粹、最兇猛的<strong>古巴黑人律動（Afro-Cuban Grooves）、厚重長號矩陣與滾燙的 Son Montuno</strong>！
         </p>
 
-        <!-- 影片二：Cuban Sound Project 改編版 -->
-        <div class="video-wrapper">
-          <iframe 
-            src="https://www.youtube-nocookie.com/embed/nF6NhUC8JsY" 
-            title="Demetrio Muñiz & Cuban Sound Project - Taka Taka (Bonus Track)" 
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
+        <!-- 影片二：Cuban Sound Project 改編版（輕量靜態封面圖，點擊後才載入 iframe） -->
+        <div class="video-wrapper" data-yt-id="nF6NhUC8JsY" data-yt-title="Demetrio Muñiz &amp; Cuban Sound Project - Taka Taka (Bonus Track)">
+          <button type="button" class="yt-lite-trigger" aria-label="播放影片：Demetrio Muñiz &amp; Cuban Sound Project - Taka Taka (Bonus Track)">
+            <img src="https://i.ytimg.com/vi/nF6NhUC8JsY/hqdefault.jpg" alt="Demetrio Muñiz &amp; Cuban Sound Project - Taka Taka (Bonus Track)" loading="lazy" decoding="async">
+            <span class="yt-lite-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
         </div>
         <p class="video-caption">▲ Demetrio Muñiz &amp; Cuban Sound Project —《Taka Taka (Bonus Track)》(2015)：聽聽那撕裂空氣的長號重擊與古巴打擊樂</p>
 
@@ -427,7 +425,8 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
   </script>
-  <!-- 單篇瀏覽數計數（Vercount，非同步載入不阻塞畫面） -->
+  <!-- 輕量 YouTube 靜態封面圖點擊載入器與單篇瀏覽數計數（Vercount，非同步載入不阻塞畫面） -->
+  <script defer src="yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>

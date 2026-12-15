@@ -464,6 +464,65 @@
   border: 0;
 }
 
+/* 輕量 YouTube 靜態封面圖按鈕（點擊後才動態載入 iframe，避免手機端初次載入就下載肥大播放器腳本） */
+.yt-lite-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  display: block;
+}
+
+.yt-lite-trigger img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* hqdefault.jpg 原圖為 4:3，使用 cover 可自動裁切上下黑邊並填滿 16:9 容器 */
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.yt-lite-trigger:hover img,
+.yt-lite-trigger:focus-visible img {
+  transform: scale(1.02);
+  filter: brightness(0.88);
+}
+
+.yt-lite-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.yt-lite-trigger:hover .yt-lite-play,
+.yt-lite-trigger:focus-visible .yt-lite-play {
+  background: #dc2626;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.yt-lite-play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+}
+
 .video-caption {
   font-size: 0.875rem;
   color: var(--text-muted);
