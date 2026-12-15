@@ -117,6 +117,15 @@
             <span>瀏覽 <span id="vercount_value_page_pv">—</span> 次</span>
           </span>
         </div>
+        <!-- 單篇不重複訪客數（GoatCounter API 載入成功後才顯示，失敗或未開啟公開統計時保持隱藏） -->
+        <div id="goatcounter_container_page_uv" class="article-meta-item" data-goatcounter-site="pachinko" style="display: none;">
+          <span class="article-meta-item-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span><span id="goatcounter_value_page_uv">—</span> 人讀過</span>
+          </span>
+        </div>
       </div>
 
     </div>
@@ -428,5 +437,8 @@
   <!-- 輕量 YouTube 靜態封面圖點擊載入器與單篇瀏覽數計數（Vercount，非同步載入不阻塞畫面） -->
   <script defer src="yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
+  <!-- 載入 GoatCounter 單篇不重複訪客統計與顯示腳本 -->
+  <script data-goatcounter="https://pachinko.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script defer src="../../assets/js/goatcounter-views.js"></script>
 </body>
 </html>
