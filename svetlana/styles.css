@@ -184,6 +184,48 @@
   color: var(--accent-warm);
 }
 
+/* 區塊標題與集數/篇數進度徽章同行排列，讓系列結構與總篇數一目了然 */
+.svetlana-section-heading-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.svetlana-section-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* 尚未發布的後續篇數預告列：使用虛線邊框與停用懸浮位移，避免誤導使用者點擊不存在的頁面 */
+.svetlana-article-row--upcoming {
+  background: #f8fafc;
+  border-style: dashed;
+  border-color: var(--border-subtle);
+  opacity: 0.85;
+  cursor: default;
+}
+
+.svetlana-article-row--upcoming:hover {
+  transform: none;
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.svetlana-ep-badge--muted {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
 @media (max-width: 640px) {
   .svetlana-article-row {
     padding: 1.1rem 1.15rem;
