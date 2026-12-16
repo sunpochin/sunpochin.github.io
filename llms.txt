@@ -18,7 +18,8 @@
 - [Salsa Cheat Codes Episode 3: How To Form Skills（如何形成技能）](https://sunpochin.github.io/svetlana/cheatcodes/ep3-how-to-form-skills.html): 含 YouTube 原音與完整繁體中文翻譯，解析「動作基礎 → 能力 → 技能」三階段、五個過渡期特徵、單要素疊加與有意識／潛意識交替訓練法。
 - [Salsa Cheat Codes Episode 4: Psychological Tricks（加速學舞的七個心理學技巧）](https://sunpochin.github.io/svetlana/cheatcodes/ep4-psychological-tricks.html): 含 YouTube 原音與完整繁體中文翻譯，介紹語言輔助、舒適圈推進、單要素疊加、自然加速、放鬆張力、意動訓練與課後自錄複習曲線。
 - [Salsa Cheat Codes Episode 5: Stay Motivated（如何在訓練中保持動力）](https://sunpochin.github.io/svetlana/cheatcodes/ep5-stay-motivated.html): 完整繁體中文翻譯（附 YouTube 原音連結），從心理學分享 8 個讓練舞保持動力與喜悅的秘訣。
-- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影](https://sunpochin.github.io/svetlana/analyze/part1-weight-placement.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第一篇詳解如何從 sticky（有黏性）與 meaty（飽滿）的腳步判斷重心在前腳掌還是腳跟。
+- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第一篇：重心位置）](https://sunpochin.github.io/svetlana/analyze/part1-weight-placement.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第一篇詳解如何從 sticky（有黏性）與 meaty（飽滿）的腳步判斷重心在前腳掌還是腳跟。
+- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第二篇：重心方向）](https://sunpochin.github.io/svetlana/analyze/part2-weight-direction.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第二篇詳解伸直膝蓋時如何像爬樓梯般把重量往下踩進地板，將能量用於推進或身體協調。
 - [pachinko 的 Spotify 歌單與活動回饋列表](https://sunpochin.github.io/dance/playlist.html): 歷次派對現場播歌 Spotify 歌單與舞者匿名回饋。
 - [血壓測量計時器 (722 雙次量測休息倒數)](https://sunpochin.github.io/dance/blood-pressure.html): 專為長輩與高血壓患者設計的 60 秒量測倒數工具。
 
