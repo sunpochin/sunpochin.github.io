@@ -122,8 +122,6 @@
 
 原音 Podcast：@svetlana_ray
 繁中翻譯筆記：Pachinko (孫柏青)
-
-#Salsa #SalsaTaiwan #台北Salsa #雙人舞 #社交舞 #SalsaCheatCodes #學舞筆記 #Salsa學習 #SvetlanaRay #Pachinko舞樂筆記
 ```
 
 ---

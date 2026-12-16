@@ -79,7 +79,9 @@
        - **選用原則與 Bio 備援**：可視需求於內文結尾（Hashtags 之前）加上低門檻關鍵字領取連結話術，並務必附上個人檔案 Bio 連結作為備援（避免留言者關閉陌生訊息請求或未追蹤而無法收到私訊），例如：「**留言回覆 `dance` 我就把全文連結傳給你，省下你點我 IG bio 的時間 📩（若未開放陌生訊息或沒收到私訊，也可直接點我個人檔案 Bio 連結閱讀）**」（目的：1. 單字關鍵字降低留言與領取門檻；2. 減少 IG 內文網址不可點擊、須跳出至 Bio 找連結的流失摩擦，方便讀者取得文章連結；不宣稱私訊互動可提升演算法觸及）。
        - **置頂留言備援**：若搭配自動私訊，建議發布貼文後於留言區置頂一則提醒：「📌 小提醒：有追蹤才能直接收到私訊通知喔！沒追蹤的話記得去『陌生訊息』夾收信，或直接點主頁 Bio 連結 💌」。
        - **自動化 Bot 設定防踩坑（LinkDM / ManyChat）**：① 關鍵字須設為指定領取詞（如 `全文`、`筆記`、`+1`、`dance`）並勾選 `Exclude @Mentions`，**嚴禁設為 `Any word`** 以免誤觸純稱讚或標記朋友的路人；② 每篇貼文須於 `Posts & Reels` 獨立綁定對應網址並確認為 `Active` 且已按 `Save Changes`，**嚴禁勾選 `Apply Next Post to all future posts`** 導致不同集數錯亂；③ 私訊按鈕文字須明確（如 `點我看完整筆記 📖`），嚴禁保留預設 `Shop Now` 或測試字樣。人工私訊時亦須微調問候語，避免短時間內大量複製貼上相同文字被系統誤判為垃圾訊息。
-     - 固定標註 `@svetlana_ray` 與 `sunpochin.github.io/svetlana` 雙人舞專區導流提示，最後附上精準中英文 Hashtags。發布後須觀察 **24～48 小時**（因 IG 輪播具長尾推播效應，隔日仍可能觸發第 2 張圖再推薦），再評估是否調整後續題材。
+     - 固定標註 `@svetlana_ray` 與 `sunpochin.github.io/svetlana` 雙人舞專區導流提示。
+     - **Hashtag 省略與內文 SEO 原則（2025–2026 IG 官方實況）**：依據 Instagram 負責人 Adam Mosseri 公開說明與平台改版（已移除「追蹤特定 Hashtag」功能並對單篇貼文設定最多 5 個 Hashtag 上限），**Hashtag 已不再提升貼文觸及率**；IG 搜尋與推薦改以「**貼文內文與圖卡文字的自然語言關鍵字（SEO）**」以及「**私訊轉發率（Sends per Reach）> 收藏率（Saves）> 停留時間**」為核心。因此 **一律省略文末冗長 Hashtag 牆（預設 0 個）**，改將關鍵字（如 `Salsa`、`雙人舞`、`台北`、`Svetlana Ray`）自然融入內文即可。
+     - 發布後須觀察 **24～48 小時**（因 IG 輪播具長尾推播效應，隔日仍可能觸發第 2 張圖再推薦），再評估是否調整後續題材。
 
 5. **Agent 執行工作流 (Workflow)**：
    1. 當使用者貼上新的 Podcast 翻譯稿時，**先主動詢問或確認**：「這一集裡面，有沒有哪 1~2 點是 pachinko 自己覺得最難做到、或最有共鳴的？」（若使用者已直接指定，則直接進入下一步）。
@@ -88,7 +90,7 @@
    4. 若使用者下達「做圖卡」指令，依據第 3 點視覺規範逐張生成高解析度圖卡。
 
 6. **產物歸檔與跨裝置同步規範 (Artifact & Git Sync)**：
-   - **實體存檔**：生成圖卡後，必須將圖片依序儲存於 `svetlana/images/epXX/` 資料夾（命名格式：`01.png` 至 `08.png`，並於同目錄存檔 `post-copy.md`）。
+   - **實體存檔與 IG 內文紀錄**：生成圖卡或產出 IG 貼文內文後，必須將圖片依序儲存於 `svetlana/images/epXX/` 資料夾（命名格式：`01.png` 至 `08.png`），並於同目錄存檔 `post-copy.md`（完整保存 Card 1～Card 8 文字稿、**定稿版 IG 貼文內文 Caption** 與置頂留言備援），隨定稿一併 commit 留存 Git 紀錄。
    - **草稿先審後送（Draft-First Approval — `svetlana` 專區適用）**：針對 `svetlana` 相關之 IG 圖卡與貼文產出，**必須先在對話中讓使用者看過文字草稿並預覽圖卡確認**，待使用者明確同意定稿後，才執行 `svetlana/images/epXX/` 存檔、`git commit`、`push` 與 `gh pr create`；嚴禁未經草稿確認即每次微調就自動 commit、push 與開立 PR。
    - **定稿推送與 PR**：使用者確認定稿且 8 張圖卡與 `post-copy.md` 皆已寫入本地磁碟後，依 `AGENTS.md` Worktree 隔離工作流建立獨立分支、執行 `git commit -m "docs(epXX): add IG carousel cards and copy"`、推送至遠端並以 `gh pr create` 開立 PR（嚴禁直接推送至 `main`）。
    - **完成回報**：PR 建立或合併完成後，在對話中提供該集數 `svetlana/images/epXX/` 資料夾的 GitHub 網頁直達連結，方便使用者直接於手機端下載。
