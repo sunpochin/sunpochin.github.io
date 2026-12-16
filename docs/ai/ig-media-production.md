@@ -89,6 +89,7 @@
 
 6. **產物歸檔與跨裝置同步規範 (Artifact & Git Sync)**：
    - **實體存檔**：生成圖卡後，必須將圖片依序儲存於 `svetlana/images/epXX/` 資料夾（命名格式：`01.png` 至 `08.png`，並於同目錄存檔 `post-copy.md`）。
-   - **自動推送與 PR**：確認 8 張圖卡與 `post-copy.md` 皆已寫入本地磁碟後，依 `AGENTS.md` Worktree 隔離工作流建立獨立分支、執行 `git commit -m "docs(epXX): add IG carousel cards and copy"`、推送至遠端並以 `gh pr create` 開立 PR（嚴禁直接推送至 `main`）。
+   - **草稿先審後送（Draft-First Approval — `svetlana` 專區適用）**：針對 `svetlana` 相關之 IG 圖卡與貼文產出，**必須先在對話中讓使用者看過文字草稿並預覽圖卡確認**，待使用者明確同意定稿後，才執行 `svetlana/images/epXX/` 存檔、`git commit`、`push` 與 `gh pr create`；嚴禁未經草稿確認即每次微調就自動 commit、push 與開立 PR。
+   - **定稿推送與 PR**：使用者確認定稿且 8 張圖卡與 `post-copy.md` 皆已寫入本地磁碟後，依 `AGENTS.md` Worktree 隔離工作流建立獨立分支、執行 `git commit -m "docs(epXX): add IG carousel cards and copy"`、推送至遠端並以 `gh pr create` 開立 PR（嚴禁直接推送至 `main`）。
    - **完成回報**：PR 建立或合併完成後，在對話中提供該集數 `svetlana/images/epXX/` 資料夾的 GitHub 網頁直達連結，方便使用者直接於手機端下載。
    - **對話即時預覽（Inline Image Preview）**：生成圖卡後，除了存檔至 `svetlana/images/epXX/` 並推送 PR 外，必須將 `01.png` 至 `08.png` 複製一份至當前對話之 Artifact 目錄（如 `<ArtifactDir>/epXX/`），並於最終回覆中使用 Markdown 圖片語法（`![Card 01](/abs/path/to/01.png)` 或 `carousel`）直接內嵌呈現，讓使用者在對話視窗即可立即預覽所有圖卡，無須另開網頁或資料夾。
