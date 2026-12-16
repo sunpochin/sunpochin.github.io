@@ -20,8 +20,8 @@
 - [Salsa Cheat Codes Episode 5: Stay Motivated（如何在訓練中保持動力）](https://sunpochin.github.io/svetlana/cheatcodes/ep5-stay-motivated.html): 完整繁體中文翻譯（附 YouTube 原音連結），從心理學分享 8 個讓練舞保持動力與喜悅的秘訣。
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第一篇：重心位置）](https://sunpochin.github.io/svetlana/analyze/part1-weight-placement.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第一篇詳解如何從 sticky（有黏性）與 meaty（飽滿）的腳步判斷重心在前腳掌還是腳跟。
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第二篇：重心方向）](https://sunpochin.github.io/svetlana/analyze/part2-weight-direction.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第二篇詳解伸直膝蓋時如何像爬樓梯般把重量往下踩進地板，將能量用於推進或身體協調。
-- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第三篇：身體協調性）](https://sunpochin.github.io/svetlana/analyze/part3-coordination.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第三篇詳解 3D 立體協調性（肋骨前後帶動手臂）、核心張力與肩胛骨「架子（Shelf）」穩定。
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第三篇：髖部運作）](https://sunpochin.github.io/svetlana/analyze/part3-hips-work.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第三篇解析臀肌發力、前後旋轉髖骨與 Raquel、Dasha、Hauda 三位舞者實例。
+- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第四篇：身體協調性）](https://sunpochin.github.io/svetlana/analyze/part4-coordination.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第四篇詳解 3D 立體協調性（肋骨前後帶動手臂）、核心張力與肩胛骨「架子（Shelf）」穩定。
 - [pachinko 的 Spotify 歌單與活動回饋列表](https://sunpochin.github.io/dance/playlist.html): 歷次派對現場播歌 Spotify 歌單與舞者匿名回饋。
 - [血壓測量計時器 (722 雙次量測休息倒數)](https://sunpochin.github.io/dance/blood-pressure.html): 專為長輩與高血壓患者設計的 60 秒量測倒數工具。
 
