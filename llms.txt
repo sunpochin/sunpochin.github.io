@@ -23,6 +23,7 @@
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第三篇：髖部運作）](https://sunpochin.github.io/svetlana/analyze/part3-hips-work.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第三篇解析臀肌發力、前後旋轉髖骨與 Raquel、Dasha、Hauda 三位舞者實例。
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第四篇：身體協調性）](https://sunpochin.github.io/svetlana/analyze/part4-coordination.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第四篇詳解 3D 立體協調性（肋骨前後帶動手臂）、核心張力與肩胛骨「架子（Shelf）」穩定。
 - [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第五篇：對重心的回應）](https://sunpochin.github.io/svetlana/analyze/part5-response-on-weight.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第五篇解析 Follower 如何推地板與收縮腹斜肌回應引導，以及 Lead（Abed）如何用自身髖部重心引導而非手臂硬拉。
+- [Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第六篇：引帶與跟隨的發源點）](https://sunpochin.github.io/svetlana/analyze/part6-lats-and-frame.html): 八大 Salsa 舞蹈影片檢視標準繁體中文筆記，第六篇解析真正的架型（frame）在闊背肌而非肩膀胸口，並透過 Alexandra、Albert、Olya 示範肩胛骨放進口袋與「架子（the shelf）」體態。
 - [pachinko 的 Spotify 歌單與活動回饋列表](https://sunpochin.github.io/dance/playlist.html): 歷次派對現場播歌 Spotify 歌單與舞者匿名回饋。
 - [血壓測量計時器 (722 雙次量測休息倒數)](https://sunpochin.github.io/dance/blood-pressure.html): 專為長輩與高血壓患者設計的 60 秒量測倒數工具。
 
