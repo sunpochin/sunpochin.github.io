@@ -3,7 +3,7 @@
   所在層：sunpochin.github.io/svetlana/analyze/part2-weight-direction.html
   設計決策說明：
   1. 沿用 /svetlana/analyze/part1-weight-placement.html 的結構與 ../styles.css，確保八大標準系列擁有統一的閱讀體驗、SEO 階層與 Vercount 計數機制。
-  2. 由於本篇尚未提供獨立的 YouTube 影片 ID，刻意不填入推測性的假影片嵌入，僅保留系列連結與第一篇對照入口，避免無效縮圖或錯誤導向。
+  2. 採用輕量 YouTube 靜態封面圖嵌入（yt-lite.js）連結本篇原片（Tl0mwcV3W9A），點擊後才動態載入 iframe，兼顧行動端首屏載入速度。
   3. 完整保留使用者提供之第二篇逐字稿內容，並依概念與三位舞者（Dasha、Hauda、Raquel）實例分段，方便舞者對照自檢。
 -->
 <!DOCTYPE html>
@@ -33,6 +33,7 @@
         "headline": "Svetlana Ray 教你分析你的 Salsa 跳舞錄影 — 第二篇：伸直膝蓋時的重心（重量）方向",
         "description": "Svetlana Ray 老師分享分析 Salsa 舞蹈影片的八個標準。第二篇透過爬樓梯比喻與 Dasha、Hauda、Raquel 三位舞者影片實例，詳解伸直膝蓋時如何讓能量往下穿透地板，避免往上彈跳或從髖部漏掉。",
         "url": "https://sunpochin.github.io/svetlana/analyze/part2-weight-direction.html",
+        "isBasedOn": "https://www.youtube.com/watch?v=Tl0mwcV3W9A",
         "inLanguage": "zh-TW",
         "datePublished": "2026-12-16T16:23:41+08:00",
         "dateModified": "2026-12-16T16:23:41+08:00",
@@ -159,6 +160,9 @@
         <a href="./part1-weight-placement.html" class="svetlana-ext-btn">
           <span>📖 第一篇：重心位置</span>
         </a>
+        <a href="https://www.youtube.com/watch?v=Tl0mwcV3W9A" target="_blank" rel="noopener noreferrer" class="svetlana-ext-btn yt-btn">
+          <span>▶️ YouTube 原片（第二篇）</span>
+        </a>
         <a href="https://taplink.cc/svetlanaray" target="_blank" rel="noopener noreferrer" class="svetlana-ext-btn taplink-btn">
           <span>🔗 taplink.cc/svetlanaray</span>
         </a>
@@ -183,6 +187,19 @@
       </div>
 
       <h2>第二篇：標準二 — 伸直膝蓋時的「重心（重量）方向」</h2>
+
+      <!-- YouTube 原片輕量靜態封面圖嵌入：點擊後才動態載入 iframe，兼顧行動端首屏載入速度 -->
+      <div class="video-wrapper" data-yt-id="Tl0mwcV3W9A" data-yt-title="Svetlana Ray - How to analyze your Salsa dancing video (Part 2: Weight Direction)">
+        <button type="button" class="yt-lite-trigger" aria-label="播放影片：Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第二篇）">
+          <img src="https://i.ytimg.com/vi/Tl0mwcV3W9A/hqdefault.jpg" alt="Svetlana Ray 教你分析你的 Salsa 跳舞錄影（第二篇：重心方向）" loading="lazy" decoding="async">
+          <span class="yt-lite-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      </div>
+      <p class="video-caption">
+        Svetlana Ray 原片示範：點擊封面即可載入播放，對照 Dasha、Hauda 與 Raquel 三位舞者伸直膝蓋時的能量流向。
+      </p>
 
       <div class="callout-box" style="background: #f8fafc; border-color: var(--border-subtle); border-left-color: var(--accent-primary);">
         <div class="callout-title">🔍 本篇快速自檢重點</div>
@@ -248,6 +265,9 @@
           <a href="./part1-weight-placement.html" class="svetlana-ext-btn">
             <span>📖 上一篇：第一篇（重心位置）</span>
           </a>
+          <a href="https://www.youtube.com/watch?v=Tl0mwcV3W9A" target="_blank" rel="noopener noreferrer" class="svetlana-ext-btn yt-btn">
+            <span>▶️ YouTube 原片（第二篇）</span>
+          </a>
           <a href="https://taplink.cc/svetlanaray" target="_blank" rel="noopener noreferrer" class="svetlana-ext-btn taplink-btn">
             <span>🔗 taplink.cc/svetlanaray</span>
           </a>
@@ -286,7 +306,8 @@
     </div>
   </footer>
 
-  <!-- 載入 Vercount 單篇瀏覽次數計數腳本 -->
+  <!-- 載入輕量 YouTube 靜態封面圖點擊載入器與 Vercount 單篇瀏覽次數計數腳本 -->
+  <script defer src="../../dance/knowledge/yt-lite.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
