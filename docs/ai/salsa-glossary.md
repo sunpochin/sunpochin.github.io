@@ -12,9 +12,9 @@
 
 ---
 
-## 2. Footwork 100 招分類群組（Diego Rivera — Salsa On2 Footwork）
+## 2. Footwork 100 招分類群組（Rivera y Yaritza 的 Footworks 百式）
 
-參考來源歌單：[Diego Rivera Salsa On2 Footwork 100 Steps](https://www.youtube.com/playlist?list=PLTWMRScIuPdU)。
+參考來源歌單：[Rivera y Yaritza — Salsa On2 Footwork 100 Steps](https://www.youtube.com/playlist?list=PLTWMRScIuPdU)。
 以下為十大核心群組（`family` ID 與中文名稱對照），作為日後擴充與重新分類的標準依據：
 
 | Family ID | 群組名稱 | 分類核心定義與代表動作 |
@@ -32,14 +32,16 @@
 
 ---
 
-## 3. Partnerwork 100 招分類規範（下一階段擴充架構）
+## 3. Partnerwork 100 招分類規範（Rivera y Yaritza 的 Partnerworks 百式）
 
-對應 Footwork 100 招，後續新增 **Partnerwork 100 招** 時，採用以「**旋轉方向與引帶核心**」為主軸的分類法，首波確立兩大核心分類：
+參考來源歌單：[Rivera y Yaritza — Salsa On2 Partnerwork 100 Steps](https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8)（目前已收錄 Step 1–29/100，持續隨歌單更新）。
+採用以「**旋轉方向與引帶核心**」為主軸的分類法，確立三大分類（兩大轉向核心 + 基礎換位）：
 
 | Family ID | 群組名稱 | 分類核心定義 |
 | :--- | :--- | :--- |
-| `right-turn` | **Right Turn 類（右轉系）** | 以順時針右轉（Right Turn / Outside Turn）為核心軸線的雙人組合，包含雙手變化、Hammerlock、Copa 接右轉等。 |
-| `left-turn` | **Left Turn 類（左轉系）** | 以逆時針左轉（Left Turn / Inside Turn）為核心軸線的雙人組合，包含 Cross Body Lead Inside Turn、Reverse CBL、360 等。 |
+| `right-turn` | **Right Turn 類（右轉系）** | 以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。 |
+| `left-turn` | **Left Turn 類（左轉系）** | 以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。 |
+| `foundation-cbl` | **Foundation & CBL 基礎換位類** | Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。 |
 
 > **擴充原則**：未來若需細分基礎架型或過門（如 `cross-body-lead`、`copa-check`），須先更新本檔案表格與 `moves.json` 的 `partnerworkFamilies`，再執行生成腳本同步前端篩選器。
 

@@ -1,10 +1,13 @@
 {
   "meta": {
-    "title": "Salsa NY On2 Glossary — Footwork & Partnerwork",
+    "title": "Salsa NY On2 字彙表｜Rivera y Yaritza 的 Footworks 百式 & Partnerworks 百式",
     "sourcePlaylist": "https://www.youtube.com/playlist?list=PLTWMRScIuPdU",
-    "sourceCreator": "Diego Rivera",
+    "sourceCreator": "Rivera y Yaritza",
     "lastUpdated": "2026-12-18",
-    "constitution": "docs/ai/salsa-glossary.md"
+    "constitution": "docs/ai/salsa-glossary.md",
+    "footworkSeriesTitle": "Rivera y Yaritza 的 Footworks 百式",
+    "partnerworkSeriesTitle": "Rivera y Yaritza 的 Partnerworks 百式",
+    "partnerworkPlaylist": "https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8"
   },
   "footworkFamilies": [
     {
@@ -1086,6 +1089,318 @@
       "playlistIndex": 102,
       "playlistId": "PLTWMRScIuPdU",
       "sourceTitle": "K-Mambo, Step 100/100, Salsa On2 Footwork"
+    }
+  ],
+  "partnerworkFamilies": [
+    {
+      "id": "right-turn",
+      "label": "Right Turn 類（右轉系）",
+      "en": "Right Turn Family",
+      "desc": "以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。"
+    },
+    {
+      "id": "left-turn",
+      "label": "Left Turn 類（左轉系）",
+      "en": "Left Turn Family",
+      "desc": "以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。"
+    },
+    {
+      "id": "foundation-cbl",
+      "label": "Foundation & CBL 基礎換位類",
+      "en": "Foundation & CBL",
+      "desc": "Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。"
+    }
+  ],
+  "partnerworkMoves": [
+    {
+      "step": 1,
+      "id": "pw-step-01-basic-step",
+      "name": "Basic Step",
+      "family": "foundation-cbl",
+      "youtubeId": "MqshwGbOLAI",
+      "playlistIndex": 1,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Basic Step, Step 1/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 2,
+      "id": "pw-step-02-marching-right-turn",
+      "name": "Marching Right Turn",
+      "family": "right-turn",
+      "youtubeId": "bCT3rk-2d4w",
+      "playlistIndex": 2,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Marching Right Turn, Step 2/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 3,
+      "id": "pw-step-03-marching-left-turn",
+      "name": "Marching Left Turn",
+      "family": "left-turn",
+      "youtubeId": "R1O3AKdqEy8",
+      "playlistIndex": 3,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Marching Left Turn, Step 3/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 4,
+      "id": "pw-step-04-side-step",
+      "name": "Side Step",
+      "family": "foundation-cbl",
+      "youtubeId": "WZcWR1C4F_o",
+      "playlistIndex": 4,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Side Step, Step 4/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 5,
+      "id": "pw-step-05-crossbody-lead",
+      "name": "Crossbody Lead",
+      "family": "foundation-cbl",
+      "youtubeId": "QvvhFkvAtbk",
+      "playlistIndex": 5,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Crossbody Lead, Step 5/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 6,
+      "id": "pw-step-06-diagonal-back",
+      "name": "Diagonal Back",
+      "family": "foundation-cbl",
+      "youtubeId": "gySfeSFJt0M",
+      "playlistIndex": 6,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Diagonal Back, Step 6/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 7,
+      "id": "pw-step-07-right-turn",
+      "name": "Right Turn",
+      "family": "right-turn",
+      "youtubeId": "-gLHibOX2As",
+      "playlistIndex": 7,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Right Turn, Step 7/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 8,
+      "id": "pw-step-08-left-turn",
+      "name": "Left Turn",
+      "family": "left-turn",
+      "youtubeId": "Y6-FzXGJqcE",
+      "playlistIndex": 8,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Left Turn, Step 8/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 9,
+      "id": "pw-step-09-open-break",
+      "name": "Open Break",
+      "family": "foundation-cbl",
+      "youtubeId": "tZUSQGK1JWA",
+      "playlistIndex": 9,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Open Break, Step 9/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 10,
+      "id": "pw-step-10-half-turn",
+      "name": "Half Turn",
+      "family": "right-turn",
+      "youtubeId": "00xuaRzNwA4",
+      "playlistIndex": 10,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Half Turn, Step 10/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 11,
+      "id": "pw-step-11-crossbody-lead-inside-turn",
+      "name": "Crossbody Lead Inside Turn",
+      "family": "left-turn",
+      "youtubeId": "L8NrVtcxyYM",
+      "playlistIndex": 11,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Crossbody Lead Inside Turn, Step 11/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 12,
+      "id": "pw-step-12-360",
+      "name": "360",
+      "family": "left-turn",
+      "youtubeId": "qQH8qXzxGDQ",
+      "playlistIndex": 12,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "360, Step 12/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 13,
+      "id": "pw-step-13-outside-turn",
+      "name": "Outside Turn",
+      "family": "right-turn",
+      "youtubeId": "xdPEG-kQiVk",
+      "playlistIndex": 13,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Outside Turn, Step 13/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 14,
+      "id": "pw-step-14-elastic",
+      "name": "Elastic",
+      "family": "foundation-cbl",
+      "youtubeId": "B8b47oZ3KgY",
+      "playlistIndex": 14,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Elastic, Step 14/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 15,
+      "id": "pw-step-15-continuous-loop",
+      "name": "Continuous Loop",
+      "family": "left-turn",
+      "youtubeId": "UsaVciIystc",
+      "playlistIndex": 15,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Continuous Loop, Step 15/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 16,
+      "id": "pw-step-16-loop-360",
+      "name": "Loop 360",
+      "family": "left-turn",
+      "youtubeId": "TWxYXbsGgi4",
+      "playlistIndex": 16,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Loop 360, Step 16/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 17,
+      "id": "pw-step-17-extended-titanic",
+      "name": "Extended Titanic",
+      "family": "right-turn",
+      "youtubeId": "aqBqh3FWth4",
+      "playlistIndex": 17,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Extended Titanic, Step 17/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 18,
+      "id": "pw-step-18-elastic-with-turn",
+      "name": "Elastic with Turn",
+      "family": "right-turn",
+      "youtubeId": "zYUvm9-0grQ",
+      "playlistIndex": 21,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Elastic with Turn, Step 18/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 19,
+      "id": "pw-step-19-lasso",
+      "name": "Lasso",
+      "family": "right-turn",
+      "youtubeId": "6ezpPk6Uwgw",
+      "playlistIndex": 22,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Lasso, Step 19/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 20,
+      "id": "pw-step-20-mambo-jazz",
+      "name": "Mambo Jazz",
+      "family": "foundation-cbl",
+      "youtubeId": "w5qI2p2Sfsc",
+      "playlistIndex": 23,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Mambo Jazz, Step 20/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 21,
+      "id": "pw-step-21-touch-and-go",
+      "name": "Touch and Go",
+      "family": "foundation-cbl",
+      "youtubeId": "JemL313APy4",
+      "playlistIndex": 24,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Touch and Go, Step 21/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 22,
+      "id": "pw-step-22-ny-walk",
+      "name": "NY Walk",
+      "family": "foundation-cbl",
+      "youtubeId": "Cn2dcnSYnGc",
+      "playlistIndex": 25,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "NY Walk, Step 22/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 23,
+      "id": "pw-step-23-behind-the-back",
+      "name": "Behind the Back",
+      "family": "right-turn",
+      "youtubeId": "gWRjmV_HfsY",
+      "playlistIndex": 26,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Behind the Back, Step 23/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 24,
+      "id": "pw-step-24-copa-inside-turn",
+      "name": "Copa Inside Turn",
+      "family": "left-turn",
+      "youtubeId": "oL5lt0sJohA",
+      "playlistIndex": 27,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Copa Inside Turn, Step 24/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 25,
+      "id": "pw-step-25-copa-right-turn",
+      "name": "Copa Right Turn",
+      "family": "right-turn",
+      "youtubeId": "sHsUcaZqmY8",
+      "playlistIndex": 28,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Copa Right Turn, Step 25/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 26,
+      "id": "pw-step-26-shadow-titanic",
+      "name": "Shadow Titanic",
+      "family": "right-turn",
+      "youtubeId": "12UEv_aw1mk",
+      "playlistIndex": 29,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Shadow Titanic, Step 26/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 27,
+      "id": "pw-step-27-inside-turn-titanic",
+      "name": "Inside Turn Titanic",
+      "family": "left-turn",
+      "youtubeId": "EiuX2OD5lJc",
+      "playlistIndex": 30,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Inside Turn Titanic, Step 27/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 28,
+      "id": "pw-step-28-back-to-back",
+      "name": "Back to Back",
+      "family": "right-turn",
+      "youtubeId": "1Q98T1GkrMs",
+      "playlistIndex": 31,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Back to Back, Step 28/100, Salsa On2 Partnerwork"
+    },
+    {
+      "step": 29,
+      "id": "pw-step-29-toss-and-go",
+      "name": "Toss and Go",
+      "family": "foundation-cbl",
+      "youtubeId": "2u8R0A-lrHk",
+      "playlistIndex": 32,
+      "playlistId": "PLZx5Ru_U4Md8",
+      "sourceTitle": "Toss and Go, Step 29/100, Salsa On2 Partnerwork"
     }
   ]
 }
