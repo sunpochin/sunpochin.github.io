@@ -580,3 +580,18 @@ life/
 | **在 `GEMINI.md`、`CLAUDE.md`、`.github/copilot-instructions.md` 各自維護完整規則** | 三份檔案極易產生規則漂移（Rule Drift），未來每次修改憲法需同步改三處，違背 Single Source of Truth 原則。 |
 | **繼續將所有領域規範塞在單一 `AGENTS.md`** | 檔案已達 30 KB，與當下任務無關的媒體製作或音樂規則會持續消耗 Token 並干擾模型判斷。 |
 
+
+---
+
+## 22. Salsa NY On2 動作字彙表 (`/dance/glossary/` + `moves.json` + `docs/ai/salsa-glossary.md`)
+
+### 22.1 設計決策
+1. **Single Source of Truth + 靜態 HTML 輸出**：所有 100 招 Footwork 名稱、Step 編號、YouTube ID 與十大群組（Suzy Q、Flare、Pachanga、Crossover、Swing、Turns & Spins、Kicks & Taps、Clave、Partnerwork Mirror、Classic）統一維護於 `dance/glossary/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入 `dance/glossary/index.html` 的 DOM 與 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
+2. **分類憲法 (`docs/ai/salsa-glossary.md`)**：將 Footwork 十大群組與未來 Partnerwork 100 招（`Right Turn` / `Left Turn` 兩大核心分類）明確規範於子憲法，作為後續擴充更新的唯一依據。
+3. **效能與網域遷移**：100 支示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe）；路徑採用 `/dance/glossary/`，未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
+
+### 22.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **純客戶端 `fetch('moves.json')` 動態渲染詞條** | 部分輕量爬蟲與 AI 檢索器不會等待非同步 JS 渲染，將導致 100 招舞步名稱無法被穩定收錄。 |
+| **在頁面初始靜態放置 100 個 YouTube `<iframe>`** | 會觸發數十 MB 的播放器腳本與追蹤請求，嚴重拖慢手機首屏載入。 |

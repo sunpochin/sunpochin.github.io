@@ -1,0 +1,1091 @@
+{
+  "meta": {
+    "title": "Salsa NY On2 Glossary — Footwork & Partnerwork",
+    "sourcePlaylist": "https://www.youtube.com/playlist?list=PLTWMRScIuPdU",
+    "sourceCreator": "Diego Rivera",
+    "lastUpdated": "2026-12-18",
+    "constitution": "docs/ai/salsa-glossary.md"
+  },
+  "footworkFamilies": [
+    {
+      "id": "suzy-q",
+      "label": "Suzy Q 類",
+      "en": "Suzy Q Family",
+      "desc": "交叉踏步與重心左右移轉家族，Salsa On2 最具代表性的核心 Shines 語彙。"
+    },
+    {
+      "id": "flare",
+      "label": "Flare 類",
+      "en": "Flare Family",
+      "desc": "腿部畫圓掃腿與擺盪家族，強調髖關節延展與視覺張力。"
+    },
+    {
+      "id": "pachanga",
+      "label": "Pachanga 類",
+      "en": "Pachanga Family",
+      "desc": "源自古巴的膝蓋彈跳、滑步與雙腳交替律動。"
+    },
+    {
+      "id": "crossover",
+      "label": "Crossover 交叉行進類",
+      "en": "Crossovers & Walks",
+      "desc": "前後交叉換位與橫向、縱向行進腳步。"
+    },
+    {
+      "id": "swing",
+      "label": "Swing 擺盪類",
+      "en": "Swing Family",
+      "desc": "重心擺盪與圓弧方向切換步法。"
+    },
+    {
+      "id": "turns-spins",
+      "label": "Turns & Spins 旋轉類",
+      "en": "Turns, Spirals & Pivots",
+      "desc": "單人自轉、螺旋轉（Spiral）與軸心轉（Pivot / Hook）。"
+    },
+    {
+      "id": "kicks-taps",
+      "label": "Kicks & Taps 踢點類",
+      "en": "Kicks, Flicks & Taps",
+      "desc": "踢腿、勾腳（Flick）、點地（Tap）與切分頓點。"
+    },
+    {
+      "id": "clave-rhythm",
+      "label": "Clave 節奏音樂性類",
+      "en": "Clave & Syncopation",
+      "desc": "對準 2-3 / 3-2 Clave、Changui 與 Son 節奏型的腳步。"
+    },
+    {
+      "id": "partner-mirror",
+      "label": "Partnerwork 對應類",
+      "en": "Partnerwork Shines",
+      "desc": "在 Solo 狀態練習雙人引帶與跟隨（CBL / Inside / Outside Turn）的腳步。"
+    },
+    {
+      "id": "classic-style",
+      "label": "Classic 經典大招類",
+      "en": "Classic & Signature",
+      "desc": "經典 Mambo 致敬、身體律動與特色造型步法。"
+    }
+  ],
+  "partnerworkRoadmap": {
+    "status": "planned",
+    "targetCount": 100,
+    "families": [
+      {
+        "id": "right-turn",
+        "label": "Right Turn 類（右轉系）",
+        "en": "Right Turn Family",
+        "desc": "以順時針右轉為核心軸線的雙人組合（含雙手變化、Hammerlock、Copa 接右轉等）。"
+      },
+      {
+        "id": "left-turn",
+        "label": "Left Turn 類（左轉系）",
+        "en": "Left Turn Family",
+        "desc": "以逆時針左轉為核心軸線的雙人組合（含 Cross Body Lead Inside Turn、Reverse CBL、360 等）。"
+      }
+    ]
+  },
+  "footworkMoves": [
+    {
+      "step": 1,
+      "id": "step-01-suzy-q",
+      "name": "Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "RLRTwqXOSgY",
+      "playlistIndex": 1,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Suzy Q, Step 1/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 2,
+      "id": "step-02-suzy-q-plus",
+      "name": "Suzy Q Plus",
+      "family": "suzy-q",
+      "youtubeId": "NGIqolblTnc",
+      "playlistIndex": 2,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Suzy Q Plus, Step 2/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 3,
+      "id": "step-03-suzy-q-on-the-run",
+      "name": "Suzy Q on the Run",
+      "family": "suzy-q",
+      "youtubeId": "1PnDYhYG8sk",
+      "playlistIndex": 3,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Suzy Q on the Run, Step 3/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 4,
+      "id": "step-04-front-double-cross",
+      "name": "Front Double Cross",
+      "family": "crossover",
+      "youtubeId": "xNIWKFDZuRs",
+      "playlistIndex": 4,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Front Double Cross, Step 4/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 5,
+      "id": "step-05-crossover",
+      "name": "Crossover",
+      "family": "crossover",
+      "youtubeId": "ATZzX-vSWYQ",
+      "playlistIndex": 5,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Crossover, Step 5/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 6,
+      "id": "step-06-reverse-crossover",
+      "name": "Reverse Crossover",
+      "family": "crossover",
+      "youtubeId": "3na3QaFZXMs",
+      "playlistIndex": 6,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Reverse Crossover, Step 6/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 7,
+      "id": "step-07-downtown-suzy-q",
+      "name": "Downtown Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "hXpho4b4FuY",
+      "playlistIndex": 7,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Downtown Suzy Q, Step 7/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 8,
+      "id": "step-08-single-pachanga",
+      "name": "Single Pachanga",
+      "family": "pachanga",
+      "youtubeId": "mvevbFZ6V4g",
+      "playlistIndex": 8,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Single Pachanga, Step 8/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 9,
+      "id": "step-09-double-pachanga",
+      "name": "Double Pachanga",
+      "family": "pachanga",
+      "youtubeId": "AuVI4ktN0u8",
+      "playlistIndex": 9,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Double Pachanga, Step 9/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 10,
+      "id": "step-10-cross-and-ronde",
+      "name": "Cross and Ronde",
+      "family": "crossover",
+      "youtubeId": "ZpXlPAAU3dU",
+      "playlistIndex": 10,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Cross and Ronde, Step 10/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 11,
+      "id": "step-11-wakana-pachanga",
+      "name": "Wakana Pachanga",
+      "family": "pachanga",
+      "youtubeId": "o7-g-haIqQ4",
+      "playlistIndex": 11,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Wakana Pachanga, Step 11/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 12,
+      "id": "step-12-pachanga-walk",
+      "name": "Pachanga Walk",
+      "family": "pachanga",
+      "youtubeId": "6zlwZtSyk0A",
+      "playlistIndex": 12,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Pachanga Walk, Step 12/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 13,
+      "id": "step-13-palladium-slide",
+      "name": "Palladium Slide",
+      "family": "pachanga",
+      "youtubeId": "smR6n-SEBJY",
+      "playlistIndex": 13,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Palladium Slide, Step 13/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 14,
+      "id": "step-14-freddy-mambo-jazz",
+      "name": "Freddy Mambo Jazz",
+      "family": "classic-style",
+      "youtubeId": "bTxF--L7xxA",
+      "playlistIndex": 14,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Freddy Mambo Jazz, Step 14/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 15,
+      "id": "step-15-play-the-bongos",
+      "name": "Play the Bongos",
+      "family": "classic-style",
+      "youtubeId": "-zbOGaerU54",
+      "playlistIndex": 15,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Play the Bongos, Step 15/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 16,
+      "id": "step-16-monti-flare",
+      "name": "Monti Flare",
+      "family": "flare",
+      "youtubeId": "2KYTJKyd_Wg",
+      "playlistIndex": 16,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Monti Flare, Step 16/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 17,
+      "id": "step-17-spiral",
+      "name": "Spiral",
+      "family": "turns-spins",
+      "youtubeId": "hRXCD4rqxqg",
+      "playlistIndex": 17,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Spiral, Step 17/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 18,
+      "id": "step-18-spiral-5-8-5",
+      "name": "Spiral 5 8 5",
+      "family": "turns-spins",
+      "youtubeId": "dB-m4WlJxi8",
+      "playlistIndex": 18,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Spiral 5 8 5, Step 18/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 19,
+      "id": "step-19-sky",
+      "name": "Sky",
+      "family": "classic-style",
+      "youtubeId": "e0Z70omcbQ4",
+      "playlistIndex": 19,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Sky, Step 19/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 20,
+      "id": "step-20-broken-left-turn",
+      "name": "Broken Left Turn",
+      "family": "turns-spins",
+      "youtubeId": "QBiUgZ6aovo",
+      "playlistIndex": 20,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Broken Left Turn, Step 20/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 21,
+      "id": "step-21-right-turn",
+      "name": "Right Turn",
+      "family": "turns-spins",
+      "youtubeId": "mNVRluTqCMU",
+      "playlistIndex": 21,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Right Turn, Step 21/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 22,
+      "id": "step-22-hook-turn",
+      "name": "Hook Turn",
+      "family": "turns-spins",
+      "youtubeId": "K8JBW5qS5P0",
+      "playlistIndex": 22,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Hook Turn, Step 22/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 23,
+      "id": "step-23-toe-heel-tap-step",
+      "name": "Toe Heel Tap Step",
+      "family": "kicks-taps",
+      "youtubeId": "mmUPL4bKPmc",
+      "playlistIndex": 23,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Toe Heel Tap Step, Step 23/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 24,
+      "id": "step-24-left-into-right-front-double-cross",
+      "name": "Left into Right Front Double Cross",
+      "family": "crossover",
+      "youtubeId": "l6rOGGh5K_o",
+      "playlistIndex": 24,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Left into Right Front Double Cross, Step 24/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 25,
+      "id": "step-25-single-axl-turn",
+      "name": "Single Axl Turn",
+      "family": "turns-spins",
+      "youtubeId": "8aCFVxCEFWw",
+      "playlistIndex": 25,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Single Axl Turn, Step 25/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 26,
+      "id": "step-26-double-axl-turn",
+      "name": "Double Axl Turn",
+      "family": "turns-spins",
+      "youtubeId": "Vzs34XXTEUQ",
+      "playlistIndex": 26,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Double Axl Turn, Step 26/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 27,
+      "id": "step-27-half-flare",
+      "name": "Half Flare",
+      "family": "flare",
+      "youtubeId": "OVYHEbgu51c",
+      "playlistIndex": 27,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Half Flare, Step 27/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 28,
+      "id": "step-28-full-flare",
+      "name": "Full Flare",
+      "family": "flare",
+      "youtubeId": "zfcNcUr2ahQ",
+      "playlistIndex": 28,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Full Flare, Step 28/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 29,
+      "id": "step-29-full-flare-double-rise",
+      "name": "Full Flare Double Rise",
+      "family": "flare",
+      "youtubeId": "ZO7pYMkmFfs",
+      "playlistIndex": 29,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Full Flare Double Rise, Step 29/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 30,
+      "id": "step-30-reverse-shuffle-flare",
+      "name": "Reverse Shuffle Flare",
+      "family": "flare",
+      "youtubeId": "D8N5N8JGfRQ",
+      "playlistIndex": 30,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Reverse Shuffle Flare, Step 30/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 31,
+      "id": "step-31-2123",
+      "name": "2123",
+      "family": "clave-rhythm",
+      "youtubeId": "4ZXZdb3XJY4",
+      "playlistIndex": 31,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "2123, Step 31/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 32,
+      "id": "step-32-2123-right",
+      "name": "2123 Right",
+      "family": "clave-rhythm",
+      "youtubeId": "unHEp9YBsnw",
+      "playlistIndex": 32,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "2123 Right, Step 32/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 33,
+      "id": "step-33-changui",
+      "name": "Changui",
+      "family": "clave-rhythm",
+      "youtubeId": "PDQPARXXo14",
+      "playlistIndex": 33,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Changui, Step 33/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 34,
+      "id": "step-34-diamond-changui",
+      "name": "Diamond Changui",
+      "family": "clave-rhythm",
+      "youtubeId": "3odDgi8Vu2A",
+      "playlistIndex": 34,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Diamond Changui, Step 34/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 35,
+      "id": "step-35-the-walker",
+      "name": "The Walker",
+      "family": "classic-style",
+      "youtubeId": "0-sQ3GhcHOQ",
+      "playlistIndex": 35,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "The Walker, Step 35/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 36,
+      "id": "step-36-flick-side-basic",
+      "name": "Flick Side Basic",
+      "family": "kicks-taps",
+      "youtubeId": "RlEWGoKxqxY",
+      "playlistIndex": 36,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Flick Side Basic, Step 36/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 37,
+      "id": "step-37-syncopated-front-double-cross",
+      "name": "Syncopated Front Double-Cross",
+      "family": "crossover",
+      "youtubeId": "qHcDmdMjakc",
+      "playlistIndex": 37,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Syncopated Front Double-Cross, Step 37/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 38,
+      "id": "step-38-grapevine",
+      "name": "Grapevine",
+      "family": "crossover",
+      "youtubeId": "QaEx3snKaSo",
+      "playlistIndex": 38,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Grapevine, Step 38/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 39,
+      "id": "step-39-reverse-crossover-backspot-turn",
+      "name": "Reverse Crossover Backspot Turn",
+      "family": "crossover",
+      "youtubeId": "QoPFQWhxPQg",
+      "playlistIndex": 39,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Reverse Crossover Backspot Turn, Step 39/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 40,
+      "id": "step-40-hot-toe-back-charge",
+      "name": "Hot Toe Back Charge",
+      "family": "kicks-taps",
+      "youtubeId": "7pl4_yBscek",
+      "playlistIndex": 40,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Hot Toe Back Charge, Step 40/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 41,
+      "id": "step-41-kick-and-twist",
+      "name": "Kick & Twist",
+      "family": "kicks-taps",
+      "youtubeId": "weOLYM1S45I",
+      "playlistIndex": 41,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Kick & Twist, Step 41/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 42,
+      "id": "step-42-double-flick-suzy-q",
+      "name": "Double Flick Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "tVrO_avNMjI",
+      "playlistIndex": 42,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Double Flick Suzy Q, Step 42/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 43,
+      "id": "step-43-half-swing",
+      "name": "Half Swing",
+      "family": "swing",
+      "youtubeId": "-jr8a33fRuM",
+      "playlistIndex": 43,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Half Swing, Step 43/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 44,
+      "id": "step-44-swing-3-7",
+      "name": "Swing 3-7",
+      "family": "swing",
+      "youtubeId": "8IUBHQSgdlM",
+      "playlistIndex": 44,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Swing 3-7, Step 44/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 45,
+      "id": "step-45-full-swing",
+      "name": "Full Swing",
+      "family": "swing",
+      "youtubeId": "bM0znIeWzJA",
+      "playlistIndex": 45,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Full Swing, Step 45/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 46,
+      "id": "step-46-circular-swing",
+      "name": "Circular Swing",
+      "family": "swing",
+      "youtubeId": "BhkVjM_-Mz4",
+      "playlistIndex": 46,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Circular Swing, Step 46/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 47,
+      "id": "step-47-v-swing",
+      "name": "V Swing",
+      "family": "swing",
+      "youtubeId": "O6iFE_hks1o",
+      "playlistIndex": 47,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "V Swing, Step 47/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 48,
+      "id": "step-48-heel-twist",
+      "name": "Heel Twist",
+      "family": "classic-style",
+      "youtubeId": "VYSNsO4oSa0",
+      "playlistIndex": 48,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Heel Twist, Step 48/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 49,
+      "id": "step-49-tootsie-roll",
+      "name": "Tootsie Roll",
+      "family": "classic-style",
+      "youtubeId": "0d9v6UO0afI",
+      "playlistIndex": 49,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Tootsie Roll, Step 49/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 50,
+      "id": "step-50-braid-step",
+      "name": "Braid Step",
+      "family": "classic-style",
+      "youtubeId": "o-wDIJZ8tpo",
+      "playlistIndex": 50,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Braid Step, Step 50/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 51,
+      "id": "step-51-toe-heel-around-the-world",
+      "name": "Toe Heel Around The World",
+      "family": "kicks-taps",
+      "youtubeId": "wWSY3gXWrSU",
+      "playlistIndex": 51,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Toe Heel Around The World, Step 51/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 52,
+      "id": "step-52-syncopated-core-beat-step",
+      "name": "Syncopated Core Beat Step",
+      "family": "clave-rhythm",
+      "youtubeId": "SPbsbg5w03k",
+      "playlistIndex": 52,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Syncopated Core Beat Step, Step 52/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 53,
+      "id": "step-53-stairs",
+      "name": "Stairs",
+      "family": "classic-style",
+      "youtubeId": "N1t3wkyB2ME",
+      "playlistIndex": 53,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Stairs, Step 53/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 54,
+      "id": "step-54-jumping-the-rope",
+      "name": "Jumping The Rope",
+      "family": "classic-style",
+      "youtubeId": "IHIp7zYwhOg",
+      "playlistIndex": 54,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Jumping The Rope, Step 54/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 55,
+      "id": "step-55-under-the-sky",
+      "name": "Under the Sky",
+      "family": "classic-style",
+      "youtubeId": "OAGvGVy37uY",
+      "playlistIndex": 55,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Under the Sky, Step 55/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 56,
+      "id": "step-56-cross-body-lead-follow",
+      "name": "Cross Body Lead (Follow)",
+      "family": "partner-mirror",
+      "youtubeId": "yaocgOZctXA",
+      "playlistIndex": 56,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Cross Body Lead (Follow), Step 56/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 57,
+      "id": "step-57-cross-body-lead-leader",
+      "name": "Cross Body Lead (Leader)",
+      "family": "partner-mirror",
+      "youtubeId": "T4-UihkMIss",
+      "playlistIndex": 57,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Cross Body Lead (Leader), Step 57/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 58,
+      "id": "step-58-outside-turn-follower",
+      "name": "Outside Turn (Follower)",
+      "family": "partner-mirror",
+      "youtubeId": "gu6V8mTGXqQ",
+      "playlistIndex": 58,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Outside Turn (Follower), Step 58/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 59,
+      "id": "step-59-inside-turn-follower",
+      "name": "Inside Turn (Follower)",
+      "family": "partner-mirror",
+      "youtubeId": "osVbpL7i4yY",
+      "playlistIndex": 59,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Inside Turn (Follower), Step 59/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 60,
+      "id": "step-60-mambo-aces",
+      "name": "Mambo Aces",
+      "family": "classic-style",
+      "youtubeId": "YpeStuy2uDI",
+      "playlistIndex": 60,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Mambo Aces, Step 60/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 61,
+      "id": "step-61-scissor-kicks",
+      "name": "Scissor Kicks",
+      "family": "kicks-taps",
+      "youtubeId": "NCerBw9rZ5E",
+      "playlistIndex": 61,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Scissor Kicks, Step 61/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 62,
+      "id": "step-62-double-spiral",
+      "name": "Double Spiral",
+      "family": "turns-spins",
+      "youtubeId": "GW9f437GdXk",
+      "playlistIndex": 62,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Double Spiral, Step 62/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 63,
+      "id": "step-63-heel-twist-plus",
+      "name": "Heel Twist +",
+      "family": "classic-style",
+      "youtubeId": "95Ll5IgcdSQ",
+      "playlistIndex": 63,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Heel Twist +, Step 63/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 64,
+      "id": "step-64-babarabatiri",
+      "name": "Babarabatiri",
+      "family": "classic-style",
+      "youtubeId": "AAZsuB7VHDQ",
+      "playlistIndex": 64,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Babarabatiri, Step 64/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 65,
+      "id": "step-65-triple-tap",
+      "name": "Triple Tap",
+      "family": "kicks-taps",
+      "youtubeId": "A_Xe96LYcPk",
+      "playlistIndex": 65,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Triple Tap, Step 65/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 66,
+      "id": "step-66-in-and-out-suzy-q",
+      "name": "In and Out Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "y8ybxzaXM88",
+      "playlistIndex": 66,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "In and Out Suzy Q, Step 66/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 67,
+      "id": "step-67-suzy-q-twist",
+      "name": "Suzy Q Twist",
+      "family": "suzy-q",
+      "youtubeId": "mB-0kT4STxQ",
+      "playlistIndex": 67,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Suzy Q Twist, Step 67/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 68,
+      "id": "step-68-uptown-downtown-suzy-q",
+      "name": "Uptown Downtown Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "EojDiz-RYbM",
+      "playlistIndex": 68,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Uptown Downtown Suzy Q, Step 68/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 69,
+      "id": "step-69-palladium-turn",
+      "name": "Palladium Turn",
+      "family": "turns-spins",
+      "youtubeId": "f_HhCit_vDw",
+      "playlistIndex": 71,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Palladium Turn, Step 69/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 70,
+      "id": "step-70-son-basic",
+      "name": "Son Basic",
+      "family": "clave-rhythm",
+      "youtubeId": "6yT4LmRnA6Q",
+      "playlistIndex": 72,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Son Basic, Step 70/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 71,
+      "id": "step-71-spiral-gyro",
+      "name": "Spiral Gyro",
+      "family": "turns-spins",
+      "youtubeId": "cx4lkoLgt84",
+      "playlistIndex": 73,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Spiral Gyro, Step 71/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 72,
+      "id": "step-72-diagonal-flick",
+      "name": "Diagonal Flick",
+      "family": "kicks-taps",
+      "youtubeId": "L_21llwXkow",
+      "playlistIndex": 74,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Diagonal Flick, Step 72/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 73,
+      "id": "step-73-palladium-brush",
+      "name": "Palladium Brush",
+      "family": "pachanga",
+      "youtubeId": "V_fhENvOB6k",
+      "playlistIndex": 75,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Palladium Brush, Step 73/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 74,
+      "id": "step-74-semi-taps",
+      "name": "Semi Taps",
+      "family": "kicks-taps",
+      "youtubeId": "mezuM7ejPAM",
+      "playlistIndex": 76,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Semi Taps, Step 74/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 75,
+      "id": "step-75-mambo-flurry",
+      "name": "Mambo Flurry",
+      "family": "classic-style",
+      "youtubeId": "ywrnXl0M-q0",
+      "playlistIndex": 77,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Mambo Flurry, Step 75/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 76,
+      "id": "step-76-mambo-italiano",
+      "name": "Mambo Italiano",
+      "family": "classic-style",
+      "youtubeId": "fKymknsuA3I",
+      "playlistIndex": 78,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Mambo Italiano, Step 76/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 77,
+      "id": "step-77-fantastic-four",
+      "name": "Fantastic Four",
+      "family": "classic-style",
+      "youtubeId": "KH5LeeaCSdY",
+      "playlistIndex": 79,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Fantastic Four, Step 77/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 78,
+      "id": "step-78-extended-flair",
+      "name": "Extended Flair",
+      "family": "flare",
+      "youtubeId": "6xj7st2IKfQ",
+      "playlistIndex": 80,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Extended Flair, Step 78/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 79,
+      "id": "step-79-kick-syncopation",
+      "name": "Kick Syncopation",
+      "family": "kicks-taps",
+      "youtubeId": "rP5ux4Uklis",
+      "playlistIndex": 81,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Kick Syncopation, Step 79/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 80,
+      "id": "step-80-tornado",
+      "name": "Tornado",
+      "family": "turns-spins",
+      "youtubeId": "MozfZ6O4gz4",
+      "playlistIndex": 82,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Tornado, Step 80/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 81,
+      "id": "step-81-anibal-triplets",
+      "name": "Anibal Triplets",
+      "family": "clave-rhythm",
+      "youtubeId": "hrwWAunKjg0",
+      "playlistIndex": 83,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Anibal Triplets, Step 81/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 82,
+      "id": "step-82-fallback-kick",
+      "name": "Fallback Kick",
+      "family": "kicks-taps",
+      "youtubeId": "-wrjo5g8_Mo",
+      "playlistIndex": 84,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Fallback Kick, Step 82/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 83,
+      "id": "step-83-reverse-swing",
+      "name": "Reverse Swing",
+      "family": "swing",
+      "youtubeId": "9a0IF7C4h4o",
+      "playlistIndex": 85,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Reverse Swing, Step 83/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 84,
+      "id": "step-84-triple-pivot",
+      "name": "Triple Pivot",
+      "family": "turns-spins",
+      "youtubeId": "i9vwaQm8aVg",
+      "playlistIndex": 86,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Triple Pivot, Step 84/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 85,
+      "id": "step-85-knee-twist",
+      "name": "Knee Twist",
+      "family": "classic-style",
+      "youtubeId": "r2DUOG99Kus",
+      "playlistIndex": 87,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Knee Twist, Step 85/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 86,
+      "id": "step-86-clave-2-3",
+      "name": "Clave 2-3",
+      "family": "clave-rhythm",
+      "youtubeId": "hmFmtD8TD1k",
+      "playlistIndex": 88,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Clave 2-3, Step 86/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 87,
+      "id": "step-87-clave-3-2",
+      "name": "Clave 3-2",
+      "family": "clave-rhythm",
+      "youtubeId": "kq_V6k1w_Zc",
+      "playlistIndex": 89,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Clave 3-2, Step 87/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 88,
+      "id": "step-88-postureo",
+      "name": "Postureo",
+      "family": "classic-style",
+      "youtubeId": "EyP84Btn42E",
+      "playlistIndex": 90,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Postureo, Step 88/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 89,
+      "id": "step-89-clave-side-step",
+      "name": "Clave Side Step",
+      "family": "clave-rhythm",
+      "youtubeId": "LoY_U28YBGY",
+      "playlistIndex": 91,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Clave Side Step, Step 89/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 90,
+      "id": "step-90-scissor-hook",
+      "name": "Scissor Hook",
+      "family": "turns-spins",
+      "youtubeId": "G1kX59jxw4I",
+      "playlistIndex": 92,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Scissor Hook, Step 90/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 91,
+      "id": "step-91-syncopated-hook",
+      "name": "Syncopated Hook",
+      "family": "turns-spins",
+      "youtubeId": "k8onZmpzo0Q",
+      "playlistIndex": 93,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Syncopated Hook, Step 91/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 92,
+      "id": "step-92-lola-s-mambo",
+      "name": "Lola's Mambo",
+      "family": "classic-style",
+      "youtubeId": "1asiBQFnOZE",
+      "playlistIndex": 94,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Lola's Mambo, Step 92/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 93,
+      "id": "step-93-hat-trick",
+      "name": "Hat Trick",
+      "family": "classic-style",
+      "youtubeId": "QWUulyoiBe8",
+      "playlistIndex": 95,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Hat Trick, Step 93/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 94,
+      "id": "step-94-pyramid",
+      "name": "Pyramid",
+      "family": "classic-style",
+      "youtubeId": "sBzeRBy6Jdo",
+      "playlistIndex": 96,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Pyramid, Step 94/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 95,
+      "id": "step-95-clave-diagonal",
+      "name": "Clave Diagonal",
+      "family": "clave-rhythm",
+      "youtubeId": "sxX6vl4jrrE",
+      "playlistIndex": 97,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Clave Diagonal, Step 95/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 96,
+      "id": "step-96-kick-and-drop",
+      "name": "Kick and Drop",
+      "family": "kicks-taps",
+      "youtubeId": "4jyHYKrU_ck",
+      "playlistIndex": 98,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Kick and Drop, Step 96/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 97,
+      "id": "step-97-drop-slide",
+      "name": "Drop Slide",
+      "family": "kicks-taps",
+      "youtubeId": "sEG8B6ba368",
+      "playlistIndex": 99,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Drop Slide, Step 97/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 98,
+      "id": "step-98-leg-slaps",
+      "name": "Leg Slaps",
+      "family": "kicks-taps",
+      "youtubeId": "tG_-ciUQOuM",
+      "playlistIndex": 100,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Leg Slaps, Step 98/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 99,
+      "id": "step-99-heel-drops",
+      "name": "Heel Drops",
+      "family": "kicks-taps",
+      "youtubeId": "BkDrUI3btmE",
+      "playlistIndex": 101,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "Heel Drops, Step 99/100, Salsa On2 Footwork"
+    },
+    {
+      "step": 100,
+      "id": "step-100-k-mambo",
+      "name": "K-Mambo",
+      "family": "classic-style",
+      "youtubeId": "FBb93SvIFj4",
+      "playlistIndex": 102,
+      "playlistId": "PLTWMRScIuPdU",
+      "sourceTitle": "K-Mambo, Step 100/100, Salsa On2 Footwork"
+    }
+  ]
+}
