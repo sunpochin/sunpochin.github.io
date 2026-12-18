@@ -1,10 +1,10 @@
 /*
 檔案用途：Salsa NY On2 字彙表專頁樣式表
-所在層：sunpochin.github.io/dance/glossary/styles.css
+所在層：sunpochin.github.io/salsa-ny-on2/glossary/styles.css
 設計原因：繼承 /dance/styles.css 的 Hallmark Editorial Warm 視覺系統，並為 100 招詞條卡片、群組篩選膠囊、即時搜尋列與按需載入 YouTube 預覽容器提供高可讀性排版。
 */
 
-@import "../styles.css";
+@import "../../dance/styles.css";
 
 .glossary-hero {
   padding: 2.25rem 0 1.75rem;

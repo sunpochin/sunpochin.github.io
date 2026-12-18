@@ -1,13 +1,13 @@
 # Salsa NY On2 字彙表（Glossary）分類憲法與更新依據
 
-> **適用情境**：當任務涉及 `/dance/glossary/`、`dance/glossary/moves.json`、Salsa On2 Footwork 100 招、Partnerwork 100 招之新增、重新分群、影片補完或 SEO/AEO 結構調整時，必須載入並遵守本規範。
+> **適用情境**：當任務涉及 `/salsa-ny-on2/glossary/`、`salsa-ny-on2/glossary/moves.json`、Salsa On2 Footwork 100 招、Partnerwork 100 招之新增、重新分群、影片補完或 SEO/AEO 結構調整時，必須載入並遵守本規範。
 
 ---
 
 ## 1. 單一資料來源與靜態化原則 (Single Source of Truth + Static HTML)
 
-1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與 YouTube 示範連結，一律維護於 [`dance/glossary/moves.json`](../../dance/glossary/moves.json)。
-2. **靜態 HTML 同步渲染**：為確保 Google 搜尋引擎與 AI 爬蟲（AEO / GEO）無須執行複雜 JavaScript 即可完整讀取 100+ 筆詞彙與結構化資料，每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `dance/glossary/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
+1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與 YouTube 示範連結，一律維護於 [`salsa-ny-on2/glossary/moves.json`](../../salsa-ny-on2/glossary/moves.json)。
+2. **靜態 HTML 同步渲染**：為確保 Google 搜尋引擎與 AI 爬蟲（AEO / GEO）無須執行複雜 JavaScript 即可完整讀取 100+ 筆詞彙與結構化資料，每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa-ny-on2/glossary/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
 3. **輕量 YouTube 嵌入（Lite Embed）**：恪遵 [`docs/ai/frontend-performance.md`](frontend-performance.md)，嚴禁在頁面初始載入 100 支 YouTube `<iframe>`。詞條卡片僅存放 `data-yt-id`，使用者點擊「▶ 觀看示範」時才動態載入 `youtube-nocookie.com` 播放器。
 
 ---
@@ -50,5 +50,5 @@
 1. **詞條 URL 與錨點穩定性**：所有詞條 `#step-XX-<slug>` 錨點一經發布不得隨意更動，確保外部引用與 AI 索引穩定。
 2. **Schema.org 結構化資料**：維持 `DefinedTermSet` + `DefinedTerm`（描述每個舞步名稱與所屬家族）、`FAQPage`（回答學習者常見問題）與 `BreadcrumbList`。
 3. **未來綁定 Custom Domain 不掉權重原則**：
-   - 保持 `/dance/glossary/` 路徑結構不變，GitHub Pages 綁定 Custom Domain 後會自動將 `sunpochin.github.io/dance/glossary/` 以 **HTTP 301** 轉址至新網域同路徑。
+   - 保持 `/salsa-ny-on2/glossary/` 路徑結構不變，GitHub Pages 綁定 Custom Domain 後會自動將 `sunpochin.github.io/salsa-ny-on2/glossary/` 以 **HTTP 301** 轉址至新網域同路徑。
    - 綁定新網域當天，使用 `scripts/fast-replace.sh` 將全站 `canonical`、`og:url`、`JSON-LD`、`sitemap.xml` 與 `llms.txt` 的網域前綴統一替換，並於 Google Search Console 提交「變更網址」。

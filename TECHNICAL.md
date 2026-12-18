@@ -583,12 +583,13 @@ life/
 
 ---
 
-## 22. Salsa NY On2 動作字彙表 (`/dance/glossary/` + `moves.json` + `docs/ai/salsa-glossary.md`)
+## 22. Salsa NY On2 動作字彙表 (`/salsa-ny-on2/glossary/` + `moves.json` + `docs/ai/salsa-glossary.md`)
 
 ### 22.1 設計決策
-1. **Single Source of Truth + 靜態 HTML 輸出**：所有 100 招 Footwork 名稱、Step 編號、YouTube ID 與十大群組（Suzy Q、Flare、Pachanga、Crossover、Swing、Turns & Spins、Kicks & Taps、Clave、Partnerwork Mirror、Classic）統一維護於 `dance/glossary/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入 `dance/glossary/index.html` 的 DOM 與 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
-2. **分類憲法 (`docs/ai/salsa-glossary.md`)**：將 Footwork 十大群組與未來 Partnerwork 100 招（`Right Turn` / `Left Turn` 兩大核心分類）明確規範於子憲法，作為後續擴充更新的唯一依據。
-3. **效能與網域遷移**：100 支示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe）；路徑採用 `/dance/glossary/`，未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
+1. **SEO 語意化獨立路徑 (`/salsa-ny-on2/glossary/`)**：採用包含高價值英文關鍵字 `salsa-ny-on2` 與 `glossary` 的獨立目錄路徑，並於 `/dance/` 門牌置頂導流入口，既提升搜尋引擎主題權威度，也利於未來擴充 `/salsa-ny-on2/partnerwork/` 等子頁面。
+2. **Single Source of Truth + 靜態 HTML 輸出**：所有 100 招 Footwork 名稱、Step 編號、YouTube ID 與十大群組（Suzy Q、Flare、Pachanga、Crossover、Swing、Turns & Spins、Kicks & Taps、Clave、Partnerwork Mirror、Classic）統一維護於 `salsa-ny-on2/glossary/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入 `salsa-ny-on2/glossary/index.html` 的 DOM 與 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
+3. **分類憲法 (`docs/ai/salsa-glossary.md`)**：將 Footwork 十大群組與未來 Partnerwork 100 招（`Right Turn` / `Left Turn` 兩大核心分類）明確規範於子憲法，作為後續擴充更新的唯一依據。
+4. **效能與網域遷移**：100 支示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe，流量與播放數完全歸屬原創作者 Diego Rivera 頻道）；未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
 
 ### 22.2 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |

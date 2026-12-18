@@ -3,8 +3,8 @@
 scripts/build-glossary.py — Salsa NY On2 字彙表靜態生成腳本
 
 為何需要此腳本：
-1. 以 dance/glossary/moves.json 為唯一資料來源（Single Source of Truth）。
-2. 將 100 招詞條與 Schema.org DefinedTermSet 靜態寫入 dance/glossary/index.html，
+1. 以 salsa-ny-on2/glossary/moves.json 為唯一資料來源（Single Source of Truth）。
+2. 將 100 招詞條與 Schema.org DefinedTermSet 靜態寫入 salsa-ny-on2/glossary/index.html，
    確保 Google 與 AI 爬蟲無須執行 JavaScript 即可完整索引所有舞步名稱與群組。
 """
 
@@ -14,9 +14,9 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MOVES_JSON = REPO_ROOT / "dance" / "glossary" / "moves.json"
-INDEX_HTML = REPO_ROOT / "dance" / "glossary" / "index.html"
-BASE_URL = "https://sunpochin.github.io/dance/glossary/"
+MOVES_JSON = REPO_ROOT / "salsa-ny-on2" / "glossary" / "moves.json"
+INDEX_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "index.html"
+BASE_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
