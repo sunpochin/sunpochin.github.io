@@ -4,8 +4,8 @@ scripts/build-glossary.py — Salsa NY On2 字彙表靜態生成腳本
 
 為何需要此腳本：
 1. 以 salsa-ny-on2/glossary/moves.json 為唯一資料來源（Single Source of Truth）。
-2. 將 Rivera y Yaritza 的 Footworks 百式（100 招）與 Partnerworks 百式（目前 29 招）
-   靜態寫入 salsa-ny-on2/glossary/index.html 的 DOM 與 Schema.org DefinedTermSet，
+2. 分別將 Rivera y Yaritza 的 Footworks 百式（100 招）與 Partnerworks 百式（目前 29 招）
+   靜態寫入 footwork/index.html 與 partnerwork/index.html 的 DOM 與各自獨立的 DefinedTermSet JSON-LD，
    確保 Google 與 AI 爬蟲無須執行 JavaScript 即可完整索引所有舞步名稱與群組。
 """
 
@@ -16,8 +16,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MOVES_JSON = REPO_ROOT / "salsa-ny-on2" / "glossary" / "moves.json"
-INDEX_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "index.html"
-BASE_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/"
+FOOTWORK_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "footwork" / "index.html"
+PARTNERWORK_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "partnerwork" / "index.html"
+FOOTWORK_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/footwork/"
+PARTNERWORK_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/partnerwork/"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
@@ -84,59 +86,78 @@ def build_cards_html(moves: list, family_map: dict, grid_id: str) -> str:
     return f'        <div class="glossary-grid" id="{html.escape(grid_id)}">\n' + "\n".join(cards) + "\n        </div>"
 
 
-def main() -> None:
-    data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
-    fw_families = data["footworkFamilies"]
-    fw_family_map = {f["id"]: f for f in fw_families}
-    fw_moves = data["footworkMoves"]
-
-    pw_families = data["partnerworkFamilies"]
-    pw_family_map = {f["id"]: f for f in pw_families}
-    pw_moves = data["partnerworkMoves"]
-
-    # 1. 生成包含 Footworks 與 Partnerworks 的 DefinedTermSet JSON-LD
+def build_jsonld_html(title: str, description: str, page_url: str, series_label: str, moves: list, family_map: dict) -> str:
+    """為獨立頁面產生專屬的 Schema.org DefinedTermSet JSON-LD。"""
     defined_terms = []
-    for series_label, moves, fmap in [
-        ("Rivera y Yaritza 的 Footworks 百式", fw_moves, fw_family_map),
-        ("Rivera y Yaritza 的 Partnerworks 百式", pw_moves, pw_family_map),
-    ]:
-        for m in moves:
-            fam = fmap[m["family"]]
-            defined_terms.append(
-                {
-                    "@type": "DefinedTerm",
-                    "name": m["name"],
-                    "termCode": f"Step {m['step']}/100",
-                    "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步。",
-                    "url": f"{BASE_URL}#{m['id']}",
-                    "inDefinedTermSet": BASE_URL,
-                }
-            )
-
+    for m in moves:
+        fam = family_map[m["family"]]
+        defined_terms.append(
+            {
+                "@type": "DefinedTerm",
+                "name": m["name"],
+                "termCode": f"Step {m['step']}/100",
+                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步。",
+                "url": f"{page_url}#{m['id']}",
+                "inDefinedTermSet": page_url,
+            }
+        )
     jsonld_obj = {
         "@context": "https://schema.org",
         "@type": "DefinedTermSet",
-        "@id": BASE_URL,
-        "name": "Salsa NY On2 字彙表｜Rivera y Yaritza 的 Footworks 百式 & Partnerworks 百式",
-        "description": "整理自 Rivera y Yaritza 的 Salsa On2 Footwork 100 Steps 與 Partnerwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Right Turn、Left Turn 等群組分類。",
-        "url": BASE_URL,
+        "@id": page_url,
+        "name": title,
+        "description": description,
+        "url": page_url,
         "inLanguage": ["zh-TW", "en"],
         "hasDefinedTerm": defined_terms,
     }
-    jsonld_html = (
+    return (
         '  <script type="application/ld+json">\n'
         + json.dumps(jsonld_obj, ensure_ascii=False, indent=2)
         + "\n  </script>"
     )
 
-    content = INDEX_HTML.read_text(encoding="utf-8")
-    content = replace_block(content, "GLOSSARY_JSONLD", jsonld_html)
-    content = replace_block(content, "GLOSSARY_FILTERS", build_filters_html(fw_families, fw_moves, "Footworks 群組篩選"))
-    content = replace_block(content, "GLOSSARY_CARDS", build_cards_html(fw_moves, fw_family_map, "footwork-grid"))
-    content = replace_block(content, "PARTNERWORK_FILTERS", build_filters_html(pw_families, pw_moves, "Partnerworks 群組篩選"))
-    content = replace_block(content, "PARTNERWORK_CARDS", build_cards_html(pw_moves, pw_family_map, "partnerwork-grid"))
-    INDEX_HTML.write_text(content, encoding="utf-8")
-    print(f"✅ 已成功生成 {len(fw_moves)} 招 Footworks 與 {len(pw_moves)} 招 Partnerworks 至 {INDEX_HTML}")
+
+def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url: str, series_label: str, families: list, moves: list, grid_id: str) -> None:
+    family_map = {f["id"]: f for f in families}
+    content = target_html.read_text(encoding="utf-8")
+    content = replace_block(content, f"{prefix}_JSONLD", build_jsonld_html(title, desc, page_url, series_label, moves, family_map))
+    content = replace_block(content, f"{prefix}_FILTERS", build_filters_html(families, moves, f"{series_label} 群組篩選"))
+    content = replace_block(content, f"{prefix}_CARDS", build_cards_html(moves, family_map, grid_id))
+    target_html.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
+
+    render_page(
+        FOOTWORK_HTML,
+        "FOOTWORK",
+        "Rivera y Yaritza 的 Footworks 百式｜Salsa NY On2 字彙表",
+        "整理自 Rivera y Yaritza Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
+        FOOTWORK_URL,
+        "Rivera y Yaritza 的 Footworks 百式",
+        data["footworkFamilies"],
+        data["footworkMoves"],
+        "footwork-grid",
+    )
+
+    render_page(
+        PARTNERWORK_HTML,
+        "PARTNERWORK",
+        "Rivera y Yaritza 的 Partnerworks 百式｜Salsa NY On2 字彙表",
+        "整理自 Rivera y Yaritza Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
+        PARTNERWORK_URL,
+        "Rivera y Yaritza 的 Partnerworks 百式",
+        data["partnerworkFamilies"],
+        data["partnerworkMoves"],
+        "partnerwork-grid",
+    )
+
+    print(
+        f"✅ 已成功生成 Footworks ({len(data['footworkMoves'])} 招) 至 {FOOTWORK_HTML}"
+        f" 與 Partnerworks ({len(data['partnerworkMoves'])} 招) 至 {PARTNERWORK_HTML}"
+    )
 
 
 if __name__ == "__main__":

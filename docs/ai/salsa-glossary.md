@@ -7,7 +7,7 @@
 ## 1. 單一資料來源與靜態化原則 (Single Source of Truth + Static HTML)
 
 1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與 YouTube 示範連結，一律維護於 [`salsa-ny-on2/glossary/moves.json`](../../salsa-ny-on2/glossary/moves.json)。
-2. **靜態 HTML 同步渲染**：為確保 Google 搜尋引擎與 AI 爬蟲（AEO / GEO）無須執行複雜 JavaScript 即可完整讀取 100+ 筆詞彙與結構化資料，每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa-ny-on2/glossary/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
+2. **靜態 HTML 同步渲染**：為確保 Google 搜尋引擎與 AI 爬蟲（AEO / GEO）無須執行複雜 JavaScript 即可完整讀取詞彙與結構化資料，每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa-ny-on2/glossary/footwork/index.html` 與 `salsa-ny-on2/glossary/partnerwork/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
 3. **輕量 YouTube 嵌入（Lite Embed）**：恪遵 [`docs/ai/frontend-performance.md`](frontend-performance.md)，嚴禁在頁面初始載入 100 支 YouTube `<iframe>`。詞條卡片僅存放 `data-yt-id`，使用者點擊「▶ 觀看示範」時才動態載入 `youtube-nocookie.com` 播放器。
 
 ---
