@@ -1,7 +1,7 @@
 /*
 檔案用途：Salsa NY On2 字彙表共用互動腳本（搜尋、群組篩選、Lite YouTube Embed）
-所在層：sunpochin.github.io/salsa-ny-on2/glossary/glossary.js
-為何抽成共用檔案：讓 /salsa-ny-on2/glossary/footwork/ 與 /salsa-ny-on2/glossary/partnerwork/ 共用同一份輕量原生 JS，避免重複程式碼。
+所在層：sunpochin.github.io/salsa/glossary.js
+為何抽成共用檔案：讓 /salsa/on2/footwork/、/salsa/on2/partnerwork/ 與 /salsa/on1/footwork/ 共用同一份輕量原生 JS，避免重複程式碼。
 */
 (function () {
   document.querySelectorAll('[data-glossary-section]').forEach((section) => {

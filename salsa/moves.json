@@ -1,13 +1,19 @@
 {
   "meta": {
-    "title": "Salsa NY On2 字彙表｜Rivera y Yaritza 的 Footworks 百式 & Partnerworks 百式",
-    "sourcePlaylist": "https://www.youtube.com/playlist?list=PLTWMRScIuPdU",
-    "sourceCreator": "Rivera y Yaritza",
-    "lastUpdated": "2026-12-18",
+    "title": "Salsa Footwork & Partnerworks 字彙表（On2 / On1）",
+    "lastUpdated": "2026-12-19",
     "constitution": "docs/ai/salsa-glossary.md",
-    "footworkSeriesTitle": "Rivera y Yaritza 的 Footworks 百式",
-    "partnerworkSeriesTitle": "Rivera y Yaritza 的 Partnerworks 百式",
-    "partnerworkPlaylist": "https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8"
+    "creators": [
+      {
+        "name": "Diego Rivera y Yaritza",
+        "instagram": "https://www.instagram.com/dysalsaacademy/",
+        "playlists": {
+          "on2Footwork": "https://www.youtube.com/playlist?list=PLTWMRScIuPdU",
+          "on2Partnerwork": "https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8",
+          "on1Footwork": "https://www.youtube.com/playlist?list=PLXWqbK8E0dko"
+        }
+      }
+    ]
   },
   "footworkFamilies": [
     {
@@ -1402,5 +1408,228 @@
       "playlistId": "PLZx5Ru_U4Md8",
       "sourceTitle": "Toss and Go, Step 29/100, Salsa On2 Partnerwork"
     }
-  ]
+  ],
+  "on1FootworkMoves": [
+    {
+      "step": 1,
+      "id": "on1-fw-step-01-suzy-q",
+      "name": "Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "UMXARUPbdx4",
+      "playlistIndex": 1,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Suzy Q, Step 1/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 2,
+      "id": "on1-fw-step-02-suzy-q-plus",
+      "name": "Suzy Q Plus",
+      "family": "suzy-q",
+      "youtubeId": "zQr3k39sJlg",
+      "playlistIndex": 2,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Suzy Q Plus, Step 2/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 3,
+      "id": "on1-fw-step-03-suzy-q-on-the-run",
+      "name": "Suzy Q on the Run",
+      "family": "suzy-q",
+      "youtubeId": "ELQCsgKMCVQ",
+      "playlistIndex": 3,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Suzy Q on the Run, Step 3/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 4,
+      "id": "on1-fw-step-04-front-double-cross",
+      "name": "Front Double Cross",
+      "family": "crossover",
+      "youtubeId": "kXFSSkYrpno",
+      "playlistIndex": 4,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Front Double Cross, Step 4/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 5,
+      "id": "on1-fw-step-05-crossover",
+      "name": "Crossover",
+      "family": "crossover",
+      "youtubeId": "TnWcb7fx9d4",
+      "playlistIndex": 5,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Crossover, Step 5/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 6,
+      "id": "on1-fw-step-06-reverse-crossover",
+      "name": "Reverse Crossover",
+      "family": "crossover",
+      "youtubeId": "2p8_j7Jbzas",
+      "playlistIndex": 6,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Reverse Crossover, Step 6/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 7,
+      "id": "on1-fw-step-07-downtown-suzy-q",
+      "name": "Downtown Suzy Q",
+      "family": "suzy-q",
+      "youtubeId": "1erKHD0ZfZw",
+      "playlistIndex": 7,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Downtown Suzy Q, Step 7/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 8,
+      "id": "on1-fw-step-08-single-pachanga",
+      "name": "Single Pachanga",
+      "family": "pachanga",
+      "youtubeId": "6i-TkxL8PN0",
+      "playlistIndex": 8,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Single Pachanga, Step 8/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 9,
+      "id": "on1-fw-step-09-double-pachanga",
+      "name": "Double Pachanga",
+      "family": "pachanga",
+      "youtubeId": "K7cHSeopFX8",
+      "playlistIndex": 9,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Double Pachanga, Step 9/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 10,
+      "id": "on1-fw-step-10-cross-and-ronde",
+      "name": "Cross and Ronde",
+      "family": "crossover",
+      "youtubeId": "XxP4oKiiqrQ",
+      "playlistIndex": 10,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Cross and Ronde, Step 10/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 11,
+      "id": "on1-fw-step-11-wakana-pachanga",
+      "name": "Wakana Pachanga",
+      "family": "pachanga",
+      "youtubeId": "kcTC2mWFnog",
+      "playlistIndex": 11,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Wakana Pachanga, Step 11/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 12,
+      "id": "on1-fw-step-12-pachanga-walk",
+      "name": "Pachanga Walk",
+      "family": "pachanga",
+      "youtubeId": "hAgA-DAQtXk",
+      "playlistIndex": 12,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Pachanga Walk, Step 12/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 13,
+      "id": "on1-fw-step-13-palladium-slide",
+      "name": "Palladium Slide",
+      "family": "pachanga",
+      "youtubeId": "yBvvOw0bi6w",
+      "playlistIndex": 13,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Palladium Slide, Step 13/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 14,
+      "id": "on1-fw-step-14-freddy-mambo-jazz",
+      "name": "Freddy Mambo Jazz",
+      "family": "classic-style",
+      "youtubeId": "1y_VrdKAARU",
+      "playlistIndex": 14,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Freddy Mambo Jazz, Step 14/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 15,
+      "id": "on1-fw-step-15-play-the-bongos",
+      "name": "Play the Bongos",
+      "family": "classic-style",
+      "youtubeId": "bCzukUqQmVI",
+      "playlistIndex": 15,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Play the Bongos, Step 15/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 16,
+      "id": "on1-fw-step-16-monti-flare",
+      "name": "Monti Flare",
+      "family": "flare",
+      "youtubeId": "HPUI1fbaXLQ",
+      "playlistIndex": 16,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Monti Flare, Step 16/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 17,
+      "id": "on1-fw-step-17-spiral",
+      "name": "Spiral",
+      "family": "turns-spins",
+      "youtubeId": "t00ZlCnJ_2w",
+      "playlistIndex": 17,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Spiral, Step 17/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 18,
+      "id": "on1-fw-step-18-spiral-5-8-5",
+      "name": "Spiral 5 8 5",
+      "family": "turns-spins",
+      "youtubeId": "Oca0kvzR9DY",
+      "playlistIndex": 18,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Spiral 5 8 5, Step 18/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 19,
+      "id": "on1-fw-step-19-sky",
+      "name": "Sky",
+      "family": "classic-style",
+      "youtubeId": "JZMOJWQZLvM",
+      "playlistIndex": 19,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Sky, Step 19/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    },
+    {
+      "step": 20,
+      "id": "on1-fw-step-20-broken-left-turn",
+      "name": "Broken Left Turn",
+      "family": "turns-spins",
+      "youtubeId": "MCdVSWMVlKg",
+      "playlistIndex": 20,
+      "playlistId": "PLXWqbK8E0dko",
+      "sourceTitle": "Broken Left Turn, Step 20/100, Salsa On1 Footwork",
+      "credit": "Diego Rivera y Yaritza"
+    }
+  ],
+  "on1PartnerworkMoves": []
 }

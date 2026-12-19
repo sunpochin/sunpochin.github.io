@@ -583,13 +583,15 @@ life/
 
 ---
 
-## 22. Salsa NY On2 動作字彙表 (`/salsa-ny-on2/glossary/` + `moves.json` + `docs/ai/salsa-glossary.md`)
+## 22. Salsa Footwork & Partnerworks 字彙表 (`/salsa/` + `moves.json` + `docs/ai/salsa-glossary.md`)
 
 ### 22.1 設計決策
-1. **SEO 語意化獨立分頁架構 (`/salsa-ny-on2/glossary/footwork/` & `/partnerwork/`)**：將總覽入口（`/salsa-ny-on2/glossary/`）、單人百式（`/footwork/`）與雙人百式（`/partnerwork/`）拆分為獨立靜態目錄頁面並共用 `styles.css` 與 `glossary.js`，使每個專頁各自擁有精準的 `<title>`、`canonical`、`BreadcrumbList` 與 `DefinedTermSet`。
-2. **Single Source of Truth + 靜態 HTML 輸出**：所有 **Rivera y Yaritza 的 Footworks 百式**（100 招）與 **Partnerworks 百式**（目前已收錄 Step 1–29/100）統一維護於 `salsa-ny-on2/glossary/moves.json`，並透過 `scripts/build-glossary.py` 同時靜態寫入 `footwork/index.html` 與 `partnerwork/index.html`。
-3. **分類憲法 (`docs/ai/salsa-glossary.md`)**：將 Footwork 十大群組與 Partnerwork 三大群組（`Right Turn`、`Left Turn`、`Foundation & CBL`）明確規範於子憲法，作為後續擴充更新的唯一依據。
-4. **效能與網域遷移**：所有示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe，流量與播放數完全歸屬原創作者 Rivera y Yaritza 頻道）；未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
+1. **On2 / On1 四象限獨立分頁架構 (`/salsa/`)**：
+   - `/salsa/` 作為總覽入口頁，可彙整 Diego Rivera y Yaritza 及未來其他創作者來源。
+   - 底下拆分為四個獨立專頁：`/salsa/on2/footwork/`（100 招）、`/salsa/on2/partnerwork/`（29 招）、`/salsa/on1/footwork/`（20 招）與 `/salsa/on1/partnerwork/`（分類架構頁），共用 `salsa/styles.css` 與 `salsa/glossary.js`。
+2. **Single Source of Truth + 靜態 HTML 輸出**：所有詞彙統一維護於 `salsa/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入各專頁 DOM 與專屬 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
+3. **創作者署名與分類憲法 (`docs/ai/salsa-glossary.md`)**：所有引用 Diego Rivera y Yaritza 之頁面皆附上 YouTube 歌單與官方 IG（`https://www.instagram.com/dysalsaacademy/`）署名；Footwork 十大群組與 Partnerwork 三大群組（`Right Turn`、`Left Turn`、`Foundation & CBL`）明確規範於子憲法。
+4. **效能與網域遷移**：示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe）；未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
 
 ### 22.2 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |

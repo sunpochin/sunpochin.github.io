@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-scripts/build-glossary.py — Salsa NY On2 字彙表靜態生成腳本
+scripts/build-glossary.py — Salsa Footwork & Partnerworks 字彙表靜態生成腳本
 
 為何需要此腳本：
-1. 以 salsa-ny-on2/glossary/moves.json 為唯一資料來源（Single Source of Truth）。
-2. 分別將 Rivera y Yaritza 的 Footworks 百式（100 招）與 Partnerworks 百式（目前 29 招）
-   靜態寫入 footwork/index.html 與 partnerwork/index.html 的 DOM 與各自獨立的 DefinedTermSet JSON-LD，
-   確保 Google 與 AI 爬蟲無須執行 JavaScript 即可完整索引所有舞步名稱與群組。
+1. 以 salsa/moves.json 為唯一資料來源（Single Source of Truth）。
+2. 分別將 On2 Footworks（100 招）、On2 Partnerworks（29 招）與 On1 Footworks（20 招）
+   靜態寫入對應頁面與各自獨立的 DefinedTermSet JSON-LD，確保搜尋引擎與 AI 爬蟲完整索引。
 """
 
 import html
@@ -15,11 +14,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MOVES_JSON = REPO_ROOT / "salsa-ny-on2" / "glossary" / "moves.json"
-FOOTWORK_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "footwork" / "index.html"
-PARTNERWORK_HTML = REPO_ROOT / "salsa-ny-on2" / "glossary" / "partnerwork" / "index.html"
-FOOTWORK_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/footwork/"
-PARTNERWORK_URL = "https://sunpochin.github.io/salsa-ny-on2/glossary/partnerwork/"
+MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
@@ -35,7 +30,7 @@ def replace_block(content: str, marker: str, replacement: str) -> str:
 
 
 def build_filters_html(families: list, moves: list, aria_label: str) -> str:
-    """為 Footworks 與 Partnerworks 共用同一套篩選膠囊產生邏輯，避免重複程式碼。"""
+    """為各分頁共用同一套篩選膠囊產生邏輯，只顯示有收錄動作的群組與全部按鈕。"""
     counts = {f["id"]: 0 for f in families}
     for m in moves:
         counts[m["family"]] = counts.get(m["family"], 0) + 1
@@ -46,6 +41,8 @@ def build_filters_html(families: list, moves: list, aria_label: str) -> str:
     ]
     for f in families:
         cnt = counts.get(f["id"], 0)
+        if cnt == 0:
+            continue
         buttons.append(
             f'<button type="button" class="filter-pill" data-family="{html.escape(f["id"])}" '
             f'data-desc="{html.escape(f["desc"])}" aria-pressed="false">'
@@ -59,7 +56,7 @@ def build_filters_html(families: list, moves: list, aria_label: str) -> str:
 
 
 def build_cards_html(moves: list, family_map: dict, grid_id: str) -> str:
-    """為 Footworks 與 Partnerworks 共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
+    """為各分頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
     cards = []
     for m in moves:
         fam = family_map[m["family"]]
@@ -96,7 +93,7 @@ def build_jsonld_html(title: str, description: str, page_url: str, series_label:
                 "@type": "DefinedTerm",
                 "name": m["name"],
                 "termCode": f"Step {m['step']}/100",
-                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步。",
+                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步，示範來源：Diego Rivera y Yaritza。",
                 "url": f"{page_url}#{m['id']}",
                 "inDefinedTermSet": page_url,
             }
@@ -131,32 +128,45 @@ def main() -> None:
     data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
 
     render_page(
-        FOOTWORK_HTML,
-        "FOOTWORK",
-        "Rivera y Yaritza 的 Footworks 百式｜Salsa NY On2 字彙表",
-        "整理自 Rivera y Yaritza Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
-        FOOTWORK_URL,
-        "Rivera y Yaritza 的 Footworks 百式",
+        REPO_ROOT / "salsa" / "on2" / "footwork" / "index.html",
+        "ON2_FOOTWORK",
+        "Salsa On2 Footworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
+        "https://sunpochin.github.io/salsa/on2/footwork/",
+        "Salsa On2 Footworks 百式",
         data["footworkFamilies"],
         data["footworkMoves"],
-        "footwork-grid",
+        "on2-footwork-grid",
     )
 
     render_page(
-        PARTNERWORK_HTML,
-        "PARTNERWORK",
-        "Rivera y Yaritza 的 Partnerworks 百式｜Salsa NY On2 字彙表",
-        "整理自 Rivera y Yaritza Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
-        PARTNERWORK_URL,
-        "Rivera y Yaritza 的 Partnerworks 百式",
+        REPO_ROOT / "salsa" / "on2" / "partnerwork" / "index.html",
+        "ON2_PARTNERWORK",
+        "Salsa On2 Partnerworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
+        "https://sunpochin.github.io/salsa/on2/partnerwork/",
+        "Salsa On2 Partnerworks 百式",
         data["partnerworkFamilies"],
         data["partnerworkMoves"],
-        "partnerwork-grid",
+        "on2-partnerwork-grid",
+    )
+
+    render_page(
+        REPO_ROOT / "salsa" / "on1" / "footwork" / "index.html",
+        "ON1_FOOTWORK",
+        "Salsa On1 Footworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On1 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga 等群組分類。",
+        "https://sunpochin.github.io/salsa/on1/footwork/",
+        "Salsa On1 Footworks 百式",
+        data["footworkFamilies"],
+        data["on1FootworkMoves"],
+        "on1-footwork-grid",
     )
 
     print(
-        f"✅ 已成功生成 Footworks ({len(data['footworkMoves'])} 招) 至 {FOOTWORK_HTML}"
-        f" 與 Partnerworks ({len(data['partnerworkMoves'])} 招) 至 {PARTNERWORK_HTML}"
+        f"✅ 已成功生成：On2 Footworks ({len(data['footworkMoves'])} 招)、"
+        f"On2 Partnerworks ({len(data['partnerworkMoves'])} 招)、"
+        f"On1 Footworks ({len(data['on1FootworkMoves'])} 招)"
     )
 
 

@@ -78,7 +78,7 @@ When finishing implementation or git-related work, end the final response with:
 | **播歌紀錄、知識文章、內容分流** | `/life/playlist.html`、`/life/knowledge/`、Tally、Spotify、DJ 稱謂規範 | [`docs/ai/music-and-content.md`](docs/ai/music-and-content.md) |
 | **IG 短影片與輪播圖卡** | IG Reel (`.mp4`)、IG Carousel (`01.png`~`08.png`)、貼文 Caption、Comment-to-DM CTA | [`docs/ai/ig-media-production.md`](docs/ai/ig-media-production.md) |
 | **前端效能與 YouTube 嵌入** | HTML/CSS/JS、`<iframe>`、YouTube 嵌入、`/svetlana/` 或知識頁播放器 | [`docs/ai/frontend-performance.md`](docs/ai/frontend-performance.md) |
-| **Salsa NY On2 字彙表與分類** | `/salsa-ny-on2/glossary/`、`moves.json`、Footwork 100 招、Partnerwork 100 招 | [`docs/ai/salsa-glossary.md`](docs/ai/salsa-glossary.md) |
+| **Salsa 字彙表與分類（On2 / On1）** | `/salsa/`、`salsa/moves.json`、Footwork / Partnerwork 百式 | [`docs/ai/salsa-glossary.md`](docs/ai/salsa-glossary.md) |
 
 ---
 

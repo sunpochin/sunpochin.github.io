@@ -3,9 +3,11 @@
 > 前端工程師、家庭照護產品開發者，同時也是活躍於台北社交舞社群的 Salsa & Bachata 播歌者與社交舞者。本網站收錄工程作品集與原創雙人舞／拉丁音樂實戰教學筆記。
 
 ## 雙人舞與拉丁音樂知識專區 (Knowledge Sharing)
-- [Salsa NY On2 動作字彙表總覽 (Glossary)](https://sunpochin.github.io/salsa-ny-on2/glossary/): Rivera y Yaritza 的 Footworks 百式與 Partnerworks 百式總覽入口。
-- [Rivera y Yaritza 的 Footworks 百式](https://sunpochin.github.io/salsa-ny-on2/glossary/footwork/): 收錄 100 招 Salsa On2 Solo Shines 詞條、十大動作群組分類（Suzy Q、Flare、Pachanga、Swing、Turns 等）與 DefinedTermSet 結構化資料。
-- [Rivera y Yaritza 的 Partnerworks 百式](https://sunpochin.github.io/salsa-ny-on2/glossary/partnerwork/): 收錄 Salsa On2 雙人百式（目前 Step 1–29/100），依 Right Turn、Left Turn 與 Foundation 分類，含 DefinedTermSet 結構化資料。
+- [Salsa Footwork & Partnerworks 字彙表（On2 / On1）](https://sunpochin.github.io/salsa/): 彙整 Salsa On2 與 On1 雙人舞字彙表總覽，目前整理自 Diego Rivera y Yaritza (@dysalsaacademy) 並持續納入其他來源。
+- [Salsa On2 Footworks 百式](https://sunpochin.github.io/salsa/on2/footwork/): 收錄 100 招 On2 Solo Shines 詞條、十大動作群組分類（Suzy Q、Flare、Pachanga、Swing、Turns 等）與 DefinedTermSet 結構化資料。
+- [Salsa On2 Partnerworks 百式](https://sunpochin.github.io/salsa/on2/partnerwork/): 收錄 On2 雙人百式（目前 Step 1–29/100），依 Right Turn、Left Turn 與 Foundation 分類，含 DefinedTermSet 結構化資料。
+- [Salsa On1 Footworks 百式](https://sunpochin.github.io/salsa/on1/footwork/): 收錄 On1 單人百式（目前 Step 1–20/100），沿用十大核心家族分類與 DefinedTermSet 結構化資料。
+- [Salsa On1 Partnerworks 百式](https://sunpochin.github.io/salsa/on1/partnerwork/): On1 雙人百式 Right Turn / Left Turn 分類架構預備頁。
 - [雙人舞與拉丁音樂知識專區總覽](https://sunpochin.github.io/dance/knowledge/): 原創舞池實戰指南、音樂結構辨識與經典舞曲歷史對比索引。
 - [Bachata 舞者實戰教學：Mambo 段聽覺判斷與 Footwork 步法拆解](https://sunpochin.github.io/dance/knowledge/bachata-mambo.html): 以 5 部 YouTube 影片精確秒數示範如何聽辨 Bachata Mambo 段落過門訊號與對應 Shines 步法。
 - [從法國香頌歪歌到古巴大樂團狂想：Demetrio Muñiz《Taka Taka》與 1972 年原版對比賞析](https://sunpochin.github.io/dance/knowledge/cuban-sound-project-taka-taka.html): 解析 Buena Vista Social Club 音樂總監如何改編 1972 年 Joe Dassin 名曲為 Salsa 舞池經典。
