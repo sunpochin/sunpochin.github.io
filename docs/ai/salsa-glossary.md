@@ -1,20 +1,21 @@
-# Salsa NY On2 字彙表（Glossary）分類憲法與更新依據
+# Salsa Footwork & Partnerworks 字彙表（On2 / On1）分類憲法與更新依據
 
-> **適用情境**：當任務涉及 `/dance/glossary/`、`dance/glossary/moves.json`、Salsa On2 Footwork 100 招、Partnerwork 100 招之新增、重新分群、影片補完或 SEO/AEO 結構調整時，必須載入並遵守本規範。
-
----
-
-## 1. 單一資料來源與靜態化原則 (Single Source of Truth + Static HTML)
-
-1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與 YouTube 示範連結，一律維護於 [`dance/glossary/moves.json`](../../dance/glossary/moves.json)。
-2. **靜態 HTML 同步渲染**：為確保 Google 搜尋引擎與 AI 爬蟲（AEO / GEO）無須執行複雜 JavaScript 即可完整讀取 100+ 筆詞彙與結構化資料，每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `dance/glossary/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
-3. **輕量 YouTube 嵌入（Lite Embed）**：恪遵 [`docs/ai/frontend-performance.md`](frontend-performance.md)，嚴禁在頁面初始載入 100 支 YouTube `<iframe>`。詞條卡片僅存放 `data-yt-id`，使用者點擊「▶ 觀看示範」時才動態載入 `youtube-nocookie.com` 播放器。
+> **適用情境**：當任務涉及 `/salsa/`、`salsa/moves.json`、On2 / On1 Footwork 與 Partnerwork 之新增、重新分群、新增創作者來源或 SEO/AEO 結構調整時，必須載入並遵守本規範。
 
 ---
 
-## 2. Footwork 100 招分類群組（Diego Rivera — Salsa On2 Footwork）
+## 1. 單一資料來源與署名規範 (Single Source of Truth & Attribution)
 
-參考來源歌單：[Diego Rivera Salsa On2 Footwork 100 Steps](https://www.youtube.com/playlist?list=PLTWMRScIuPdU)。
+1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與示範連結，一律維護於 [`salsa/moves.json`](../../salsa/moves.json)。
+2. **靜態 HTML 同步渲染**：每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa/on2/footwork/index.html`、`salsa/on2/partnerwork/index.html` 與 `salsa/on1/footwork/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
+3. **創作者署名（Credit）**：引用 Diego Rivera y Yaritza 之教學影片時，頁面與資料必須明確署名 **Diego Rivera y Yaritza**，並附上原 YouTube 歌單與官方 Instagram（`https://www.instagram.com/dysalsaacademy/`）。未來納入其他老師來源時亦同。
+4. **輕量 YouTube 嵌入（Lite Embed）**：恪遵 [`docs/ai/frontend-performance.md`](frontend-performance.md)，點擊「▶ 觀看示範」才動態載入 `youtube-nocookie.com` 播放器。
+
+---
+
+## 2. Footwork 100 招分類群組（Rivera y Yaritza 的 Footworks 百式）
+
+參考來源歌單：[Rivera y Yaritza — Salsa On2 Footwork 100 Steps](https://www.youtube.com/playlist?list=PLTWMRScIuPdU)。
 以下為十大核心群組（`family` ID 與中文名稱對照），作為日後擴充與重新分類的標準依據：
 
 | Family ID | 群組名稱 | 分類核心定義與代表動作 |
@@ -32,14 +33,16 @@
 
 ---
 
-## 3. Partnerwork 100 招分類規範（下一階段擴充架構）
+## 3. Partnerwork 100 招分類規範（Rivera y Yaritza 的 Partnerworks 百式）
 
-對應 Footwork 100 招，後續新增 **Partnerwork 100 招** 時，採用以「**旋轉方向與引帶核心**」為主軸的分類法，首波確立兩大核心分類：
+參考來源歌單：[Rivera y Yaritza — Salsa On2 Partnerwork 100 Steps](https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8)（目前已收錄 Step 1–29/100，持續隨歌單更新）。
+採用以「**旋轉方向與引帶核心**」為主軸的分類法，確立三大分類（兩大轉向核心 + 基礎換位）：
 
 | Family ID | 群組名稱 | 分類核心定義 |
 | :--- | :--- | :--- |
-| `right-turn` | **Right Turn 類（右轉系）** | 以順時針右轉（Right Turn / Outside Turn）為核心軸線的雙人組合，包含雙手變化、Hammerlock、Copa 接右轉等。 |
-| `left-turn` | **Left Turn 類（左轉系）** | 以逆時針左轉（Left Turn / Inside Turn）為核心軸線的雙人組合，包含 Cross Body Lead Inside Turn、Reverse CBL、360 等。 |
+| `right-turn` | **Right Turn 類（右轉系）** | 以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。 |
+| `left-turn` | **Left Turn 類（左轉系）** | 以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。 |
+| `foundation-cbl` | **Foundation & CBL 基礎換位類** | Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。 |
 
 > **擴充原則**：未來若需細分基礎架型或過門（如 `cross-body-lead`、`copa-check`），須先更新本檔案表格與 `moves.json` 的 `partnerworkFamilies`，再執行生成腳本同步前端篩選器。
 
@@ -50,5 +53,5 @@
 1. **詞條 URL 與錨點穩定性**：所有詞條 `#step-XX-<slug>` 錨點一經發布不得隨意更動，確保外部引用與 AI 索引穩定。
 2. **Schema.org 結構化資料**：維持 `DefinedTermSet` + `DefinedTerm`（描述每個舞步名稱與所屬家族）、`FAQPage`（回答學習者常見問題）與 `BreadcrumbList`。
 3. **未來綁定 Custom Domain 不掉權重原則**：
-   - 保持 `/dance/glossary/` 路徑結構不變，GitHub Pages 綁定 Custom Domain 後會自動將 `sunpochin.github.io/dance/glossary/` 以 **HTTP 301** 轉址至新網域同路徑。
+   - 保持 `/salsa/`（含 `/salsa/on2/footwork/`、`/salsa/on2/partnerwork/`、`/salsa/on1/footwork/`、`/salsa/on1/partnerwork/`）路徑結構不變，GitHub Pages 綁定 Custom Domain 後會自動以 **HTTP 301** 轉址至新網域同路徑。
    - 綁定新網域當天，使用 `scripts/fast-replace.sh` 將全站 `canonical`、`og:url`、`JSON-LD`、`sitemap.xml` 與 `llms.txt` 的網域前綴統一替換，並於 Google Search Console 提交「變更網址」。

@@ -583,12 +583,15 @@ life/
 
 ---
 
-## 22. Salsa NY On2 動作字彙表 (`/dance/glossary/` + `moves.json` + `docs/ai/salsa-glossary.md`)
+## 22. Salsa Footwork & Partnerworks 字彙表 (`/salsa/` + `moves.json` + `docs/ai/salsa-glossary.md`)
 
 ### 22.1 設計決策
-1. **Single Source of Truth + 靜態 HTML 輸出**：所有 100 招 Footwork 名稱、Step 編號、YouTube ID 與十大群組（Suzy Q、Flare、Pachanga、Crossover、Swing、Turns & Spins、Kicks & Taps、Clave、Partnerwork Mirror、Classic）統一維護於 `dance/glossary/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入 `dance/glossary/index.html` 的 DOM 與 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
-2. **分類憲法 (`docs/ai/salsa-glossary.md`)**：將 Footwork 十大群組與未來 Partnerwork 100 招（`Right Turn` / `Left Turn` 兩大核心分類）明確規範於子憲法，作為後續擴充更新的唯一依據。
-3. **效能與網域遷移**：100 支示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe）；路徑採用 `/dance/glossary/`，未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
+1. **On2 / On1 四象限獨立分頁架構 (`/salsa/`)**：
+   - `/salsa/` 作為總覽入口頁，可彙整 Diego Rivera y Yaritza 及未來其他創作者來源。
+   - 底下拆分為四個獨立專頁：`/salsa/on2/footwork/`（100 招）、`/salsa/on2/partnerwork/`（29 招）、`/salsa/on1/footwork/`（20 招）與 `/salsa/on1/partnerwork/`（分類架構頁），共用 `salsa/styles.css` 與 `salsa/glossary.js`。
+2. **Single Source of Truth + 靜態 HTML 輸出**：所有詞彙統一維護於 `salsa/moves.json`，並透過 `scripts/build-glossary.py` 靜態寫入各專頁 DOM 與專屬 `DefinedTermSet` JSON-LD，兼顧原生搜尋篩選與 AEO/SEO 爬蟲可索引性。
+3. **創作者署名與分類憲法 (`docs/ai/salsa-glossary.md`)**：所有引用 Diego Rivera y Yaritza 之頁面皆附上 YouTube 歌單與官方 IG（`https://www.instagram.com/dysalsaacademy/`）署名；Footwork 十大群組與 Partnerwork 三大群組（`Right Turn`、`Left Turn`、`Foundation & CBL`）明確規範於子憲法。
+4. **效能與網域遷移**：示範影片嚴格遵守 Lite Embed 原則（點擊「▶ 觀看示範」才動態建立 `youtube-nocookie.com` iframe）；未來綁定 Custom Domain 可藉由 GitHub Pages 自動 301 轉址無痛繼承權重。
 
 ### 22.2 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |

@@ -24,7 +24,7 @@ Every modification, regardless of size, must execute these 4 steps:
    - Work on a new branch/worktree. Commit and push immediately after completing a single task.
    - Commit format: `type: Title\n\nDetailed why-explanation`
    - Never push directly to `main`. Immediately open a non-draft PR via `gh pr create` with summary, motivation, scope, and validation results.
-   - **Routine Fast-Track (例行快速通道)**：針對 `/life/playlist.html` 現場播歌紀錄、Spotify 歌單與 Tally 回饋連結等低風險例行靜態更新，開立 PR 且驗證無誤後直接執行 `gh pr merge --merge` 上線。
+   - **Routine Fast-Track (例行快速通道與免本地預覽直推)**：本專案為 Public Repo（GitHub Actions 與 Pages 建置額度免費）。針對 `/dance/playlist.html` 現場播歌紀錄、`/salsa/` 字彙表資料更新、純文字/文章/文件微調等低風險靜態更新，只要通過 `./scripts/check-brand.sh` 與對應生成/語法檢查，開立 PR 後即可直接執行 `gh pr merge --merge` 上線，無須強制使用者手動本地預覽。
 
 ---
 
@@ -45,7 +45,7 @@ Never run destructive commands without explicit user approval:
    git worktree add ../sunpochin-worktrees/<worktree-name> -b <branch-name> origin/main
    ```
    PR 開立（或例行快速通道 `--merge`）後，執行 `git worktree remove ../sunpochin-worktrees/<worktree-name>` 與 `git worktree prune` 清理。
-3. **本地即時預覽**：日常頁面與樣式開發嚴禁靠「merge PR 到 `main`」預覽；須於當前 worktree 執行 `./scripts/preview.sh` 啟動獨立動態 Port（`4173+`）熱重載預覽，並在完成回報附上 `### Preview` 網址。
+3. **本地即時預覽（按風險分級）**：僅在「大幅改版 CSS、調整 RWD 手機排版或改動全站共用樣式」時，才需於當前 worktree 執行 `./scripts/preview.sh` 啟動獨立動態 Port（`4173+`）預覽並在回報附上 `### Preview` 網址；其餘已通過自動化檢查的低風險靜態內容更新，可依例行快速通道直接 Merge PR 上線。
 
 ---
 
@@ -78,7 +78,7 @@ When finishing implementation or git-related work, end the final response with:
 | **播歌紀錄、知識文章、內容分流** | `/life/playlist.html`、`/life/knowledge/`、Tally、Spotify、DJ 稱謂規範 | [`docs/ai/music-and-content.md`](docs/ai/music-and-content.md) |
 | **IG 短影片與輪播圖卡** | IG Reel (`.mp4`)、IG Carousel (`01.png`~`08.png`)、貼文 Caption、Comment-to-DM CTA | [`docs/ai/ig-media-production.md`](docs/ai/ig-media-production.md) |
 | **前端效能與 YouTube 嵌入** | HTML/CSS/JS、`<iframe>`、YouTube 嵌入、`/svetlana/` 或知識頁播放器 | [`docs/ai/frontend-performance.md`](docs/ai/frontend-performance.md) |
-| **Salsa NY On2 字彙表與分類** | `/dance/glossary/`、`moves.json`、Footwork 100 招、Partnerwork 100 招 | [`docs/ai/salsa-glossary.md`](docs/ai/salsa-glossary.md) |
+| **Salsa 字彙表與分類（On2 / On1）** | `/salsa/`、`salsa/moves.json`、Footwork / Partnerwork 百式 | [`docs/ai/salsa-glossary.md`](docs/ai/salsa-glossary.md) |
 
 ---
 

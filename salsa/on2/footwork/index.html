@@ -1,10 +1,7 @@
 <!--
-  檔案用途：Salsa NY On2 字彙表專頁 (Footwork 100 招 + Partnerwork 100 招路線圖)
-  所在層：sunpochin.github.io/dance/glossary/index.html
-  設計說明：
-  1. 詞條資料以 dance/glossary/moves.json 為單一來源，透過 scripts/build-glossary.py 靜態輸出至本頁 DOM 與 JSON-LD，確保 Google 與 AI 爬蟲無須執行 JS 即可完整索引。
-  2. 依全站輕量嵌入規範，100 支示範影片不在初始 HTML 放置 iframe，點擊「▶ 觀看示範」才動態載入 youtube-nocookie.com 播放器。
-  3. 分類架構與日後擴充依據詳見 docs/ai/salsa-glossary.md。
+  檔案用途：Salsa On2 Footworks 百式專頁 (/salsa/on2/footwork/)
+  所在層：sunpochin.github.io/salsa/on2/footwork/index.html
+  設計說明：以 salsa/moves.json 為單一來源，透過 scripts/build-glossary.py 靜態生成 100 招 On2 Footworks 詞條與 DefinedTermSet JSON-LD，並完整署名 Diego Rivera y Yaritza。
 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
@@ -12,91 +9,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Salsa NY On2 字彙表 (Glossary)｜100 招 Footwork 與 Partnerwork 分類索引 — SunPoChin</title>
-  <meta name="description" content="專為 Salsa NY On2 舞者整理的 100 招 Footwork (Shines) 完整字彙表，收錄 Diego Rivera 100 Steps 示範影片，依 Suzy Q、Flare、Pachanga、Swing、Turns 等十大群組分類，並規劃對應 Right Turn / Left Turn 的 Partnerwork 100 招。">
-  <meta name="keywords" content="Salsa NY On2, Salsa Glossary, Salsa Footwork, Shines, Suzy Q, Monti Flare, Pachanga, Diego Rivera 100 Steps, Salsa 字彙表, Mambo On2">
+  <title>Salsa On2 Footworks 百式｜Diego Rivera y Yaritza — SunPoChin Salsa 字彙表</title>
+  <meta name="description" content="完整收錄 Diego Rivera y Yaritza 的 Salsa On2 Footworks 百式（Step 1–100），依 Suzy Q、Flare、Pachanga、Crossover、Swing、Turns 等十大群組分類，支援即時搜尋與原片示範。">
+  <meta name="keywords" content="Diego Rivera y Yaritza, dysalsaacademy, Salsa On2 Footwork, Footworks 百式, Shines, Suzy Q, Monti Flare, Pachanga">
   <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sunpochin.github.io/dance/glossary/">
-  <meta property="og:title" content="Salsa NY On2 字彙表 (Glossary)｜100 招 Footwork 分類索引">
-  <meta property="og:description" content="先讓腦中有名字，學舞才會快！收錄 Salsa On2 Footwork 100 招分群索引與示範影片，並規劃 Partnerwork Right Turn / Left Turn 分類。">
+  <meta property="og:url" content="https://sunpochin.github.io/salsa/on2/footwork/">
+  <meta property="og:title" content="Salsa On2 Footworks 百式｜Diego Rivera y Yaritza">
+  <meta property="og:description" content="先讓腦中有名字，學舞才會快！收錄 Diego Rivera y Yaritza 100 招 Salsa On2 Footwork 分群索引與示範影片。">
 
-  <link rel="canonical" href="https://sunpochin.github.io/dance/glossary/">
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://sunpochin.github.io/salsa/on2/footwork/">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
 
-  <!-- 麵包屑結構化資料：強化搜尋引擎對 /dance/ -> /dance/glossary/ 層級的認知 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "首頁",
-        "item": "https://sunpochin.github.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Dance 雙人舞筆記",
-        "item": "https://sunpochin.github.io/dance/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Salsa NY On2 字彙表",
-        "item": "https://sunpochin.github.io/dance/glossary/"
-      }
+      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": "https://sunpochin.github.io/dance/"},
+      {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": "https://sunpochin.github.io/salsa/"},
+      {"@type": "ListItem", "position": 4, "name": "On2 Footworks 百式", "item": "https://sunpochin.github.io/salsa/on2/footwork/"}
     ]
   }
   </script>
 
-  <!-- FAQPage 結構化資料：提升 AEO / AI Overview 問答引用率 -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "什麼是 Salsa NY On2 Footwork (Shines)？為什麼需要字彙表？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "在 Salsa NY On2（Mambo）中，Footwork（又稱 Shines）是指男女舞者放開牽手、各自展現節奏與腳步技巧的獨舞段落。當大腦先建立「Suzy Q」、「Monti Flare」、「Pachanga」等動作名稱與群組心智地圖，看老師示範或自己練習時能大幅加快辨識、記憶與串接速度。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "這份 Salsa On2 100 招字彙表如何分類？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Footwork 100 招依動作力學與風格分為十大群組：Suzy Q 類、Flare 類、Pachanga 類、Crossover 交叉行進類、Swing 擺盪類、Turns & Spins 旋轉類、Kicks & Taps 踢點類、Clave 節奏音樂性類、Partnerwork 對應類與 Classic 經典大招類。後續擴充的 Partnerwork 100 招則以 Right Turn 類與 Left Turn 類作為核心分類。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "這份字彙表的示範影片來源為何？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "目前收錄的 100 招 Footwork 名稱與示範影片，整理自 Diego Rivera 的 Salsa On2 Footwork 100 Steps YouTube 公開教學播放清單，每個詞條皆標註 Step 編號、所屬家族與對應影片連結。"
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- GLOSSARY_JSONLD_START -->
+  <!-- ON2_FOOTWORK_JSONLD_START -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
-  "@id": "https://sunpochin.github.io/dance/glossary/",
-  "name": "Salsa NY On2 Footwork Glossary (100 Steps)",
-  "description": "整理自 Diego Rivera Salsa On2 Footwork 100 Steps 的雙語動作字彙表，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
-  "url": "https://sunpochin.github.io/dance/glossary/",
+  "@id": "https://sunpochin.github.io/salsa/on2/footwork/",
+  "name": "Salsa On2 Footworks 百式｜Diego Rivera y Yaritza",
+  "description": "整理自 Diego Rivera y Yaritza 的 Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
+  "url": "https://sunpochin.github.io/salsa/on2/footwork/",
   "inLanguage": [
     "zh-TW",
     "en"
@@ -106,874 +54,875 @@
       "@type": "DefinedTerm",
       "name": "Suzy Q",
       "termCode": "Step 1/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 1 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-01-suzy-q",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 1 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-01-suzy-q",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Suzy Q Plus",
       "termCode": "Step 2/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 2 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-02-suzy-q-plus",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 2 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-02-suzy-q-plus",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Suzy Q on the Run",
       "termCode": "Step 3/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 3 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-03-suzy-q-on-the-run",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 3 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-03-suzy-q-on-the-run",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Front Double Cross",
       "termCode": "Step 4/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 4 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-04-front-double-cross",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 4 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-04-front-double-cross",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Crossover",
       "termCode": "Step 5/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 5 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-05-crossover",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 5 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-05-crossover",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Reverse Crossover",
       "termCode": "Step 6/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 6 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-06-reverse-crossover",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 6 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-06-reverse-crossover",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Downtown Suzy Q",
       "termCode": "Step 7/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 7 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-07-downtown-suzy-q",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 7 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-07-downtown-suzy-q",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Single Pachanga",
       "termCode": "Step 8/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 8 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-08-single-pachanga",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 8 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-08-single-pachanga",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Double Pachanga",
       "termCode": "Step 9/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 9 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-09-double-pachanga",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 9 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-09-double-pachanga",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Cross and Ronde",
       "termCode": "Step 10/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 10 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-10-cross-and-ronde",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 10 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-10-cross-and-ronde",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Wakana Pachanga",
       "termCode": "Step 11/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 11 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-11-wakana-pachanga",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 11 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-11-wakana-pachanga",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Pachanga Walk",
       "termCode": "Step 12/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 12 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-12-pachanga-walk",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 12 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-12-pachanga-walk",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Palladium Slide",
       "termCode": "Step 13/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 13 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-13-palladium-slide",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 13 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-13-palladium-slide",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Freddy Mambo Jazz",
       "termCode": "Step 14/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 14 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-14-freddy-mambo-jazz",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 14 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-14-freddy-mambo-jazz",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Play the Bongos",
       "termCode": "Step 15/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 15 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-15-play-the-bongos",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 15 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-15-play-the-bongos",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Monti Flare",
       "termCode": "Step 16/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 16 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-16-monti-flare",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 16 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-16-monti-flare",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Spiral",
       "termCode": "Step 17/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 17 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-17-spiral",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 17 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-17-spiral",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Spiral 5 8 5",
       "termCode": "Step 18/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 18 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-18-spiral-5-8-5",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 18 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-18-spiral-5-8-5",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Sky",
       "termCode": "Step 19/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 19 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-19-sky",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 19 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-19-sky",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Broken Left Turn",
       "termCode": "Step 20/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 20 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-20-broken-left-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 20 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-20-broken-left-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Right Turn",
       "termCode": "Step 21/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 21 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-21-right-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 21 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-21-right-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Hook Turn",
       "termCode": "Step 22/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 22 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-22-hook-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 22 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-22-hook-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Toe Heel Tap Step",
       "termCode": "Step 23/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 23 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-23-toe-heel-tap-step",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 23 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-23-toe-heel-tap-step",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Left into Right Front Double Cross",
       "termCode": "Step 24/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 24 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-24-left-into-right-front-double-cross",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 24 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-24-left-into-right-front-double-cross",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Single Axl Turn",
       "termCode": "Step 25/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 25 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-25-single-axl-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 25 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-25-single-axl-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Double Axl Turn",
       "termCode": "Step 26/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 26 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-26-double-axl-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 26 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-26-double-axl-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Half Flare",
       "termCode": "Step 27/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 27 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-27-half-flare",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 27 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-27-half-flare",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Full Flare",
       "termCode": "Step 28/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 28 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-28-full-flare",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 28 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-28-full-flare",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Full Flare Double Rise",
       "termCode": "Step 29/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 29 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-29-full-flare-double-rise",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 29 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-29-full-flare-double-rise",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Reverse Shuffle Flare",
       "termCode": "Step 30/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 30 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-30-reverse-shuffle-flare",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 30 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-30-reverse-shuffle-flare",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "2123",
       "termCode": "Step 31/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 31 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-31-2123",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 31 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-31-2123",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "2123 Right",
       "termCode": "Step 32/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 32 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-32-2123-right",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 32 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-32-2123-right",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Changui",
       "termCode": "Step 33/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 33 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-33-changui",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 33 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-33-changui",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Diamond Changui",
       "termCode": "Step 34/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 34 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-34-diamond-changui",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 34 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-34-diamond-changui",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "The Walker",
       "termCode": "Step 35/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 35 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-35-the-walker",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 35 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-35-the-walker",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Flick Side Basic",
       "termCode": "Step 36/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 36 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-36-flick-side-basic",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 36 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-36-flick-side-basic",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Syncopated Front Double-Cross",
       "termCode": "Step 37/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 37 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-37-syncopated-front-double-cross",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 37 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-37-syncopated-front-double-cross",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Grapevine",
       "termCode": "Step 38/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 38 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-38-grapevine",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 38 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-38-grapevine",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Reverse Crossover Backspot Turn",
       "termCode": "Step 39/100",
-      "description": "Salsa NY On2 Footwork（Crossover 交叉行進類 / Crossovers & Walks），收錄於 Diego Rivera 100 Steps 教學序列第 39 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-39-reverse-crossover-backspot-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Crossover 交叉行進類 / Crossovers & Walks），第 39 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-39-reverse-crossover-backspot-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Hot Toe Back Charge",
       "termCode": "Step 40/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 40 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-40-hot-toe-back-charge",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 40 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-40-hot-toe-back-charge",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Kick & Twist",
       "termCode": "Step 41/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 41 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-41-kick-and-twist",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 41 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-41-kick-and-twist",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Double Flick Suzy Q",
       "termCode": "Step 42/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 42 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-42-double-flick-suzy-q",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 42 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-42-double-flick-suzy-q",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Half Swing",
       "termCode": "Step 43/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 43 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-43-half-swing",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 43 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-43-half-swing",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Swing 3-7",
       "termCode": "Step 44/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 44 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-44-swing-3-7",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 44 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-44-swing-3-7",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Full Swing",
       "termCode": "Step 45/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 45 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-45-full-swing",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 45 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-45-full-swing",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Circular Swing",
       "termCode": "Step 46/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 46 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-46-circular-swing",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 46 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-46-circular-swing",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "V Swing",
       "termCode": "Step 47/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 47 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-47-v-swing",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 47 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-47-v-swing",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Heel Twist",
       "termCode": "Step 48/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 48 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-48-heel-twist",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 48 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-48-heel-twist",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Tootsie Roll",
       "termCode": "Step 49/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 49 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-49-tootsie-roll",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 49 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-49-tootsie-roll",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Braid Step",
       "termCode": "Step 50/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 50 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-50-braid-step",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 50 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-50-braid-step",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Toe Heel Around The World",
       "termCode": "Step 51/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 51 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-51-toe-heel-around-the-world",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 51 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-51-toe-heel-around-the-world",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Syncopated Core Beat Step",
       "termCode": "Step 52/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 52 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-52-syncopated-core-beat-step",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 52 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-52-syncopated-core-beat-step",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Stairs",
       "termCode": "Step 53/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 53 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-53-stairs",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 53 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-53-stairs",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Jumping The Rope",
       "termCode": "Step 54/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 54 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-54-jumping-the-rope",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 54 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-54-jumping-the-rope",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Under the Sky",
       "termCode": "Step 55/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 55 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-55-under-the-sky",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 55 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-55-under-the-sky",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Cross Body Lead (Follow)",
       "termCode": "Step 56/100",
-      "description": "Salsa NY On2 Footwork（Partnerwork 對應類 / Partnerwork Shines），收錄於 Diego Rivera 100 Steps 教學序列第 56 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-56-cross-body-lead-follow",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Partnerwork 對應類 / Partnerwork Shines），第 56 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-56-cross-body-lead-follow",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Cross Body Lead (Leader)",
       "termCode": "Step 57/100",
-      "description": "Salsa NY On2 Footwork（Partnerwork 對應類 / Partnerwork Shines），收錄於 Diego Rivera 100 Steps 教學序列第 57 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-57-cross-body-lead-leader",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Partnerwork 對應類 / Partnerwork Shines），第 57 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-57-cross-body-lead-leader",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Outside Turn (Follower)",
       "termCode": "Step 58/100",
-      "description": "Salsa NY On2 Footwork（Partnerwork 對應類 / Partnerwork Shines），收錄於 Diego Rivera 100 Steps 教學序列第 58 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-58-outside-turn-follower",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Partnerwork 對應類 / Partnerwork Shines），第 58 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-58-outside-turn-follower",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Inside Turn (Follower)",
       "termCode": "Step 59/100",
-      "description": "Salsa NY On2 Footwork（Partnerwork 對應類 / Partnerwork Shines），收錄於 Diego Rivera 100 Steps 教學序列第 59 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-59-inside-turn-follower",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Partnerwork 對應類 / Partnerwork Shines），第 59 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-59-inside-turn-follower",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Mambo Aces",
       "termCode": "Step 60/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 60 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-60-mambo-aces",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 60 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-60-mambo-aces",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Scissor Kicks",
       "termCode": "Step 61/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 61 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-61-scissor-kicks",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 61 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-61-scissor-kicks",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Double Spiral",
       "termCode": "Step 62/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 62 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-62-double-spiral",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 62 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-62-double-spiral",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Heel Twist +",
       "termCode": "Step 63/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 63 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-63-heel-twist-plus",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 63 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-63-heel-twist-plus",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Babarabatiri",
       "termCode": "Step 64/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 64 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-64-babarabatiri",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 64 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-64-babarabatiri",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Triple Tap",
       "termCode": "Step 65/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 65 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-65-triple-tap",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 65 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-65-triple-tap",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "In and Out Suzy Q",
       "termCode": "Step 66/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 66 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-66-in-and-out-suzy-q",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 66 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-66-in-and-out-suzy-q",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Suzy Q Twist",
       "termCode": "Step 67/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 67 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-67-suzy-q-twist",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 67 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-67-suzy-q-twist",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Uptown Downtown Suzy Q",
       "termCode": "Step 68/100",
-      "description": "Salsa NY On2 Footwork（Suzy Q 類 / Suzy Q Family），收錄於 Diego Rivera 100 Steps 教學序列第 68 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-68-uptown-downtown-suzy-q",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Suzy Q 類 / Suzy Q Family），第 68 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-68-uptown-downtown-suzy-q",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Palladium Turn",
       "termCode": "Step 69/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 69 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-69-palladium-turn",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 69 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-69-palladium-turn",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Son Basic",
       "termCode": "Step 70/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 70 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-70-son-basic",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 70 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-70-son-basic",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Spiral Gyro",
       "termCode": "Step 71/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 71 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-71-spiral-gyro",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 71 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-71-spiral-gyro",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Diagonal Flick",
       "termCode": "Step 72/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 72 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-72-diagonal-flick",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 72 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-72-diagonal-flick",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Palladium Brush",
       "termCode": "Step 73/100",
-      "description": "Salsa NY On2 Footwork（Pachanga 類 / Pachanga Family），收錄於 Diego Rivera 100 Steps 教學序列第 73 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-73-palladium-brush",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Pachanga 類 / Pachanga Family），第 73 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-73-palladium-brush",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Semi Taps",
       "termCode": "Step 74/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 74 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-74-semi-taps",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 74 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-74-semi-taps",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Mambo Flurry",
       "termCode": "Step 75/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 75 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-75-mambo-flurry",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 75 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-75-mambo-flurry",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Mambo Italiano",
       "termCode": "Step 76/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 76 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-76-mambo-italiano",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 76 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-76-mambo-italiano",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Fantastic Four",
       "termCode": "Step 77/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 77 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-77-fantastic-four",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 77 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-77-fantastic-four",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Extended Flair",
       "termCode": "Step 78/100",
-      "description": "Salsa NY On2 Footwork（Flare 類 / Flare Family），收錄於 Diego Rivera 100 Steps 教學序列第 78 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-78-extended-flair",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Flare 類 / Flare Family），第 78 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-78-extended-flair",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Kick Syncopation",
       "termCode": "Step 79/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 79 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-79-kick-syncopation",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 79 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-79-kick-syncopation",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Tornado",
       "termCode": "Step 80/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 80 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-80-tornado",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 80 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-80-tornado",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Anibal Triplets",
       "termCode": "Step 81/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 81 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-81-anibal-triplets",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 81 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-81-anibal-triplets",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Fallback Kick",
       "termCode": "Step 82/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 82 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-82-fallback-kick",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 82 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-82-fallback-kick",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Reverse Swing",
       "termCode": "Step 83/100",
-      "description": "Salsa NY On2 Footwork（Swing 擺盪類 / Swing Family），收錄於 Diego Rivera 100 Steps 教學序列第 83 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-83-reverse-swing",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Swing 擺盪類 / Swing Family），第 83 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-83-reverse-swing",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Triple Pivot",
       "termCode": "Step 84/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 84 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-84-triple-pivot",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 84 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-84-triple-pivot",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Knee Twist",
       "termCode": "Step 85/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 85 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-85-knee-twist",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 85 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-85-knee-twist",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Clave 2-3",
       "termCode": "Step 86/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 86 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-86-clave-2-3",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 86 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-86-clave-2-3",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Clave 3-2",
       "termCode": "Step 87/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 87 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-87-clave-3-2",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 87 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-87-clave-3-2",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Postureo",
       "termCode": "Step 88/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 88 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-88-postureo",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 88 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-88-postureo",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Clave Side Step",
       "termCode": "Step 89/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 89 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-89-clave-side-step",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 89 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-89-clave-side-step",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Scissor Hook",
       "termCode": "Step 90/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 90 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-90-scissor-hook",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 90 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-90-scissor-hook",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Syncopated Hook",
       "termCode": "Step 91/100",
-      "description": "Salsa NY On2 Footwork（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），收錄於 Diego Rivera 100 Steps 教學序列第 91 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-91-syncopated-hook",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Turns & Spins 旋轉類 / Turns, Spirals & Pivots），第 91 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-91-syncopated-hook",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Lola's Mambo",
       "termCode": "Step 92/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 92 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-92-lola-s-mambo",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 92 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-92-lola-s-mambo",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Hat Trick",
       "termCode": "Step 93/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 93 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-93-hat-trick",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 93 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-93-hat-trick",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Pyramid",
       "termCode": "Step 94/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 94 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-94-pyramid",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 94 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-94-pyramid",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Clave Diagonal",
       "termCode": "Step 95/100",
-      "description": "Salsa NY On2 Footwork（Clave 節奏音樂性類 / Clave & Syncopation），收錄於 Diego Rivera 100 Steps 教學序列第 95 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-95-clave-diagonal",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Clave 節奏音樂性類 / Clave & Syncopation），第 95 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-95-clave-diagonal",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Kick and Drop",
       "termCode": "Step 96/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 96 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-96-kick-and-drop",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 96 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-96-kick-and-drop",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Drop Slide",
       "termCode": "Step 97/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 97 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-97-drop-slide",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 97 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-97-drop-slide",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Leg Slaps",
       "termCode": "Step 98/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 98 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-98-leg-slaps",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 98 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-98-leg-slaps",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "Heel Drops",
       "termCode": "Step 99/100",
-      "description": "Salsa NY On2 Footwork（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），收錄於 Diego Rivera 100 Steps 教學序列第 99 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-99-heel-drops",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Kicks & Taps 踢點類 / Kicks, Flicks & Taps），第 99 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-99-heel-drops",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     },
     {
       "@type": "DefinedTerm",
       "name": "K-Mambo",
       "termCode": "Step 100/100",
-      "description": "Salsa NY On2 Footwork（Classic 經典大招類 / Classic & Signature），收錄於 Diego Rivera 100 Steps 教學序列第 100 步。",
-      "url": "https://sunpochin.github.io/dance/glossary/#step-100-k-mambo",
-      "inDefinedTermSet": "https://sunpochin.github.io/dance/glossary/"
+      "description": "Salsa On2 Footworks 百式（Classic 經典大招類 / Classic & Signature），第 100 步，示範來源：Diego Rivera y Yaritza。",
+      "url": "https://sunpochin.github.io/salsa/on2/footwork/#step-100-k-mambo",
+      "inDefinedTermSet": "https://sunpochin.github.io/salsa/on2/footwork/"
     }
   ]
 }
   </script>
-<!-- GLOSSARY_JSONLD_END -->
+<!-- ON2_FOOTWORK_JSONLD_END -->
 </head>
 <body>
-
   <header class="site-header life-header" style="padding-bottom: 0;">
     <div class="container">
       <nav class="nav-bar" aria-label="門牌頁面導覽" style="margin-bottom: 1.5rem;">
-        <a href="../../" class="brand-link">
+        <a href="../../../" class="brand-link">
           <span class="brand-name">孫柏青</span>
           <span class="brand-title">SunPoChin</span>
         </a>
         <div class="nav-links">
-          <a href="../../" class="nav-link">首頁 作品集</a>
-          <a href="../" class="nav-link">Dance 雙人舞專區</a>
-          <a href="./" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">📖 On2 字彙表</a>
-          <a href="../knowledge/" class="nav-link">💡 知識分享</a>
-          <a href="../../svetlana/" class="nav-link">🚀 Salsa 開外掛</a>
+          <a href="../../../dance/" class="nav-link">Dance 雙人舞專區</a>
+          <a href="../../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="./" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🦶 On2 Footwork</a>
+          <a href="../partnerwork/" class="nav-link">🤝 On2 Partnerwork</a>
+          <a href="../../on1/footwork/" class="nav-link">🦶 On1 Footwork</a>
         </div>
       </nav>
 
       <nav class="breadcrumb-nav" aria-label="路徑導覽" style="margin-bottom: 1.25rem;">
-        <a href="../../" class="breadcrumb-link">首頁</a>
+        <a href="../../../" class="breadcrumb-link">首頁</a>
         <span class="breadcrumb-separator">/</span>
-        <a href="../" class="breadcrumb-link">Dance 雙人舞筆記</a>
+        <a href="../../../dance/" class="breadcrumb-link">Dance 雙人舞筆記</a>
         <span class="breadcrumb-separator">/</span>
-        <span class="breadcrumb-current">Salsa NY On2 字彙表</span>
+        <a href="../../" class="breadcrumb-link">Salsa 字彙表</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">On2 Footworks 百式</span>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
     <div class="container">
-
-      <section class="glossary-hero" aria-label="字彙表介紹">
+      <section class="glossary-hero" aria-label="On2 Footworks 百式介紹">
         <div class="section-meta">
-          <span class="meta-label">SALSA NY ON2 GLOSSARY</span>
-          <span class="meta-badge-warm">腦中有名字，學舞更快</span>
+          <span class="meta-label">SALSA ON2 FOOTWORK</span>
+          <span class="meta-badge-warm">Diego Rivera y Yaritza</span>
         </div>
-        <h1 class="site-title life-title" style="font-size: 2.1rem; font-weight: 800; margin-top: 0.5rem;">Salsa NY On2 動作字彙表</h1>
-        <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 740px;">
-          參考 Diego Rivera <strong>Salsa On2 Footwork 100 Steps</strong> 歌單整理。先記住每個動作的「名字」與「家族群組」，上課或看 Social 影片時大腦才能瞬間對焦、拆解並內化。
+        <h1 class="site-title life-title" style="font-size: 2.05rem; font-weight: 800; margin-top: 0.5rem;">Salsa On2 Footworks 百式</h1>
+        <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 780px;">
+          本單元完整收錄 <strong>Diego Rivera y Yaritza</strong> 的 Salsa On2 Footwork 100 Steps。先讓大腦記住每個動作的「名字」與「家族群組」，上課或看 Social 影片時就能瞬間對焦並內化。
         </p>
 
         <div class="glossary-stats-row">
-          <span class="glossary-stat-pill">🦶 Footwork：<strong>100 招已收錄</strong></span>
+          <span class="glossary-stat-pill">🦶 已收錄：<strong>100 / 100 招</strong></span>
           <span class="glossary-stat-pill">🗂️ 分類群組：<strong>10 大核心家族</strong></span>
-          <span class="glossary-stat-pill">🤝 Partnerwork：<strong>100 招規劃中（Right / Left Turn）</strong></span>
           <a class="glossary-stat-pill" href="https://www.youtube.com/playlist?list=PLTWMRScIuPdU" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: var(--accent-primary);">
-            ▶ Diego Rivera 原始歌單 ↗
+            ▶ Rivera y Yaritza YouTube 歌單 ↗
+          </a>
+          <a class="glossary-stat-pill" href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: var(--accent-warm); font-weight: 700;">
+            📷 Instagram (@dysalsaacademy) ↗
           </a>
         </div>
       </section>
 
-      <!-- Footwork 100 招控制與詞條區 -->
-      <section aria-label="Footwork 100 招字彙索引">
+      <section id="footworks" data-glossary-section aria-label="Salsa On2 Footworks 百式">
         <div class="glossary-controls">
           <div class="glossary-search-wrap">
             <input
               type="search"
-              id="glossary-search"
               class="glossary-search-input"
-              placeholder="搜尋舞步名稱、編號或關鍵字（例如：Suzy Q、Flare、16、Clave）..."
-              aria-label="搜尋 Salsa On2 舞步"
+              data-search-input
+              placeholder="搜尋 On2 Footworks 名稱或編號（例如：Suzy Q、Flare、16、Clave）..."
+              aria-label="搜尋 On2 Footworks 舞步"
             >
-            <span id="glossary-visible-count" class="glossary-count-label">顯示 100 / 100 招</span>
+            <span class="glossary-count-label" data-visible-count>顯示 100 / 100 招</span>
           </div>
 
-          <!-- GLOSSARY_FILTERS_START -->
-          <div id="glossary-filters" class="glossary-filter-pills" role="group" aria-label="舞步群組篩選">
+          <!-- ON2_FOOTWORK_FILTERS_START -->
+          <div class="glossary-filter-pills" role="group" aria-label="Salsa On2 Footworks 百式 群組篩選">
             <button type="button" class="filter-pill is-active" data-family="all" aria-pressed="true">全部 <span class="filter-pill-count">(100)</span></button>
             <button type="button" class="filter-pill" data-family="suzy-q" data-desc="交叉踏步與重心左右移轉家族，Salsa On2 最具代表性的核心 Shines 語彙。" aria-pressed="false">Suzy Q 類 <span class="filter-pill-count">(8)</span></button>
             <button type="button" class="filter-pill" data-family="flare" data-desc="腿部畫圓掃腿與擺盪家族，強調髖關節延展與視覺張力。" aria-pressed="false">Flare 類 <span class="filter-pill-count">(6)</span></button>
@@ -986,13 +935,13 @@
             <button type="button" class="filter-pill" data-family="partner-mirror" data-desc="在 Solo 狀態練習雙人引帶與跟隨（CBL / Inside / Outside Turn）的腳步。" aria-pressed="false">Partnerwork 對應類 <span class="filter-pill-count">(4)</span></button>
             <button type="button" class="filter-pill" data-family="classic-style" data-desc="經典 Mambo 致敬、身體律動與特色造型步法。" aria-pressed="false">Classic 經典大招類 <span class="filter-pill-count">(22)</span></button>
           </div>
-<!-- GLOSSARY_FILTERS_END -->
+<!-- ON2_FOOTWORK_FILTERS_END -->
         </div>
 
-        <div id="family-banner" class="family-banner" hidden></div>
+        <div class="family-banner" data-family-banner hidden></div>
 
-        <!-- GLOSSARY_CARDS_START -->
-        <div class="glossary-grid" id="glossary-grid">
+        <!-- ON2_FOOTWORK_CARDS_START -->
+        <div class="glossary-grid" id="on2-footwork-grid">
           <article class="glossary-card" id="step-01-suzy-q" data-family="suzy-q" data-search="1 suzy q suzy q 類 suzy q family">
             <div>
               <div class="glossary-card-top">
@@ -2494,170 +2443,27 @@
             </div>
           </article>
         </div>
-<!-- GLOSSARY_CARDS_END -->
+<!-- ON2_FOOTWORK_CARDS_END -->
 
-        <div id="glossary-empty" class="empty-state" hidden>
-          找不到符合條件的舞步名稱，請嘗試清除搜尋字詞或切換為「全部群組」。
-        </div>
-      </section>
-
-      <!-- Partnerwork 100 招路線圖預告 -->
-      <section class="section-block" id="partnerwork-roadmap" aria-label="Partnerwork 100 招分類路線圖">
-        <div class="section-header">
-          <h2 class="section-heading">Partnerwork 100 招（下一階段分類預告）</h2>
-          <p class="section-subheading">對應上述 Footwork 100 招，未來雙人引帶組合將以「旋轉方向」作為頂層分類依據</p>
-        </div>
-
-        <!-- PARTNERWORK_ROADMAP_START -->
-        <div class="roadmap-grid">
-          <article class="roadmap-card" id="partnerwork-right-turn">
-            <h3>Right Turn 類（右轉系）</h3>
-            <p>以順時針右轉為核心軸線的雙人組合（含雙手變化、Hammerlock、Copa 接右轉等）。</p>
-          </article>
-          <article class="roadmap-card" id="partnerwork-left-turn">
-            <h3>Left Turn 類（左轉系）</h3>
-            <p>以逆時針左轉為核心軸線的雙人組合（含 Cross Body Lead Inside Turn、Reverse CBL、360 等）。</p>
-          </article>
-        </div>
-<!-- PARTNERWORK_ROADMAP_END -->
-      </section>
-
-      <!-- 常見問題 FAQ（對應 FAQPage JSON-LD） -->
-      <section class="section-block" id="faq" aria-label="常見問題">
-        <div class="section-header">
-          <h2 class="section-heading">常見問題 (FAQ)</h2>
-          <p class="section-subheading">關於 Salsa NY On2 字彙表的使用與分類原則</p>
-        </div>
-
-        <div class="faq-list">
-          <article class="faq-item">
-            <h3>什麼是 Salsa NY On2 Footwork (Shines)？為什麼需要字彙表？</h3>
-            <p>在 Salsa NY On2（Mambo）中，Footwork（Shines）是指男女舞者放開牽手、各自展現節奏與腳步技巧的獨舞段落。當大腦先建立「Suzy Q」、「Monti Flare」、「Pachanga」等名字與群組概念，看老師示範或練舞時能大幅加快辨識與記憶速度。</p>
-          </article>
-          <article class="faq-item">
-            <h3>這份 Salsa On2 100 招字彙表如何分群？</h3>
-            <p>我們將 100 招拆分為 Suzy Q 類、Flare 類、Pachanga 類、Crossover 交叉行進類、Swing 擺盪類、Turns &amp; Spins 旋轉類、Kicks &amp; Taps 踢點類、Clave 節奏音樂性類、Partnerwork 對應類與 Classic 經典大招類，所有規則皆寫在專案的 <code>docs/ai/salsa-glossary.md</code> 作為後續擴充依據。</p>
-          </article>
-          <article class="faq-item">
-            <h3>為什麼點擊「觀看示範」才出現影片播放器？</h3>
-            <p>為了讓手機在 4G/5G 網路下也能秒開這份包含 100 支影片的字彙表，全站採用 Lite YouTube Embed 規範：頁面載入時不預先下載任何 YouTube 播放器，只有在你點擊想看的那一招時才即時載入影片。</p>
-          </article>
+        <div class="empty-state" data-empty-state hidden>
+          找不到符合條件的 On2 Footworks 舞步，請嘗試清除搜尋字詞或切換為「全部」。
         </div>
       </section>
 
       <footer class="article-footer" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.875rem;">
         <div>
-          <span>整理維護：<a href="../../" style="color: var(--text-main); font-weight: 600;">孫柏青 SunPoChin</a></span>
+          <span>整理維護：<a href="../../../" style="color: var(--text-main); font-weight: 600;">孫柏青 SunPoChin</a></span>
           <span style="margin: 0 0.5rem;">·</span>
-          <a href="../" style="color: var(--accent-primary);">返回 Dance 雙人舞專區</a>
+          <span>Credit：Diego Rivera y Yaritza（<a href="https://www.youtube.com/playlist?list=PLTWMRScIuPdU" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">YouTube</a> · <a href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">IG @dysalsaacademy</a>）</span>
         </div>
         <div id="vercount_container_page_pv" style="display: none;">
           瀏覽人次：<span id="vercount_value_page_pv">0</span>
         </div>
       </footer>
-
     </div>
   </main>
 
-  <script>
-    // 為何用原生輕量 JS 補強而不依賴外部框架：靜態 HTML 已包含全部 100 招供爬蟲索引，此處僅負責前端即時過濾與按需載入 YouTube iframe。
-    (function () {
-      const searchInput = document.getElementById('glossary-search');
-      const filterContainer = document.getElementById('glossary-filters');
-      const cards = Array.from(document.querySelectorAll('.glossary-card'));
-      const countLabel = document.getElementById('glossary-visible-count');
-      const emptyState = document.getElementById('glossary-empty');
-      const familyBanner = document.getElementById('family-banner');
-
-      let activeFamily = 'all';
-
-      function applyFilters() {
-        const query = (searchInput.value || '').trim().toLowerCase();
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const family = card.dataset.family;
-          const searchText = card.dataset.search || '';
-          const matchFamily = activeFamily === 'all' || family === activeFamily;
-          const matchQuery = !query || searchText.includes(query);
-
-          if (matchFamily && matchQuery) {
-            card.classList.remove('is-hidden');
-            visibleCount += 1;
-          } else {
-            card.classList.add('is-hidden');
-          }
-        });
-
-        countLabel.textContent = `顯示 ${visibleCount} / ${cards.length} 招`;
-        emptyState.hidden = visibleCount > 0;
-      }
-
-      if (filterContainer) {
-        filterContainer.addEventListener('click', (event) => {
-          const btn = event.target.closest('.filter-pill');
-          if (!btn) return;
-
-          activeFamily = btn.dataset.family || 'all';
-          filterContainer.querySelectorAll('.filter-pill').forEach((el) => {
-            el.classList.toggle('is-active', el === btn);
-            el.setAttribute('aria-pressed', el === btn ? 'true' : 'false');
-          });
-
-          const desc = btn.dataset.desc || '';
-          if (activeFamily !== 'all' && desc) {
-            familyBanner.textContent = desc;
-            familyBanner.hidden = false;
-          } else {
-            familyBanner.hidden = true;
-          }
-
-          applyFilters();
-        });
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-      }
-
-      // Lite YouTube Embed：點擊播放按鈕才動態建立 iframe，避免初始載入 100 支播放器拖垮手機效能
-      document.addEventListener('click', (event) => {
-        const btn = event.target.closest('.yt-toggle-btn');
-        if (!btn) return;
-
-        const card = btn.closest('.glossary-card');
-        if (!card) return;
-
-        const existingSlot = card.querySelector('.yt-embed-slot');
-        if (existingSlot) {
-          existingSlot.remove();
-          btn.textContent = '▶ 觀看示範';
-          btn.setAttribute('aria-expanded', 'false');
-          return;
-        }
-
-        const ytId = btn.dataset.ytId;
-        const listId = btn.dataset.listId || '';
-        const title = btn.dataset.title || 'Salsa On2 Footwork';
-        if (!ytId) return;
-
-        const slot = document.createElement('div');
-        slot.className = 'yt-embed-slot';
-
-        const iframe = document.createElement('iframe');
-        const listParam = listId ? `&list=${encodeURIComponent(listId)}` : '';
-        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0${listParam}`;
-        iframe.title = title;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-
-        slot.appendChild(iframe);
-        card.appendChild(slot);
-        btn.textContent = '✕ 收起影片';
-        btn.setAttribute('aria-expanded', 'true');
-      });
-    })();
-  </script>
+  <script src="../../glossary.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-scripts/build-glossary.py — Salsa NY On2 字彙表靜態生成腳本
+scripts/build-glossary.py — Salsa Footwork & Partnerworks 字彙表靜態生成腳本
 
 為何需要此腳本：
-1. 以 dance/glossary/moves.json 為唯一資料來源（Single Source of Truth）。
-2. 將 100 招詞條與 Schema.org DefinedTermSet 靜態寫入 dance/glossary/index.html，
-   確保 Google 與 AI 爬蟲無須執行 JavaScript 即可完整索引所有舞步名稱與群組。
+1. 以 salsa/moves.json 為唯一資料來源（Single Source of Truth）。
+2. 分別將 On2 Footworks（100 招）、On2 Partnerworks（29 招）與 On1 Footworks（20 招）
+   靜態寫入對應頁面與各自獨立的 DefinedTermSet JSON-LD，確保搜尋引擎與 AI 爬蟲完整索引。
 """
 
 import html
@@ -14,9 +14,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MOVES_JSON = REPO_ROOT / "dance" / "glossary" / "moves.json"
-INDEX_HTML = REPO_ROOT / "dance" / "glossary" / "index.html"
-BASE_URL = "https://sunpochin.github.io/dance/glossary/"
+MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
@@ -31,75 +29,42 @@ def replace_block(content: str, marker: str, replacement: str) -> str:
     return pattern.sub(f"{start_tag}\n{replacement}\n{end_tag}", content, count=1)
 
 
-def main() -> None:
-    data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
-    families = data["footworkFamilies"]
-    family_map = {f["id"]: f for f in families}
-    moves = data["footworkMoves"]
-    roadmap = data["partnerworkRoadmap"]
-
-    # 計算每個群組的詞條數量，方便篩選膠囊顯示即時筆數
-    family_counts = {f["id"]: 0 for f in families}
+def build_filters_html(families: list, moves: list, aria_label: str) -> str:
+    """為各分頁共用同一套篩選膠囊產生邏輯，只顯示有收錄動作的群組與全部按鈕。"""
+    counts = {f["id"]: 0 for f in families}
     for m in moves:
-        family_counts[m["family"]] = family_counts.get(m["family"], 0) + 1
+        counts[m["family"]] = counts.get(m["family"], 0) + 1
 
-    # 1. 生成 DefinedTermSet JSON-LD
-    defined_terms = []
-    for m in moves:
-        fam = family_map[m["family"]]
-        defined_terms.append(
-            {
-                "@type": "DefinedTerm",
-                "name": m["name"],
-                "termCode": f"Step {m['step']}/100",
-                "description": f"Salsa NY On2 Footwork（{fam['label']} / {fam['en']}），收錄於 Diego Rivera 100 Steps 教學序列第 {m['step']} 步。",
-                "url": f"{BASE_URL}#{m['id']}",
-                "inDefinedTermSet": BASE_URL,
-            }
-        )
-
-    jsonld_obj = {
-        "@context": "https://schema.org",
-        "@type": "DefinedTermSet",
-        "@id": BASE_URL,
-        "name": "Salsa NY On2 Footwork Glossary (100 Steps)",
-        "description": "整理自 Diego Rivera Salsa On2 Footwork 100 Steps 的雙語動作字彙表，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
-        "url": BASE_URL,
-        "inLanguage": ["zh-TW", "en"],
-        "hasDefinedTerm": defined_terms,
-    }
-    jsonld_html = (
-        '  <script type="application/ld+json">\n'
-        + json.dumps(jsonld_obj, ensure_ascii=False, indent=2)
-        + "\n  </script>"
-    )
-
-    # 2. 生成群組篩選膠囊 HTML
-    filter_buttons = [
+    buttons = [
         f'<button type="button" class="filter-pill is-active" data-family="all" aria-pressed="true">'
         f'全部 <span class="filter-pill-count">({len(moves)})</span></button>'
     ]
     for f in families:
-        cnt = family_counts.get(f["id"], 0)
-        filter_buttons.append(
+        cnt = counts.get(f["id"], 0)
+        if cnt == 0:
+            continue
+        buttons.append(
             f'<button type="button" class="filter-pill" data-family="{html.escape(f["id"])}" '
             f'data-desc="{html.escape(f["desc"])}" aria-pressed="false">'
             f'{html.escape(f["label"])} <span class="filter-pill-count">({cnt})</span></button>'
         )
-    filters_html = (
-        '          <div id="glossary-filters" class="glossary-filter-pills" role="group" aria-label="舞步群組篩選">\n            '
-        + "\n            ".join(filter_buttons)
+    return (
+        f'          <div class="glossary-filter-pills" role="group" aria-label="{html.escape(aria_label)}">\n            '
+        + "\n            ".join(buttons)
         + "\n          </div>"
     )
 
-    # 3. 生成 100 招靜態詞條卡片 HTML
+
+def build_cards_html(moves: list, family_map: dict, grid_id: str) -> str:
+    """為各分頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
     cards = []
     for m in moves:
         fam = family_map[m["family"]]
         step_str = f"Step {m['step']:02d}/100"
         search_tokens = f"{m['step']} {m['name']} {fam['label']} {fam['en']}".lower()
         yt_url = f"https://www.youtube.com/watch?v={m['youtubeId']}&list={m['playlistId']}&index={m['playlistIndex']}"
-        card_html = f"""          <article class="glossary-card" id="{html.escape(m['id'])}" data-family="{html.escape(m['family'])}" data-search="{html.escape(search_tokens)}">
+        cards.append(
+            f"""          <article class="glossary-card" id="{html.escape(m['id'])}" data-family="{html.escape(m['family'])}" data-search="{html.escape(search_tokens)}">
             <div>
               <div class="glossary-card-top">
                 <span class="step-badge">{step_str}</span>
@@ -114,28 +79,95 @@ def main() -> None:
               <a class="yt-ext-link" href="{html.escape(yt_url)}" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a>
             </div>
           </article>"""
-        cards.append(card_html)
-
-    cards_html = '        <div class="glossary-grid" id="glossary-grid">\n' + "\n".join(cards) + "\n        </div>"
-
-    # 4. 生成 Partnerwork 100 招路線圖 HTML
-    roadmap_cards = []
-    for pf in roadmap["families"]:
-        roadmap_cards.append(
-            f"""          <article class="roadmap-card" id="partnerwork-{html.escape(pf['id'])}">
-            <h3>{html.escape(pf['label'])}</h3>
-            <p>{html.escape(pf['desc'])}</p>
-          </article>"""
         )
-    roadmap_html = '        <div class="roadmap-grid">\n' + "\n".join(roadmap_cards) + "\n        </div>"
+    return f'        <div class="glossary-grid" id="{html.escape(grid_id)}">\n' + "\n".join(cards) + "\n        </div>"
 
-    content = INDEX_HTML.read_text(encoding="utf-8")
-    content = replace_block(content, "GLOSSARY_JSONLD", jsonld_html)
-    content = replace_block(content, "GLOSSARY_FILTERS", filters_html)
-    content = replace_block(content, "GLOSSARY_CARDS", cards_html)
-    content = replace_block(content, "PARTNERWORK_ROADMAP", roadmap_html)
-    INDEX_HTML.write_text(content, encoding="utf-8")
-    print(f"✅ 已成功生成 {len(moves)} 招 Salsa On2 字彙與 JSON-LD 至 {INDEX_HTML}")
+
+def build_jsonld_html(title: str, description: str, page_url: str, series_label: str, moves: list, family_map: dict) -> str:
+    """為獨立頁面產生專屬的 Schema.org DefinedTermSet JSON-LD。"""
+    defined_terms = []
+    for m in moves:
+        fam = family_map[m["family"]]
+        defined_terms.append(
+            {
+                "@type": "DefinedTerm",
+                "name": m["name"],
+                "termCode": f"Step {m['step']}/100",
+                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步，示範來源：Diego Rivera y Yaritza。",
+                "url": f"{page_url}#{m['id']}",
+                "inDefinedTermSet": page_url,
+            }
+        )
+    jsonld_obj = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "@id": page_url,
+        "name": title,
+        "description": description,
+        "url": page_url,
+        "inLanguage": ["zh-TW", "en"],
+        "hasDefinedTerm": defined_terms,
+    }
+    return (
+        '  <script type="application/ld+json">\n'
+        + json.dumps(jsonld_obj, ensure_ascii=False, indent=2)
+        + "\n  </script>"
+    )
+
+
+def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url: str, series_label: str, families: list, moves: list, grid_id: str) -> None:
+    family_map = {f["id"]: f for f in families}
+    content = target_html.read_text(encoding="utf-8")
+    content = replace_block(content, f"{prefix}_JSONLD", build_jsonld_html(title, desc, page_url, series_label, moves, family_map))
+    content = replace_block(content, f"{prefix}_FILTERS", build_filters_html(families, moves, f"{series_label} 群組篩選"))
+    content = replace_block(content, f"{prefix}_CARDS", build_cards_html(moves, family_map, grid_id))
+    target_html.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
+
+    render_page(
+        REPO_ROOT / "salsa" / "on2" / "footwork" / "index.html",
+        "ON2_FOOTWORK",
+        "Salsa On2 Footworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
+        "https://sunpochin.github.io/salsa/on2/footwork/",
+        "Salsa On2 Footworks 百式",
+        data["footworkFamilies"],
+        data["footworkMoves"],
+        "on2-footwork-grid",
+    )
+
+    render_page(
+        REPO_ROOT / "salsa" / "on2" / "partnerwork" / "index.html",
+        "ON2_PARTNERWORK",
+        "Salsa On2 Partnerworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
+        "https://sunpochin.github.io/salsa/on2/partnerwork/",
+        "Salsa On2 Partnerworks 百式",
+        data["partnerworkFamilies"],
+        data["partnerworkMoves"],
+        "on2-partnerwork-grid",
+    )
+
+    render_page(
+        REPO_ROOT / "salsa" / "on1" / "footwork" / "index.html",
+        "ON1_FOOTWORK",
+        "Salsa On1 Footworks 百式｜Diego Rivera y Yaritza",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On1 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga 等群組分類。",
+        "https://sunpochin.github.io/salsa/on1/footwork/",
+        "Salsa On1 Footworks 百式",
+        data["footworkFamilies"],
+        data["on1FootworkMoves"],
+        "on1-footwork-grid",
+    )
+
+    print(
+        f"✅ 已成功生成：On2 Footworks ({len(data['footworkMoves'])} 招)、"
+        f"On2 Partnerworks ({len(data['partnerworkMoves'])} 招)、"
+        f"On1 Footworks ({len(data['on1FootworkMoves'])} 招)"
+    )
 
 
 if __name__ == "__main__":
