@@ -114,11 +114,13 @@ body {
   box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.02);
 }
 
+/* 為何加 flex-wrap 與 nowrap：避免導覽列項目過多時把「孫柏青」或連結文字硬壓成兩行 */
 .nav-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .brand-link {
@@ -127,6 +129,8 @@ body {
   gap: 0.5rem;
   text-decoration: none;
   color: var(--text-main);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -145,8 +149,9 @@ body {
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.6rem 1.1rem;
 }
 
 .nav-link {
@@ -154,6 +159,7 @@ body {
   text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -164,6 +170,8 @@ body {
 .nav-btn {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 0.45rem 1rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border-strong);
