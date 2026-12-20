@@ -1,0 +1,1625 @@
+<!--
+  檔案用途：雙人舞與拉丁音樂部落格總覽頁 (/dance/blog/index.html)
+  為何由 scripts/build-blog.py 生成：
+  1. 原 Hashnode 歌詞部落格已失效（404），原 GitBook（social-dancing-notes）共 60 篇文章已完整移轉至站內靜態維護。
+  2. 總覽頁預先靜態輸出全部卡片，不呼叫外部 API、亦不灌水單篇瀏覽數，同時支援分類膠囊、子系列、關鍵字搜尋與 ?category= 深度連結。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格 | SunPoChin</title>
+  <meta name="description" content="孫柏青 Pachinko 的站內雙人舞與拉丁音樂部落格！完整收錄 60 篇 Salsa 與 Zouk/Lambada 繁中歌詞翻譯、國外舞者 Podcast 全文翻譯（Behind the Shine、ZoukNerds、Salsa Language）與藝人新發行樂評。">
+  <meta name="keywords" content="Salsa歌詞翻譯, Brazilian Zouk歌詞, Bachata歌詞, 雙人舞部落格, Behind the Shine, ZoukNerds, 拉丁音樂樂評, 孫柏青, Pachinko">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunpochin.github.io/dance/blog/">
+  <meta property="og:title" content="Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格 | SunPoChin">
+  <meta property="og:description" content="站內完整收錄 60 篇舞曲繁中歌詞翻譯、國外雙人舞 Podcast 全文翻譯與拉丁新曲樂評，支援分類篩選與即時搜尋。">
+
+  <link rel="canonical" href="https://sunpochin.github.io/dance/blog/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格 | SunPoChin",
+  "description": "孫柏青 Pachinko 的站內雙人舞與拉丁音樂部落格，完整收錄 60 篇經典舞曲繁中歌詞翻譯、Behind the Shine / ZoukNerds / Salsa Language 國外 Podcast 全文翻譯，以及拉丁藝人新發行樂評。",
+  "url": "https://sunpochin.github.io/dance/blog/",
+  "inLanguage": "zh-TW",
+  "author": {
+    "@type": "Person",
+    "name": "孫柏青 SunPoChin (Pachinko)",
+    "url": "https://sunpochin.github.io/"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Frankie Martinez - Behind the shines 訪問：為何現在每個人跳舞看起來都一樣？",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/frankie-martinez-behind-the-shines.html",
+      "datePublished": "2026-11-04T23:48:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Deseándote 渴望著你 Frankie Ruíz",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/deseandote-frankie-ruiz.html",
+      "datePublished": "2026-11-03T00:41:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Como Lo Haces Tú 就像你愛我的方式",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/como-lo-hacest-jiu-xiang-ni-ai-wo-de-fang-shi.html",
+      "datePublished": "2026-09-18T18:24:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Mandinga - Arquitectura (Salsa Version)",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/mandinga-arquitectura-salsa-version.html",
+      "datePublished": "2026-06-12T15:07:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "La-33 - Nada Que Me Pagan",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/la-33-nada-que-me-pagan.html",
+      "datePublished": "2026-06-12T12:04:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Niña Pastori - Color Fania",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/nia-pastori-color-fania.html",
+      "datePublished": "2026-06-11T00:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "David Barrull - Olvidé quererte",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/david-barrull-olvid-quererte.html",
+      "datePublished": "2026-06-10T21:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Brazilian Zouk 舞實質cost你什麼（第六季 第六集） - What Brazilian Zouk Actually Costs You (S06 Ep06)",
+      "url": "https://sunpochin.github.io/dance/blog/podcast-translations/brazilian-zouk-actually-cost-you-s06-ep06.html",
+      "datePublished": "2026-06-10T12:20:00+08:00",
+      "articleSection": "Podcast 全文翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "十八歲那年，她帶著夢想只身前往紐約－雅莉莎·阿柏里達 - At 18, she moved to New York with no plan, just a dream - Yaritza Arboleda",
+      "url": "https://sunpochin.github.io/dance/blog/podcast-translations/at-18-she-moved-to-new-york-with-no-plan-just-a-dream-yaritza-arboleda.html",
+      "datePublished": "2026-06-09T22:43:00+08:00",
+      "articleSection": "Podcast 全文翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "「在外頭的世界，莎莎舞是一種文化，而非產品」——費南多·索薩 —— BTS（第二部分） - 'Outside our bubble, salsa is a culture, not a product' - Fernando Sosa - BTS (Part 2)",
+      "url": "https://sunpochin.github.io/dance/blog/podcast-translations/outside-our-bubble-salsa-is-a-culture-not-a-product-fernando-sosa-bts-part-2.html",
+      "datePublished": "2026-06-09T19:54:00+08:00",
+      "articleSection": "Podcast 全文翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "ZoukNerds：為什麼 Brazilian Zouk 會有 Leader 短缺問題 (S06 Ep05)",
+      "url": "https://sunpochin.github.io/dance/blog/podcast-translations/zouknerds-s06-ep05-leader-shortage.html",
+      "datePublished": "2026-06-09T15:21:00+08:00",
+      "articleSection": "Podcast 全文翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Fernando Sosa 專訪（第一部分）：從足球轉向拉丁舞與 Salsa 生涯故事",
+      "url": "https://sunpochin.github.io/dance/blog/podcast-translations/fernando-sosa-salsa-journey-part-1.html",
+      "datePublished": "2026-06-09T14:39:00+08:00",
+      "articleSection": "Podcast 全文翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Anakena - Verano Nostalgia",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/anakena-verano-nostalgia.html",
+      "datePublished": "2026-06-09T12:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Leslie Cartaya - Spanglish",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/leslie-cartaya-spanglish.html",
+      "datePublished": "2026-06-09T12:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Grupo Niche - Más Que Palabras",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/grupo-niche-ms-que-palabras.html",
+      "datePublished": "2026-06-09T06:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "DJ Kakah - P&SM",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/dj-kakah-psm.html",
+      "datePublished": "2026-06-09T06:01:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Alexander Abreu - Vengo",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/alexander-abreu-vengo.html",
+      "datePublished": "2026-06-09T03:42:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Alexander Abreu - Borracho",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/alexander-abreu-borracho.html",
+      "datePublished": "2026-06-09T03:42:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Akai Rojas - Volver A Sentir",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/akai-rojas-volver-a-sentir.html",
+      "datePublished": "2026-06-09T03:42:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Dani J - Vicio",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/dani-j-vicio.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Dj Moreno salsa - Que Rico Baila Usted",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/dj-moreno-salsa-que-rico-baila-usted.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Dj Moreno salsa - LA SALSA VIVE (Salsa Pa'l Bailador)",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/dj-moreno-salsa-la-salsa-vive-salsa-pal-bailador.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Eduardo Moreno & Okocán - La Piragua",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/eduardo-moreno-okocn-la-piragua.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Eduardo Moreno & Okocán - Un Recuerdo Que Se Escapó",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/eduardo-moreno-okocn-un-recuerdo-que-se-escap.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Eduardo Moreno & Okocán - Lo Más Bello Es Lo Más Simple",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/eduardo-moreno-okocn-lo-ms-bello-es-lo-ms-simple.html",
+      "datePublished": "2026-06-09T01:37:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Tony Succar - ASUCCAR",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/tony-succar-asuccar.html",
+      "datePublished": "2026-06-08T20:46:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "AI巷仔內 - 西藏度亡經・舊屋篇",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/ai-xiang-zai-nei-xizang-duwangjing-jiuwu.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "AI巷仔內 - 背影 | 給兄長的歌",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/ai-xiang-zai-nei-bei-ying.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "AI巷仔內 - 西藏度亡經・明光篇",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/ai-xiang-zai-nei-xizang-duwangjing-mingguang.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Chantel - Amor de Verano",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/chantel-amor-de-verano.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Mark Towns - Moonlit Caribbean Night",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/mark-towns-moonlit-caribbean-night.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Mark Towns - Last Night",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/mark-towns-last-night.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Sergio George - Besame Bonito (Salsa Version)",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/sergio-george-besame-bonito-salsa-version.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Las Migas - CHASING THE SUN",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/las-migas-chasing-the-sun.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "MARIANA Y LA MAKYNARIA - Demasiado Fuerte",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/mariana-y-la-makynaria-demasiado-fuerte.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Carlos D'Castro - Y Si Te Quedas, ¿Qué?",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/carlos-dcastro-y-si-te-quedas-qu.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Cuba Libre Son Band - Pasión Mundial",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/cuba-libre-son-band-pasin-mundial.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Luis Enrique - El Alma en Clave",
+      "url": "https://sunpochin.github.io/dance/blog/new-releases/luis-enrique-el-alma-en-clave.html",
+      "datePublished": "2026-06-08T20:17:00+08:00",
+      "articleSection": "藝人新發行樂評"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Niña Pastori 翻唱 Plástico - Willie Colón & Rubén Blades",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/nina-pastori-plstico-color-fania.html",
+      "datePublished": "2026-06-03T00:42:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Neutro Shorty 跟 Oscar D' León 的 Idilio",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/neutro-shorty-oscar-dleon-idilio.html",
+      "datePublished": "2026-05-25T22:32:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Frankie Martinez 編舞的 La Palomilla 歌詞翻譯 Joe Cuba Sextet",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/la-palomilla-joe-cuba-sextet-frankie-martinez.html",
+      "datePublished": "2026-05-22T00:24:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Bilongo 迷魂咒 aka La Negra Tomasa 黑美人朵瑪莎",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/bilongo-la-negra-tomasa.html",
+      "datePublished": "2026-05-13T22:07:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Ven Devórame Otra Vez (來吧，再次吞噬我) - Lalo Rodríguez：從硬派天才到情慾巔峰的悲劇傳奇",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/ven-devorame-otra-vez-lalo-rodriguez.html",
+      "datePublished": "2026-05-04T00:31:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "愛與控制 Amor y control,  Rubén Blades 歌詞翻譯",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/amor-y-control-ruben-blades.html",
+      "datePublished": "2026-05-03T22:37:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Flores para Tu Altar Salsa 中文翻譯",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/flores-para-tu-altar-los-gofiones-y-lucrecia.html",
+      "datePublished": "2026-04-30T20:32:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Calema Vai 繁中歌詞翻譯",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/calema-vai-lyrics.html",
+      "datePublished": "2026-03-29T02:31:00+08:00",
+      "articleSection": "Zouk / Lambada 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Tromboranga 顛倒的世界 El mundo al revés 歌詞翻譯",
+      "url": "https://sunpochin.github.io/dance/blog/lyrics/tromboranga-el-mundo-al-reves.html",
+      "datePublished": "2026-03-29T01:13:00+08:00",
+      "articleSection": "Salsa 歌詞翻譯"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "ZoukNerds 第 5季第 17 集：什麼時候該放棄？如何避免職業倦怠？",
+      "url": "https://sunpochin.github.io/dance/blog/zouknerds/s05-ep17-when-should-you-quit-how-to-avoid-burnout.html",
+      "datePublished": "2026-03-20T00:00:00+08:00",
+      "articleSection": "ZoukNerds Podcast"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "ZoukNerds 如何將「比較」轉化為強大且契合自我的「靈感」，嘉賓 Paloma Alves, 第 5 季 63 集",
+      "url": "https://sunpochin.github.io/dance/blog/zouknerds/how-to-turn-comparison-into-powerful-aligned-inspiration-with-paloma-alves.html",
+      "datePublished": "2026-03-18T14:11:00+08:00",
+      "articleSection": "ZoukNerds Podcast"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "ZoukNerds：停止過度思考，在舞池中找尋自由（第 5 季第 78 集）",
+      "url": "https://sunpochin.github.io/dance/blog/zouknerds/stop-overthinking-finding-freedom-on-the-floor.html",
+      "datePublished": "2026-03-16T19:41:00+08:00",
+      "articleSection": "ZoukNerds Podcast"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "\"被規訓的美麗\" - Maria Malakou 訪談",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/bei-gui-xun-de-mei-li-maria-malakou-fang-tan.html",
+      "datePublished": "2026-03-16T15:30:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Karel Flores 訪談 2 - 我們都在父權體制下長大",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/karel-flores-fang-tan-2-wo-men-dou-zai-fu-quan-ti-zhi-xia-chang-da.html",
+      "datePublished": "2026-03-16T01:05:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Karel Flores 採訪 part 1 - 我只要負責漂亮、苗條就行了",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/karel-flores-fang-tan-1-wo-zhi-yao-fu-ze-piao-liang-miao-tiao-jiu-xing-le.html",
+      "datePublished": "2026-03-16T01:00:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "\"以連結為前提\" - Edyta Czagowiec 訪談",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/yi-lian-jie-wei-qian-ti-edyta-czagowiec-fang-tan.html",
+      "datePublished": "2026-03-16T00:42:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "翻譯 Live in Berlin - Salsa 圈中的社群媒體現象",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/social-media-in-the-salsa-scene.html",
+      "datePublished": "2026-03-15T18:27:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Alex Toledo: 不需外界背書的女性力量",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/alex-toledo-interview.html",
+      "datePublished": "2026-03-15T17:22:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Alien Ramirez 古巴舞蹈體系、與音樂對話及給舞者的秘訣",
+      "url": "https://sunpochin.github.io/dance/blog/salsa-language/alien-ramirez-interview-salsa-cuban-musicality.html",
+      "datePublished": "2026-03-15T17:08:00+08:00",
+      "articleSection": "Salsa Language 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Alien Ramirez: Salsa 的起源、舞者不可或缺的技能，以及 On1 與 On2 的差異",
+      "url": "https://sunpochin.github.io/dance/blog/salsa-language/alien-ramirez-interview-1-salsa-cuban-on1-on2.html",
+      "datePublished": "2026-03-15T17:04:00+08:00",
+      "articleSection": "Salsa Language 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "DJ Dmitri 採訪翻譯",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/dj-dmitri-interview-translation.html",
+      "datePublished": "2026-03-15T16:58:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "翻譯 Live in Berlin - Salsa 舞蹈中的 Lead 與 Follow 互動關係",
+      "url": "https://sunpochin.github.io/dance/blog/behind-the-shine/live-in-berlin-lead-follow-dynamics-translation.html",
+      "datePublished": "2026-03-15T16:09:00+08:00",
+      "articleSection": "Behind the Shine 訪談"
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header" style="padding: 2.5rem 0 1.25rem;">
+    <div class="article-container">
+
+      <nav class="breadcrumb-nav" aria-label="路徑導覽">
+        <a href="../../" class="breadcrumb-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          首頁
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../" class="breadcrumb-link"><span aria-hidden="true">💃</span> Dance 雙人舞筆記</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">✍️ 雙人舞部落格 (Blog)</span>
+      </nav>
+
+      <div class="hub-header" style="margin-bottom: 1.75rem;">
+        <div class="hub-badge">
+          <span>✍️ 歌詞翻譯 · Podcast 訪談 · 拉丁新曲樂評</span>
+        </div>
+        <h1 class="hub-title">Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格</h1>
+        <p class="hub-subtitle">
+          原本散落在 Hashnode 與 GitBook（social-dancing-notes）的所有翻譯與筆記已完整搬回站內！共收錄 60 篇文章，包含經典舞曲繁中歌詞翻譯、國外舞者 Podcast 全文翻譯，以及拉丁藝人新發行樂評。
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="article-container">
+
+      <section class="blog-controls" aria-label="文章分類與搜尋">
+        <div class="blog-filter-row" role="group" aria-label="主分類篩選">
+          <button type="button" class="blog-pill is-active" data-group="all" aria-pressed="true">
+            全部文章 <span class="blog-pill-count">(60)</span>
+          </button>
+          <button type="button" class="blog-pill" data-group="lyrics" aria-pressed="false">
+            ✍️ 歌詞翻譯 <span class="blog-pill-count">(11)</span>
+          </button>
+          <button type="button" class="blog-pill" data-group="podcast" aria-pressed="false">
+            🎙️ Podcast 與訪談 <span class="blog-pill-count">(19)</span>
+          </button>
+          <button type="button" class="blog-pill" data-group="new-releases" aria-pressed="false">
+            💿 新發行樂評 <span class="blog-pill-count">(30)</span>
+          </button>
+        </div>
+
+        <div class="blog-series-row" id="blog-series-row" role="group" aria-label="子系列篩選" hidden>
+          <span class="blog-series-label">系列：</span>
+          <button type="button" class="blog-sub-pill is-active" data-series="all" data-parent-group="all" aria-pressed="true">全部系列</button> <button type="button" class="blog-sub-pill" data-series="salsa-lyrics" data-parent-group="lyrics" aria-pressed="false">🎵 Salsa 歌詞翻譯 (10)</button> <button type="button" class="blog-sub-pill" data-series="zouk-lyrics" data-parent-group="lyrics" aria-pressed="false">🌊 Zouk / Lambada 歌詞 (1)</button> <button type="button" class="blog-sub-pill" data-series="behind-the-shine" data-parent-group="podcast" aria-pressed="false">✨ Behind the Shine (9)</button> <button type="button" class="blog-sub-pill" data-series="podcast-translations" data-parent-group="podcast" aria-pressed="false">🎙️ Podcast 翻譯 (5)</button> <button type="button" class="blog-sub-pill" data-series="zouknerds" data-parent-group="podcast" aria-pressed="false">🎧 ZoukNerds (3)</button> <button type="button" class="blog-sub-pill" data-series="salsa-language" data-parent-group="podcast" aria-pressed="false">🗣️ Salsa Language (2)</button>
+        </div>
+
+        <div class="blog-search-row">
+          <div class="blog-search-wrap">
+            <svg class="blog-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input type="search" id="blog-search-input" class="blog-search-input" placeholder="全文搜尋歌名、歌詞、藝人、舞者或關鍵字（例：Ayé、Aye、Frankie、Rubén）..." aria-label="全文搜尋部落格文章">
+            <button type="button" id="blog-search-clear" class="blog-search-clear" aria-label="清除搜尋" hidden>&times;</button>
+          </div>
+          <select id="blog-sort-select" class="blog-sort-select" aria-label="文章排序方式">
+            <option value="newest">最新發布優先</option>
+            <option value="oldest">最早發布優先</option>
+            <option value="category">依原目錄順序</option>
+          </select>
+          <span id="blog-result-status" class="blog-result-status" aria-live="polite">顯示 60 / 60 篇文章</span>
+        </div>
+      </section>
+
+      <div class="blog-list" id="blog-list">
+        <a href="./behind-the-shine/frankie-martinez-behind-the-shines.html" class="blog-card" data-post-id="behind-the-shine/frankie-martinez-behind-the-shines.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-11-04T23:48:00+08:00" data-order="55" data-search="frankie martinez - behind the shines 訪問：為何現在每個人跳舞看起來都一樣？ 📅 發布日期：2026-11-04 那堂課我睡著了，最後一天的課實在太累。 之前的筆記寫在某 blog 消失了，希望有自動 github 備份的 gitbook 會保護我。 quote: 我也不怕這個秘訣分享給大家，「反正你們都做不到」。因此我還可以繼續靠著教跳舞維生。 behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-11-04T23:48:00+08:00">2026-11-04</time>
+              <span>· 約 133 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Frankie Martinez - Behind the shines 訪問：為何現在每個人跳舞看起來都一樣？</h2>
+            <p class="blog-card-excerpt">📅 發布日期：2026-11-04 那堂課我睡著了，最後一天的課實在太累。 之前的筆記寫在某 blog 消失了，希望有自動 github 備份的 gitbook 會保護我。 quote: 我也不怕這個秘訣分享給大家，「反正你們都做不到」。因此我還可以繼續靠著教跳舞維生。</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/deseandote-frankie-ruiz.html" class="blog-card" data-post-id="lyrics/deseandote-frankie-ruiz.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-11-03T00:41:00+08:00" data-order="46" data-search="deseándote 渴望著你 frankie ruíz david zahan 版本 frankie ruíz 原版： 《deseándote》— 渴望著你 te veo en la calle 我在街上看見你 nuestras miradas se tropiezan y se asustan 我們的目光不期而遇，彼此都嚇了一跳 salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-11-03T00:41:00+08:00">2026-11-03</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Deseándote 渴望著你 Frankie Ruíz</h2>
+            <p class="blog-card-excerpt">DAVID ZAHAN 版本 Frankie Ruíz 原版： 《Deseándote》— 渴望著你 Te veo en la calle 我在街上看見你 Nuestras miradas se tropiezan y se asustan 我們的目光不期而遇，彼此都嚇了一跳</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/como-lo-hacest-jiu-xiang-ni-ai-wo-de-fang-shi.html" class="blog-card" data-post-id="lyrics/como-lo-hacest-jiu-xiang-ni-ai-wo-de-fang-shi.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-09-18T18:24:00+08:00" data-order="37" data-search="como lo haces tú 就像你愛我的方式 como lo haces tú. benjamín garibay, tania matus 就像你愛我的方式 pasaron tantas 曾有那麼多人經過 por mi ventana, 從我的窗前走過， y en cada una 而在每一個人身上， seguía buscá… salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-09-18T18:24:00+08:00">2026-09-18</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Como Lo Haces Tú 就像你愛我的方式</h2>
+            <p class="blog-card-excerpt">Como Lo Haces Tú. Benjamín Garibay, Tania Matus 就像你愛我的方式 Pasaron tantas 曾有那麼多人經過 por mi ventana, 從我的窗前走過， y en cada una 而在每一個人身上， seguía buscá…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./new-releases/mandinga-arquitectura-salsa-version.html" class="blog-card" data-post-id="new-releases/mandinga-arquitectura-salsa-version.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-12T15:07:00+08:00" data-order="3" data-search="mandinga - arquitectura (salsa version) 在音樂的浩瀚宇宙中，有些聲音如同一座座精心雕琢的建築，承載著歲月與情感的重量。mandinga，這個名字在拉丁音樂的版圖上，一直以其多變而富有實驗精神的姿態存在。儘管其過往風格標籤未曾被框定，但從其作品的脈絡中，我們總能感受到一股對於律動與旋律深沉的探索慾。他們不拘泥於單一風格，卻能… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-12T15:07:00+08:00">2026-06-12</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Mandinga - Arquitectura (Salsa Version)</h2>
+            <p class="blog-card-excerpt">在音樂的浩瀚宇宙中，有些聲音如同一座座精心雕琢的建築，承載著歲月與情感的重量。Mandinga，這個名字在拉丁音樂的版圖上，一直以其多變而富有實驗精神的姿態存在。儘管其過往風格標籤未曾被框定，但從其作品的脈絡中，我們總能感受到一股對於律動與旋律深沉的探索慾。他們不拘泥於單一風格，卻能…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b27367bd0f0334c32b6a9196a9bb" alt="Mandinga - Arquitectura (Salsa Version) 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/la-33-nada-que-me-pagan.html" class="blog-card" data-post-id="new-releases/la-33-nada-que-me-pagan.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-12T12:04:00+08:00" data-order="4" data-search="la-33 - nada que me pagan la-33，一個不拘泥於任何音樂標籤的藝術家，其音樂作品總是能夠在瞬息萬變的世界中找到自己的立足之地。 作為一位獨特的聲響探索者，她一直以來的作品風格多變、細膩而深刻，從早期的電子樂到近期的人文搖滾，在每一個階段都留下了屬於自己的足跡。 《nada que me pagan》是 la… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-12T12:04:00+08:00">2026-06-12</time>
+              <span>· 約 3 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">La-33 - Nada Que Me Pagan</h2>
+            <p class="blog-card-excerpt">La-33，一個不拘泥於任何音樂標籤的藝術家，其音樂作品總是能夠在瞬息萬變的世界中找到自己的立足之地。 作為一位獨特的聲響探索者，她一直以來的作品風格多變、細膩而深刻，從早期的電子樂到近期的人文搖滾，在每一個階段都留下了屬於自己的足跡。 《Nada Que Me Pagan》是 La…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273052700b0b04c6cd041655db0" alt="La-33 - Nada Que Me Pagan 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/nia-pastori-color-fania.html" class="blog-card" data-post-id="new-releases/nia-pastori-color-fania.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-11T00:01:00+08:00" data-order="5" data-search="niña pastori - color fania niña pastori的音樂心智氣候與風格定位 niña pastori，一位在拉丁美洲音樂界中獨樹一格的女歌手，以其深情且富有詩意的歌聲深受樂迷喜愛。pastori的聲音彷彿能穿透時間和空間的限制，在每一首歌曲中細膩地描繪著人類情感的微妙轉變。從早期以傳統佛朗明哥曲風出道，她逐漸… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-11T00:01:00+08:00">2026-06-11</time>
+              <span>· 約 3 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Niña Pastori - Color Fania</h2>
+            <p class="blog-card-excerpt">Niña Pastori的音樂心智氣候與風格定位 Niña Pastori，一位在拉丁美洲音樂界中獨樹一格的女歌手，以其深情且富有詩意的歌聲深受樂迷喜愛。Pastori的聲音彷彿能穿透時間和空間的限制，在每一首歌曲中細膩地描繪著人類情感的微妙轉變。從早期以傳統佛朗明哥曲風出道，她逐漸…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273e5ad5f433f413f45fb950cf9" alt="Niña Pastori - Color Fania 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/david-barrull-olvid-quererte.html" class="blog-card" data-post-id="new-releases/david-barrull-olvid-quererte.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-10T21:01:00+08:00" data-order="6" data-search="david barrull - olvidé quererte 在西班牙語界，david barrull 以一貫深情、憂鬱的嗓音與細膩感性的旋律聞名。他擅長從個人經歷汲取靈感，將內心世界濃縮成一首首精緻的悲情歌謠。 david barrull 的音樂生涯始於在 youtube 上發表翻唱歌曲，隨後他開始創作原創作品並推出個人專輯。這些年來，他在西… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-10T21:01:00+08:00">2026-06-10</time>
+              <span>· 約 3 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">David Barrull - Olvidé quererte</h2>
+            <p class="blog-card-excerpt">在西班牙語界，David Barrull 以一貫深情、憂鬱的嗓音與細膩感性的旋律聞名。他擅長從個人經歷汲取靈感，將內心世界濃縮成一首首精緻的悲情歌謠。 David Barrull 的音樂生涯始於在 YouTube 上發表翻唱歌曲，隨後他開始創作原創作品並推出個人專輯。這些年來，他在西…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2736241efe807dacc4488f29175" alt="David Barrull - Olvidé quererte 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./podcast-translations/brazilian-zouk-actually-cost-you-s06-ep06.html" class="blog-card" data-post-id="podcast-translations/brazilian-zouk-actually-cost-you-s06-ep06.html" data-group="podcast" data-series="podcast-translations" data-date="2026-06-10T12:20:00+08:00" data-order="33" data-search="brazilian zouk 舞實質cost你什麼（第六季 第六集） - what brazilian zouk actually costs you (s06 ep06) special thanks to alisson sandi, host of the zouknerds podcast, for graciously granting permission for this non-profit translation. podcast 全文翻譯 雙人舞 podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎙️ Podcast 翻譯</span>
+              <time datetime="2026-06-10T12:20:00+08:00">2026-06-10</time>
+              <span>· 約 45 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Brazilian Zouk 舞實質cost你什麼（第六季 第六集） - What Brazilian Zouk Actually Costs You (S06 Ep06)</h2>
+            <p class="blog-card-excerpt">Special thanks to Alisson Sandi, host of the ZoukNerds Podcast, for graciously granting permission for this non-profit translation.</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./podcast-translations/at-18-she-moved-to-new-york-with-no-plan-just-a-dream-yaritza-arboleda.html" class="blog-card" data-post-id="podcast-translations/at-18-she-moved-to-new-york-with-no-plan-just-a-dream-yaritza-arboleda.html" data-group="podcast" data-series="podcast-translations" data-date="2026-06-09T22:43:00+08:00" data-order="34" data-search="十八歲那年，她帶著夢想只身前往紐約－雅莉莎·阿柏里達 - at 18, she moved to new york with no plan, just a dream - yaritza arboleda 這一集的podcast 討論了舞者karetsa 的舞蹈生涯，特別是她在 salsa 和 ballroom 風格之間轉換和融合的心路歷程。內容包括她的學習經歷、在新澤西的生活體驗以及她對兩種舞蹈風格差異的看法。 1. karetsa 的舞蹈生涯開始 - karetsa 在10 歲時開… podcast 全文翻譯 雙人舞 podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎙️ Podcast 翻譯</span>
+              <time datetime="2026-06-09T22:43:00+08:00">2026-06-09</time>
+              <span>· 約 131 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">十八歲那年，她帶著夢想只身前往紐約－雅莉莎·阿柏里達 - At 18, she moved to New York with no plan, just a dream - Yaritza Arboleda</h2>
+            <p class="blog-card-excerpt">這一集的Podcast 討論了舞者Karetsa 的舞蹈生涯，特別是她在 salsa 和 ballroom 風格之間轉換和融合的心路歷程。內容包括她的學習經歷、在新澤西的生活體驗以及她對兩種舞蹈風格差異的看法。 1. Karetsa 的舞蹈生涯開始 - Karetsa 在10 歲時開…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./podcast-translations/outside-our-bubble-salsa-is-a-culture-not-a-product-fernando-sosa-bts-part-2.html" class="blog-card" data-post-id="podcast-translations/outside-our-bubble-salsa-is-a-culture-not-a-product-fernando-sosa-bts-part-2.html" data-group="podcast" data-series="podcast-translations" data-date="2026-06-09T19:54:00+08:00" data-order="36" data-search="「在外頭的世界，莎莎舞是一種文化，而非產品」——費南多·索薩 —— bts（第二部分） - &#x27;outside our bubble, salsa is a culture, not a product&#x27; - fernando sosa - bts (part 2) 這一集 podcast 探討了社交媒體時代下舞蹈社群特別是薩爾薩（salsa）和巴哈塔（bachata）市場的生態系統，包括教練、表演者和活動組織者的角色。講述者討論了目前市場中的多個問題，例如新興藝術家快速成名的情況對市場長遠發展的影響、市場層級化現象及其對於藝術家生涯選擇的影響力等。 podcast 全文翻譯 雙人舞 podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎙️ Podcast 翻譯</span>
+              <time datetime="2026-06-09T19:54:00+08:00">2026-06-09</time>
+              <span>· 約 94 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">「在外頭的世界，莎莎舞是一種文化，而非產品」——費南多·索薩 —— BTS（第二部分） - &#x27;Outside our bubble, salsa is a culture, not a product&#x27; - Fernando Sosa - BTS (Part 2)</h2>
+            <p class="blog-card-excerpt">這一集 Podcast 探討了社交媒體時代下舞蹈社群特別是薩爾薩（Salsa）和巴哈塔（Bachata）市場的生態系統，包括教練、表演者和活動組織者的角色。講述者討論了目前市場中的多個問題，例如新興藝術家快速成名的情況對市場長遠發展的影響、市場層級化現象及其對於藝術家生涯選擇的影響力等。</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./podcast-translations/zouknerds-s06-ep05-leader-shortage.html" class="blog-card" data-post-id="podcast-translations/zouknerds-s06-ep05-leader-shortage.html" data-group="podcast" data-series="podcast-translations" data-date="2026-06-09T15:21:00+08:00" data-order="35" data-search="zouknerds：為什麼 brazilian zouk 會有 leader 短缺問題 (s06 ep05) special thanks to alisson sandi, host of the zouknerds podcast, for graciously granting permission for this non-profit translation. podcast 全文翻譯 雙人舞 podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎙️ Podcast 翻譯</span>
+              <time datetime="2026-06-09T15:21:00+08:00">2026-06-09</time>
+              <span>· 約 52 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">ZoukNerds：為什麼 Brazilian Zouk 會有 Leader 短缺問題 (S06 Ep05)</h2>
+            <p class="blog-card-excerpt">Special thanks to Alisson Sandi, host of the ZoukNerds Podcast, for graciously granting permission for this non-profit translation.</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./podcast-translations/fernando-sosa-salsa-journey-part-1.html" class="blog-card" data-post-id="podcast-translations/fernando-sosa-salsa-journey-part-1.html" data-group="podcast" data-series="podcast-translations" data-date="2026-06-09T14:39:00+08:00" data-order="999" data-search="fernando sosa 專訪（第一部分）：從足球轉向拉丁舞與 salsa 生涯故事 這一集的 podcast 主要聚焦於舞蹈家 fernando 的個人生涯和舞蹈發展，特別是他從足球轉向拉丁舞（如薩爾薩）的故事。節目中，fernando 回顧了他在義大利開始學習薩爾薩舞、受到著名舞蹈教練 alberto haldes 影響以及與 ed torres 等人合作的經歷。… podcast 全文翻譯 雙人舞 podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎙️ Podcast 翻譯</span>
+              <time datetime="2026-06-09T14:39:00+08:00">2026-06-09</time>
+              <span>· 約 79 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Fernando Sosa 專訪（第一部分）：從足球轉向拉丁舞與 Salsa 生涯故事</h2>
+            <p class="blog-card-excerpt">這一集的 Podcast 主要聚焦於舞蹈家 Fernando 的個人生涯和舞蹈發展，特別是他從足球轉向拉丁舞（如薩爾薩）的故事。節目中，Fernando 回顧了他在義大利開始學習薩爾薩舞、受到著名舞蹈教練 Alberto Haldes 影響以及與 Ed Torres 等人合作的經歷。…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./new-releases/anakena-verano-nostalgia.html" class="blog-card" data-post-id="new-releases/anakena-verano-nostalgia.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T12:01:00+08:00" data-order="7" data-search="anakena - verano nostalgia anakena，這個名字本身就帶有一種迴盪於山谷、輕拂過海面的空靈與廣袤。過去，我們在anakena的音樂中，總能捕捉到一抹介於都會與自然之間的獨特氣息。他們擅長將輕盈的indie pop骨架，包裹上帶著拉丁溫度與夢幻色彩的編曲肌理，時而溫暖陽光，時而沉靜內省，總能精準描繪出那些存在… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T12:01:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Anakena - Verano Nostalgia</h2>
+            <p class="blog-card-excerpt">Anakena，這個名字本身就帶有一種迴盪於山谷、輕拂過海面的空靈與廣袤。過去，我們在Anakena的音樂中，總能捕捉到一抹介於都會與自然之間的獨特氣息。他們擅長將輕盈的Indie Pop骨架，包裹上帶著拉丁溫度與夢幻色彩的編曲肌理，時而溫暖陽光，時而沉靜內省，總能精準描繪出那些存在…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2734e33b02a04e5fe3f67c233f0" alt="Anakena - Verano Nostalgia 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/leslie-cartaya-spanglish.html" class="blog-card" data-post-id="new-releases/leslie-cartaya-spanglish.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T12:01:00+08:00" data-order="8" data-search="leslie cartaya - spanglish 在音樂的宇宙中，總有一些聲音能夠跨越藩籬，超越語言，直抵心靈深處。leslie cartaya，這位名字本身就流淌著拉丁熱情與律動的藝術家，長久以來以其獨特的聲線和對文化融合的深刻理解，在獨立音樂的版圖上佔有一席之地。她的作品往往不拘泥於單一風格，而是巧妙地在傳統與現代之間編織，成為… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T12:01:00+08:00">2026-06-09</time>
+              <span>· 約 8 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Leslie Cartaya - Spanglish</h2>
+            <p class="blog-card-excerpt">在音樂的宇宙中，總有一些聲音能夠跨越藩籬，超越語言，直抵心靈深處。Leslie Cartaya，這位名字本身就流淌著拉丁熱情與律動的藝術家，長久以來以其獨特的聲線和對文化融合的深刻理解，在獨立音樂的版圖上佔有一席之地。她的作品往往不拘泥於單一風格，而是巧妙地在傳統與現代之間編織，成為…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2731d38cd3b1e04bc69aa502580" alt="Leslie Cartaya - Spanglish 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/grupo-niche-ms-que-palabras.html" class="blog-card" data-post-id="new-releases/grupo-niche-ms-que-palabras.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T06:01:00+08:00" data-order="9" data-search="grupo niche - más que palabras 2026年5月15日，當哥倫比亞傳奇樂團grupo niche再次以全新錄音室專輯《más que palabras》（不只言語）叩響我們的耳畔，那不只是一場新發行的音樂盛宴，更是一封橫跨歲月、滿載情感與智慧的薩爾薩情書。在瞬息萬變的音樂潮流中，niche始終如同一座堅固的燈塔，以其… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T06:01:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Grupo Niche - Más Que Palabras</h2>
+            <p class="blog-card-excerpt">2026年5月15日，當哥倫比亞傳奇樂團Grupo Niche再次以全新錄音室專輯《Más Que Palabras》（不只言語）叩響我們的耳畔，那不只是一場新發行的音樂盛宴，更是一封橫跨歲月、滿載情感與智慧的薩爾薩情書。在瞬息萬變的音樂潮流中，Niche始終如同一座堅固的燈塔，以其…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b27303556bd56a62774cf6bfa1ee" alt="Grupo Niche - Más Que Palabras 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/dj-kakah-psm.html" class="blog-card" data-post-id="new-releases/dj-kakah-psm.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T06:01:00+08:00" data-order="10" data-search="dj kakah - p&amp;sm dj kakah，這個名字在實驗電子音樂的邊陲地帶，始終是一個令人捉摸不透，卻又異常閃耀的存在。他並非依循特定流派的創作者，其過往的音樂心智氣候，更像是一場場對「聲音本質」的哲學性探索。他以深邃的氛圍營造、綿密精準的節奏編排，以及對合成器聲響細膩的肌理處理而聞名，總是能在冰冷且理性的… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T06:01:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">DJ Kakah - P&amp;SM</h2>
+            <p class="blog-card-excerpt">DJ Kakah，這個名字在實驗電子音樂的邊陲地帶，始終是一個令人捉摸不透，卻又異常閃耀的存在。他並非依循特定流派的創作者，其過往的音樂心智氣候，更像是一場場對「聲音本質」的哲學性探索。他以深邃的氛圍營造、綿密精準的節奏編排，以及對合成器聲響細膩的肌理處理而聞名，總是能在冰冷且理性的…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2730af98e5f0330b53a3f57ae60" alt="DJ Kakah - P&amp;SM 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/alexander-abreu-vengo.html" class="blog-card" data-post-id="new-releases/alexander-abreu-vengo.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T03:42:00+08:00" data-order="11" data-search="alexander abreu - vengo 古巴音樂界的天際，alexander abreu 始終是那顆耀眼而難以企及的恆星。作為傳奇樂團 havana d&#x27;primera 的掌舵人，abreu 不僅是個出色的號手，更是作曲家、編曲家與極具感染力的演唱者。他的音樂心智氣候，一直以來都建立在對古巴傳統音樂根基的深邃理解之上，同時… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T03:42:00+08:00">2026-06-09</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Alexander Abreu - Vengo</h2>
+            <p class="blog-card-excerpt">古巴音樂界的天際，Alexander Abreu 始終是那顆耀眼而難以企及的恆星。作為傳奇樂團 Havana D&#x27;Primera 的掌舵人，Abreu 不僅是個出色的號手，更是作曲家、編曲家與極具感染力的演唱者。他的音樂心智氣候，一直以來都建立在對古巴傳統音樂根基的深邃理解之上，同時…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2730d2344ebf08abe97eb5ec16f" alt="Alexander Abreu - Vengo 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/alexander-abreu-borracho.html" class="blog-card" data-post-id="new-releases/alexander-abreu-borracho.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T03:42:00+08:00" data-order="12" data-search="alexander abreu - borracho {width=300} 當談及當代古巴音樂的活脈與心跳，alexander abreu 的名字總是以一種不可撼動的姿態浮現。這位古巴哈瓦那 d&#x27;primera 樂團的靈魂人物、小號手、作曲家與主唱，以其精湛的樂器技巧、詩意的詞作與充滿爆發力的人聲，將 timba（一種高度複雜且充滿活… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T03:42:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Alexander Abreu - Borracho</h2>
+            <p class="blog-card-excerpt">{width=300} 當談及當代古巴音樂的活脈與心跳，Alexander Abreu 的名字總是以一種不可撼動的姿態浮現。這位古巴哈瓦那 D&#x27;Primera 樂團的靈魂人物、小號手、作曲家與主唱，以其精湛的樂器技巧、詩意的詞作與充滿爆發力的人聲，將 Timba（一種高度複雜且充滿活…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739bbe7b588bfd7eccf6709bca" alt="Alexander Abreu - Borracho 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/akai-rojas-volver-a-sentir.html" class="blog-card" data-post-id="new-releases/akai-rojas-volver-a-sentir.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T03:42:00+08:00" data-order="13" data-search="akai rojas - volver a sentir 在當代音樂的繁星點點中，akai rojas這個名字或許對許多聽眾而言，仍披著一層神秘的面紗，然而這份神秘感，卻恰好賦予了其新作《volver a sentir》一種純粹而未經預設的探索空間。若要勾勒akai rojas的音樂心智氣候，從其作品名稱所透露出的詩意與深沉，我們不難想像他… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T03:42:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Akai Rojas - Volver A Sentir</h2>
+            <p class="blog-card-excerpt">在當代音樂的繁星點點中，Akai Rojas這個名字或許對許多聽眾而言，仍披著一層神秘的面紗，然而這份神秘感，卻恰好賦予了其新作《Volver A Sentir》一種純粹而未經預設的探索空間。若要勾勒Akai Rojas的音樂心智氣候，從其作品名稱所透露出的詩意與深沉，我們不難想像他…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2733316bc670096a044b5203062" alt="Akai Rojas - Volver A Sentir 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/dani-j-vicio.html" class="blog-card" data-post-id="new-releases/dani-j-vicio.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="14" data-search="dani j - vicio 【dani j 單曲《vicio》深度樂評報告：情慾邊緣的迷醉迴旋】 在現代拉丁音樂，特別是巴恰塔（bachata）的版圖中，dani j 始終是那位以其獨特魅力和深情嗓音，引領無數舞者與聽眾步入迷離情境的靈魂詩人。他不僅是巴恰塔的傳承者，更是其創新者，巧妙地將傳統的多米尼加節奏與… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Dani J - Vicio</h2>
+            <p class="blog-card-excerpt">【Dani J 單曲《Vicio》深度樂評報告：情慾邊緣的迷醉迴旋】 在現代拉丁音樂，特別是巴恰塔（Bachata）的版圖中，Dani J 始終是那位以其獨特魅力和深情嗓音，引領無數舞者與聽眾步入迷離情境的靈魂詩人。他不僅是巴恰塔的傳承者，更是其創新者，巧妙地將傳統的多米尼加節奏與…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273e301b89609123a728fc7902b" alt="Dani J - Vicio 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/dj-moreno-salsa-que-rico-baila-usted.html" class="blog-card" data-post-id="new-releases/dj-moreno-salsa-que-rico-baila-usted.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="15" data-search="dj moreno salsa - que rico baila usted dj moreno salsa，這個名字本身便是一種宣言。它巧妙地融合了現代電子音樂的語境「dj」與拉丁美洲最熱情奔放、最富生命力的音樂靈魂——salsa。回溯dj moreno salsa過往的音樂心智氣候，我們不難察覺他對於將傳統salsa的熱核能量，注入當代聽覺空間的熱切渴望。… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Dj Moreno salsa - Que Rico Baila Usted</h2>
+            <p class="blog-card-excerpt">Dj Moreno salsa，這個名字本身便是一種宣言。它巧妙地融合了現代電子音樂的語境「DJ」與拉丁美洲最熱情奔放、最富生命力的音樂靈魂——Salsa。回溯Dj Moreno salsa過往的音樂心智氣候，我們不難察覺他對於將傳統Salsa的熱核能量，注入當代聽覺空間的熱切渴望。…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739b6a8f1b486d3cafcab43979" alt="Dj Moreno salsa - Que Rico Baila Usted 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/dj-moreno-salsa-la-salsa-vive-salsa-pal-bailador.html" class="blog-card" data-post-id="new-releases/dj-moreno-salsa-la-salsa-vive-salsa-pal-bailador.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="16" data-search="dj moreno salsa - la salsa vive (salsa pa&#x27;l bailador) {width=&quot;300&quot;} 在拉丁音樂的浩瀚宇宙中，dj moreno salsa 的名字總能與那份對 salsa 脈動的深邃理解與狂熱奉獻緊密相連。過往，這位藝人或許以其對經典salsa曲目的精準詮釋、對舞池氛圍的掌控力，或是在電音與傳統salsa之間尋求微妙平衡的嘗試，為樂迷們勾… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Dj Moreno salsa - LA SALSA VIVE (Salsa Pa&#x27;l Bailador)</h2>
+            <p class="blog-card-excerpt">{width=&quot;300&quot;} 在拉丁音樂的浩瀚宇宙中，Dj Moreno salsa 的名字總能與那份對 Salsa 脈動的深邃理解與狂熱奉獻緊密相連。過往，這位藝人或許以其對經典Salsa曲目的精準詮釋、對舞池氛圍的掌控力，或是在電音與傳統Salsa之間尋求微妙平衡的嘗試，為樂迷們勾…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273fb51308acf112c60f67ff505" alt="Dj Moreno salsa - LA SALSA VIVE (Salsa Pa&#x27;l Bailador) 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/eduardo-moreno-okocn-la-piragua.html" class="blog-card" data-post-id="new-releases/eduardo-moreno-okocn-la-piragua.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="17" data-search="eduardo moreno &amp; okocán - la piragua 當一首樂曲的標題本身便承載著一個民族的集體記憶與文化符碼，它便不再僅僅是一串音符的排列，而是一艘滿載故事與情感的時光之舟。eduardo moreno &amp; okocán 這組藝人，雖未曾被明確的流派標籤所框限，但從其名字與其對拉丁美洲音樂語彙的潛在熱愛中，我們隱約能窺見他們對於傳統根… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Eduardo Moreno &amp; Okocán - La Piragua</h2>
+            <p class="blog-card-excerpt">當一首樂曲的標題本身便承載著一個民族的集體記憶與文化符碼，它便不再僅僅是一串音符的排列，而是一艘滿載故事與情感的時光之舟。Eduardo Moreno &amp; Okocán 這組藝人，雖未曾被明確的流派標籤所框限，但從其名字與其對拉丁美洲音樂語彙的潛在熱愛中，我們隱約能窺見他們對於傳統根…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2732e4844addf2e5ef73889bfb9" alt="Eduardo Moreno &amp; Okocán - La Piragua 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/eduardo-moreno-okocn-un-recuerdo-que-se-escap.html" class="blog-card" data-post-id="new-releases/eduardo-moreno-okocn-un-recuerdo-que-se-escap.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="18" data-search="eduardo moreno &amp; okocán - un recuerdo que se escapó {:width=&quot;300px&quot;} 在音樂的浩瀚宇宙中，有些聲音像微風般輕拂而過，卻在心湖激起漣漪，留下難以磨滅的印記。eduardo moreno，這位擅長以細膩筆觸勾勒內在景觀的音樂家，其作品總瀰漫著一股探索記憶與情感深淵的詩意。過往他的音樂心智氣候常游走於新古典、氛圍音樂與帶有拉… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Eduardo Moreno &amp; Okocán - Un Recuerdo Que Se Escapó</h2>
+            <p class="blog-card-excerpt">{:width=&quot;300px&quot;} 在音樂的浩瀚宇宙中，有些聲音像微風般輕拂而過，卻在心湖激起漣漪，留下難以磨滅的印記。Eduardo Moreno，這位擅長以細膩筆觸勾勒內在景觀的音樂家，其作品總瀰漫著一股探索記憶與情感深淵的詩意。過往他的音樂心智氣候常游走於新古典、氛圍音樂與帶有拉…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273f2e0682c8bbf93cddae6b518" alt="Eduardo Moreno &amp; Okocán - Un Recuerdo Que Se Escapó 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/eduardo-moreno-okocn-lo-ms-bello-es-lo-ms-simple.html" class="blog-card" data-post-id="new-releases/eduardo-moreno-okocn-lo-ms-bello-es-lo-ms-simple.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-09T01:37:00+08:00" data-order="19" data-search="eduardo moreno &amp; okocán - lo más bello es lo más simple {width=300} 當世界日益喧囂，人聲鼎沸，總有那麼一些藝術家，選擇在靜默中耕耘，以極簡的筆觸勾勒最為動人的風景。eduardo moreno，這位名字本身就帶有幾分詩意與沉靜氣質的音樂人，過往的創作足跡，即便不曾張揚於主流視野，卻總能在那些追尋內省與純粹之美的聆聽者心中，投下… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-09T01:37:00+08:00">2026-06-09</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Eduardo Moreno &amp; Okocán - Lo Más Bello Es Lo Más Simple</h2>
+            <p class="blog-card-excerpt">{width=300} 當世界日益喧囂，人聲鼎沸，總有那麼一些藝術家，選擇在靜默中耕耘，以極簡的筆觸勾勒最為動人的風景。Eduardo Moreno，這位名字本身就帶有幾分詩意與沉靜氣質的音樂人，過往的創作足跡，即便不曾張揚於主流視野，卻總能在那些追尋內省與純粹之美的聆聽者心中，投下…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273d7d830e9d59ce9bf61dc7dea" alt="Eduardo Moreno &amp; Okocán - Lo Más Bello Es Lo Más Simple 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/tony-succar-asuccar.html" class="blog-card" data-post-id="new-releases/tony-succar-asuccar.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:46:00+08:00" data-order="20" data-search="tony succar - asuccar tony succar，這位當代拉丁音樂界最耀眼的全能音樂家，從不甘於僅僅復刻經典。他以製作人、編曲家、打擊樂手及指揮家的多重身份，為拉丁樂壇注入了無窮的活力與創意。從驚艷全球的《unity: the latin tribute to michael jackson》，到斬獲拉丁葛萊… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:46:00+08:00">2026-06-08</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Tony Succar - ASUCCAR</h2>
+            <p class="blog-card-excerpt">Tony Succar，這位當代拉丁音樂界最耀眼的全能音樂家，從不甘於僅僅復刻經典。他以製作人、編曲家、打擊樂手及指揮家的多重身份，為拉丁樂壇注入了無窮的活力與創意。從驚艷全球的《Unity: The Latin Tribute to Michael Jackson》，到斬獲拉丁葛萊…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2730e13437ee0f1a3eef8e37247" alt="Tony Succar - ASUCCAR 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/ai-xiang-zai-nei-xizang-duwangjing-jiuwu.html" class="blog-card" data-post-id="new-releases/ai-xiang-zai-nei-xizang-duwangjing-jiuwu.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="21" data-search="ai巷仔內 - 西藏度亡經・舊屋篇 在數位洪流洶湧而至的今日，我們見證了藝術創作邊界的無限拓寬。「ai巷仔內」這個名字本身，便已是一則引人入勝的現代寓言——它巧妙地融合了人工智能的尖端性（ai）與根植於在地語境的「巷仔內」（意指內行人、深諳門道者），預示著一種既高科技又富有人文底蘊的獨特藝術觀。過往的作品中，ai巷仔內… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">AI巷仔內 - 西藏度亡經・舊屋篇</h2>
+            <p class="blog-card-excerpt">在數位洪流洶湧而至的今日，我們見證了藝術創作邊界的無限拓寬。「AI巷仔內」這個名字本身，便已是一則引人入勝的現代寓言——它巧妙地融合了人工智能的尖端性（AI）與根植於在地語境的「巷仔內」（意指內行人、深諳門道者），預示著一種既高科技又富有人文底蘊的獨特藝術觀。過往的作品中，AI巷仔內…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273183d261892890c7a5c070f0d" alt="AI巷仔內 - 西藏度亡經・舊屋篇 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/ai-xiang-zai-nei-bei-ying.html" class="blog-card" data-post-id="new-releases/ai-xiang-zai-nei-bei-ying.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="22" data-search="ai巷仔內 - 背影 | 給兄長的歌 在當代音樂版圖中，我們時常渴求那些超越音符的敘事，渴望觸及創作者最深層的靈魂紋理。然而，當「ai巷仔內」這個名字翩然現身時，它本身便攜帶著一層引人深思的未來濾鏡：這是一個數位時代的聲音詩人，亦或是一位深諳情感機理的演算藝術家？過往，若有幸窺見「ai巷仔內」的零星軌跡，或許能捕捉到其在… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 5 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">AI巷仔內 - 背影 | 給兄長的歌</h2>
+            <p class="blog-card-excerpt">在當代音樂版圖中，我們時常渴求那些超越音符的敘事，渴望觸及創作者最深層的靈魂紋理。然而，當「AI巷仔內」這個名字翩然現身時，它本身便攜帶著一層引人深思的未來濾鏡：這是一個數位時代的聲音詩人，亦或是一位深諳情感機理的演算藝術家？過往，若有幸窺見「AI巷仔內」的零星軌跡，或許能捕捉到其在…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273573c305ba0d9521ca6a7d60b" alt="AI巷仔內 - 背影 | 給兄長的歌 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/ai-xiang-zai-nei-xizang-duwangjing-mingguang.html" class="blog-card" data-post-id="new-releases/ai-xiang-zai-nei-xizang-duwangjing-mingguang.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="23" data-search="ai巷仔內 - 西藏度亡經・明光篇 在當代音樂的廣袤邊界中，有一股力量正試圖以數據與演算法重塑我們對感官與靈性的認知。藝人「ai巷仔內」——這個本身就充滿矛盾與玩味的代號，其過往的音樂心智氣候，往往游走於冰冷的數位幾何與溫暖的人性共鳴之間。他們不擅長標榜特定流派，卻擅長編織無形的聲場，將聽者抽離現實的紛擾，投入一場場由… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 5 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">AI巷仔內 - 西藏度亡經・明光篇</h2>
+            <p class="blog-card-excerpt">在當代音樂的廣袤邊界中，有一股力量正試圖以數據與演算法重塑我們對感官與靈性的認知。藝人「AI巷仔內」——這個本身就充滿矛盾與玩味的代號，其過往的音樂心智氣候，往往游走於冰冷的數位幾何與溫暖的人性共鳴之間。他們不擅長標榜特定流派，卻擅長編織無形的聲場，將聽者抽離現實的紛擾，投入一場場由…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273a847e429d3185e490642291e" alt="AI巷仔內 - 西藏度亡經・明光篇 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/chantel-amor-de-verano.html" class="blog-card" data-post-id="new-releases/chantel-amor-de-verano.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="24" data-search="chantel - amor de verano 樂評人，為你揭示《amor de verano》的夏日戀曲。 在當代獨立音樂的流光溢彩中，chantel 始終是那位以其細膩情感與迷幻氛圍構築起獨特音景的吟遊詩人。過往作品中，她以一種近乎耳語的自省式聲線，輕拂過都市疏離、午夜迷惘與靈魂探尋的幽微角落。她的音樂心智氣候，往往是氤氳而內… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Chantel - Amor de Verano</h2>
+            <p class="blog-card-excerpt">樂評人，為你揭示《Amor de Verano》的夏日戀曲。 在當代獨立音樂的流光溢彩中，Chantel 始終是那位以其細膩情感與迷幻氛圍構築起獨特音景的吟遊詩人。過往作品中，她以一種近乎耳語的自省式聲線，輕拂過都市疏離、午夜迷惘與靈魂探尋的幽微角落。她的音樂心智氣候，往往是氤氳而內…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2734d2cf67d55ccedc96d4ce2a1" alt="Chantel - Amor de Verano 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/mark-towns-moonlit-caribbean-night.html" class="blog-card" data-post-id="new-releases/mark-towns-moonlit-caribbean-night.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="25" data-search="mark towns - moonlit caribbean night 每一次 mark towns 輕撫吉他弦，我們總能預期一場跨越地理與心靈界線的異域旅程。這位深耕於爵士、拉丁與弗拉明戈融合領域的藝術家，其音樂心智氣候始終飄散著南歐的熱情與新世界的自由奔放。他的作品從不譁眾取寵，而是以精湛的指法、深邃的和聲與詩意的旋律，為聽者構築起一個個充滿故事性的… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Mark Towns - Moonlit Caribbean Night</h2>
+            <p class="blog-card-excerpt">每一次 Mark Towns 輕撫吉他弦，我們總能預期一場跨越地理與心靈界線的異域旅程。這位深耕於爵士、拉丁與弗拉明戈融合領域的藝術家，其音樂心智氣候始終飄散著南歐的熱情與新世界的自由奔放。他的作品從不譁眾取寵，而是以精湛的指法、深邃的和聲與詩意的旋律，為聽者構築起一個個充滿故事性的…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b27373a37a135eba53b423ab16d3" alt="Mark Towns - Moonlit Caribbean Night 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/mark-towns-last-night.html" class="blog-card" data-post-id="new-releases/mark-towns-last-night.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="26" data-search="mark towns - last night mark towns的音樂，猶如一位隱匿在都市角落的深夜觀察者，其過往作品（即便沒有明確標籤，我們仍能從其名字與單曲發行姿態中，勾勒出一幅精緻的音樂肖像）總瀰漫著一股內斂而深沉的氣息。他像是一位不急不躁的音景建築師，擅長運用精密的樂器編排與細膩的情感鋪陳，將聽者溫柔地引導至一個既熟悉… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Mark Towns - Last Night</h2>
+            <p class="blog-card-excerpt">Mark Towns的音樂，猶如一位隱匿在都市角落的深夜觀察者，其過往作品（即便沒有明確標籤，我們仍能從其名字與單曲發行姿態中，勾勒出一幅精緻的音樂肖像）總瀰漫著一股內斂而深沉的氣息。他像是一位不急不躁的音景建築師，擅長運用精密的樂器編排與細膩的情感鋪陳，將聽者溫柔地引導至一個既熟悉…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273efce030ed1b613e7e8b9d701" alt="Mark Towns - Last Night 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/sergio-george-besame-bonito-salsa-version.html" class="blog-card" data-post-id="new-releases/sergio-george-besame-bonito-salsa-version.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="27" data-search="sergio george - besame bonito (salsa version) 談及拉丁音樂的豐饒脈絡，sergio george 這個名字，猶如一顆璀璨星辰，在莎莎樂壇中閃耀著無可取代的光芒。他不僅是一位屢獲葛萊美獎肯定的製作人、編曲家，更是一位賦予無數經典樂章生命力的音樂匠人。從 marc anthony 的深情演繹，到 victor manuelle 的都… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Sergio George - Besame Bonito (Salsa Version)</h2>
+            <p class="blog-card-excerpt">談及拉丁音樂的豐饒脈絡，Sergio George 這個名字，猶如一顆璀璨星辰，在莎莎樂壇中閃耀著無可取代的光芒。他不僅是一位屢獲葛萊美獎肯定的製作人、編曲家，更是一位賦予無數經典樂章生命力的音樂匠人。從 Marc Anthony 的深情演繹，到 Victor Manuelle 的都…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b27361ce127c1b499ad24a62cad9" alt="Sergio George - Besame Bonito (Salsa Version) 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/las-migas-chasing-the-sun.html" class="blog-card" data-post-id="new-releases/las-migas-chasing-the-sun.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="28" data-search="las migas - chasing the sun las migas，這支來自巴塞隆納的全女子四重奏，多年來以其獨特的弗拉明戈（flamenco）融合風格，在世界樂壇繪製了一幅又一幅充滿生命力與故事感的音樂畫卷。她們的音樂心智氣候，總是在傳統的西班牙根源與地中海的溫暖氣息、拉丁美洲的奔放節奏，乃至於爵士與流行樂的現代語彙之間穿梭，創… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 5 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Las Migas - CHASING THE SUN</h2>
+            <p class="blog-card-excerpt">Las Migas，這支來自巴塞隆納的全女子四重奏，多年來以其獨特的弗拉明戈（Flamenco）融合風格，在世界樂壇繪製了一幅又一幅充滿生命力與故事感的音樂畫卷。她們的音樂心智氣候，總是在傳統的西班牙根源與地中海的溫暖氣息、拉丁美洲的奔放節奏，乃至於爵士與流行樂的現代語彙之間穿梭，創…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2734dd946107f3d7de5e8af2896" alt="Las Migas - CHASING THE SUN 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/mariana-y-la-makynaria-demasiado-fuerte.html" class="blog-card" data-post-id="new-releases/mariana-y-la-makynaria-demasiado-fuerte.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="29" data-search="mariana y la makynaria - demasiado fuerte 「mariana y la makynaria」這個名字，本身就是一首充滿張力的詩。它暗示著人性的柔韌與機械的堅毅共存，女性的細膩情感與工業脈動的宏大力量相互衝撞。回溯她們過往的音樂心智氣候，如果我們曾被其作品中那股不羈的暗流所吸引，被那種在電子節拍下隱約浮現的、帶有拉丁熱情與哥德式… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 5 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">MARIANA Y LA MAKYNARIA - Demasiado Fuerte</h2>
+            <p class="blog-card-excerpt">「MARIANA Y LA MAKYNARIA」這個名字，本身就是一首充滿張力的詩。它暗示著人性的柔韌與機械的堅毅共存，女性的細膩情感與工業脈動的宏大力量相互衝撞。回溯她們過往的音樂心智氣候，如果我們曾被其作品中那股不羈的暗流所吸引，被那種在電子節拍下隱約浮現的、帶有拉丁熱情與哥德式…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273206d3dbea86e124c7c9154e9" alt="MARIANA Y LA MAKYNARIA - Demasiado Fuerte 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/carlos-dcastro-y-si-te-quedas-qu.html" class="blog-card" data-post-id="new-releases/carlos-dcastro-y-si-te-quedas-qu.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="30" data-search="carlos d&#x27;castro - y si te quedas, ¿qué? 在當代音樂的繁星之中，有些嗓音與心緒，總能如清泉般穿透塵囂，直抵人心最柔軟的角落。carlos d&#x27;castro，這位以其細膩情感與深邃筆觸聞名的音樂詩人，無疑是其中之一。他的音樂旅程，始終圍繞著愛、失去與自我追尋的核心命題，擅長將拉丁音樂的溫暖基底，揉合現代流行與些許獨立樂風的思辨… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Carlos D&#x27;Castro - Y Si Te Quedas, ¿Qué?</h2>
+            <p class="blog-card-excerpt">在當代音樂的繁星之中，有些嗓音與心緒，總能如清泉般穿透塵囂，直抵人心最柔軟的角落。Carlos D&#x27;Castro，這位以其細膩情感與深邃筆觸聞名的音樂詩人，無疑是其中之一。他的音樂旅程，始終圍繞著愛、失去與自我追尋的核心命題，擅長將拉丁音樂的溫暖基底，揉合現代流行與些許獨立樂風的思辨…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273658ba929c26d1e45337668f2" alt="Carlos D&#x27;Castro - Y Si Te Quedas, ¿Qué? 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/cuba-libre-son-band-pasin-mundial.html" class="blog-card" data-post-id="new-releases/cuba-libre-son-band-pasin-mundial.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="31" data-search="cuba libre son band - pasión mundial {width=300px} 來自古巴深邃音樂土壤的 cuba libre son band，其團名本身便是一面旗幟，預示著對傳統古巴「son」音樂的忠誠與自由奔放的演繹。過往，他們的音樂心智氣候總瀰漫著一股醇厚而狂野的熱帶氣息，將son的熱情、mambo的搖曳、salsa的活潑融匯於… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 5 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Cuba Libre Son Band - Pasión Mundial</h2>
+            <p class="blog-card-excerpt">{width=300px} 來自古巴深邃音樂土壤的 Cuba Libre Son Band，其團名本身便是一面旗幟，預示著對傳統古巴「Son」音樂的忠誠與自由奔放的演繹。過往，他們的音樂心智氣候總瀰漫著一股醇厚而狂野的熱帶氣息，將Son的熱情、Mambo的搖曳、Salsa的活潑融匯於…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b273ac8ca468369684f263f8813d" alt="Cuba Libre Son Band - Pasión Mundial 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./new-releases/luis-enrique-el-alma-en-clave.html" class="blog-card" data-post-id="new-releases/luis-enrique-el-alma-en-clave.html" data-group="new-releases" data-series="new-releases" data-date="2026-06-08T20:17:00+08:00" data-order="32" data-search="luis enrique - el alma en clave 在音樂的世界裡，每一位藝術家都有其獨特的聲音和情感傳遞方式。luis enrique 以其深情的嗓音和豐富的情感表達，在拉丁音樂圈內佔據了一席之地。然而，隨著新專輯《el alma en clave》的發行，他不僅將自己最私密的一面展現給聽眾，更是在這張專輯中巧妙地融合了傳統與現代… 藝人新發行樂評 拉丁音樂 新發行樂評">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-new-releases">💿 藝人新發行樂評</span>
+              <time datetime="2026-06-08T20:17:00+08:00">2026-06-08</time>
+              <span>· 約 3 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Luis Enrique - El Alma en Clave</h2>
+            <p class="blog-card-excerpt">在音樂的世界裡，每一位藝術家都有其獨特的聲音和情感傳遞方式。Luis Enrique 以其深情的嗓音和豐富的情感表達，在拉丁音樂圈內佔據了一席之地。然而，隨著新專輯《El Alma en Clave》的發行，他不僅將自己最私密的一面展現給聽眾，更是在這張專輯中巧妙地融合了傳統與現代…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+          <div class="blog-card-thumb">
+            <img src="https://i.scdn.co/image/ab67616d0000b2734a91f5f47c225b5dd24167f4" alt="Luis Enrique - El Alma en Clave 封面" loading="lazy" decoding="async">
+          </div>
+        </a>
+        <a href="./lyrics/nina-pastori-plstico-color-fania.html" class="blog-card" data-post-id="lyrics/nina-pastori-plstico-color-fania.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-06-03T00:42:00+08:00" data-order="38" data-search="niña pastori 翻唱 plástico - willie colón &amp; rubén blades flamenco 歌手天后 niña pastori 致敬 salsa 前輩 fania record 出了一張 color fania 專輯。 在 1970 年代末，disco 音樂席捲全球，對傳統拉美音樂造成很大的衝擊。但 willie colón 沒有排斥它，反而調皮地利用了這… salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-06-03T00:42:00+08:00">2026-06-03</time>
+              <span>· 約 8 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Niña Pastori 翻唱 Plástico - Willie Colón &amp; Rubén Blades</h2>
+            <p class="blog-card-excerpt">Flamenco 歌手天后 Niña Pastori 致敬 Salsa 前輩 Fania Record 出了一張 Color Fania 專輯。 在 1970 年代末，Disco 音樂席捲全球，對傳統拉美音樂造成很大的衝擊。但 Willie Colón 沒有排斥它，反而調皮地利用了這…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/neutro-shorty-oscar-dleon-idilio.html" class="blog-card" data-post-id="lyrics/neutro-shorty-oscar-dleon-idilio.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-05-25T22:32:00+08:00" data-order="39" data-search="neutro shorty 跟 oscar d&#x27; león 的 idilio 這首 idilio 是經典 salsa 歌曲另一個版本，由新銳團體 neutro shorty 跟 oscar d&#x27; león 一起合作。 youtube: https://youtu.be/9ljq96l\ap0?si=olii4qwee\9aghel&amp;t=190 salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-05-25T22:32:00+08:00">2026-05-25</time>
+              <span>· 約 3 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Neutro Shorty 跟 Oscar D&#x27; León 的 Idilio</h2>
+            <p class="blog-card-excerpt">這首 Idilio 是經典 Salsa 歌曲另一個版本，由新銳團體 Neutro Shorty 跟 Oscar D&#x27; León 一起合作。 youtube: https://youtu.be/9LJQ96l\Ap0?si=oLii4qWee\9AGhEL&amp;t=190</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/la-palomilla-joe-cuba-sextet-frankie-martinez.html" class="blog-card" data-post-id="lyrics/la-palomilla-joe-cuba-sextet-frankie-martinez.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-05-22T00:24:00+08:00" data-order="40" data-search="frankie martinez 編舞的 la palomilla 歌詞翻譯 joe cuba sextet frankie martinez 與〈la palomilla〉的殿堂級編舞 對於有在跳社交舞或鑽研 shines 的 salsero 來說，提到這首歌絕對繞不開 frankie martinez。他用這首歌所編排的 solo 表演，在 salsa 圈幾乎是教科書等級的經典。 salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-05-22T00:24:00+08:00">2026-05-22</time>
+              <span>· 約 11 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Frankie Martinez 編舞的 La Palomilla 歌詞翻譯 Joe Cuba Sextet</h2>
+            <p class="blog-card-excerpt">Frankie Martinez 與〈La Palomilla〉的殿堂級編舞 對於有在跳社交舞或鑽研 Shines 的 Salsero 來說，提到這首歌絕對繞不開 Frankie Martinez。他用這首歌所編排的 Solo 表演，在 Salsa 圈幾乎是教科書等級的經典。</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/bilongo-la-negra-tomasa.html" class="blog-card" data-post-id="lyrics/bilongo-la-negra-tomasa.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-05-13T22:07:00+08:00" data-order="41" data-search="bilongo 迷魂咒 aka la negra tomasa 黑美人朵瑪莎 negra tomasa - calle vapor - dance improvisation by favio y renata - universidad de concepción youtube 原始連結 https://open.spotify.com/playlist/… salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-05-13T22:07:00+08:00">2026-05-13</time>
+              <span>· 約 9 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Bilongo 迷魂咒 aka La Negra Tomasa 黑美人朵瑪莎</h2>
+            <p class="blog-card-excerpt">Negra Tomasa - Calle Vapor - dance improvisation by FAVIO Y RENATA - Universidad de Concepción YouTube 原始連結 https://open.spotify.com/playlist/…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/ven-devorame-otra-vez-lalo-rodriguez.html" class="blog-card" data-post-id="lyrics/ven-devorame-otra-vez-lalo-rodriguez.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-05-04T00:31:00+08:00" data-order="45" data-search="ven devórame otra vez (來吧，再次吞噬我) - lalo rodríguez：從硬派天才到情慾巔峰的悲劇傳奇 ig: https://www.instagram.com/100topcancionessalsa/reel/dw7vzobkugy/ youtube: https://www.youtube.com/watch?v=vwthquosgee guaynaa 新版：https://w… salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-05-04T00:31:00+08:00">2026-05-04</time>
+              <span>· 約 11 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Ven Devórame Otra Vez (來吧，再次吞噬我) - Lalo Rodríguez：從硬派天才到情慾巔峰的悲劇傳奇</h2>
+            <p class="blog-card-excerpt">IG: https://www.instagram.com/100topcancionessalsa/reel/DW7VZoBkUgy/ youtube: https://www.youtube.com/watch?v=vWTHQuosGEE Guaynaa 新版：https://w…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/amor-y-control-ruben-blades.html" class="blog-card" data-post-id="lyrics/amor-y-control-ruben-blades.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-05-03T22:37:00+08:00" data-order="42" data-search="愛與控制 amor y control,  rubén blades 歌詞翻譯 ruben 年輕時 ig: https://www.instagram.com/100topcancionessalsa/reel/dxpmxpkkyum/ 誒對，salsa 人至少要知道一百首。就跟 flamenco 歌手出道要唱一百場一樣。 https://www.instagr… salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-05-03T22:37:00+08:00">2026-05-03</time>
+              <span>· 約 13 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">愛與控制 Amor y control,  Rubén Blades 歌詞翻譯</h2>
+            <p class="blog-card-excerpt">Ruben 年輕時 IG: https://www.instagram.com/100topcancionessalsa/reel/DXPMXPKkYUM/ 誒對，Salsa 人至少要知道一百首。就跟 Flamenco 歌手出道要唱一百場一樣。 https://www.instagr…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/flores-para-tu-altar-los-gofiones-y-lucrecia.html" class="blog-card" data-post-id="lyrics/flores-para-tu-altar-los-gofiones-y-lucrecia.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-04-30T20:32:00+08:00" data-order="43" data-search="flores para tu altar salsa 中文翻譯 這首歌《flores para tu altar》（獻給妳祭壇的花朵）是一首充滿宗教色彩與熱情的古巴風格作品。這裡提到的「祭壇」與「花朵」，並非一般的裝飾，而是源自於聖特里亞教（santería）——這是一種結合了西非約魯巴（yoruba）信仰與天主教色彩的古巴本土宗教。 salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-04-30T20:32:00+08:00">2026-04-30</time>
+              <span>· 約 8 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Flores para Tu Altar Salsa 中文翻譯</h2>
+            <p class="blog-card-excerpt">這首歌《Flores para Tu Altar》（獻給妳祭壇的花朵）是一首充滿宗教色彩與熱情的古巴風格作品。這裡提到的「祭壇」與「花朵」，並非一般的裝飾，而是源自於聖特里亞教（Santería）——這是一種結合了西非約魯巴（Yoruba）信仰與天主教色彩的古巴本土宗教。</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/calema-vai-lyrics.html" class="blog-card" data-post-id="lyrics/calema-vai-lyrics.html" data-group="lyrics" data-series="zouk-lyrics" data-date="2026-03-29T02:31:00+08:00" data-order="61" data-search="calema vai 繁中歌詞翻譯 lambada, kizomba, zouk calema zouk / lambada 歌詞翻譯 brazilian zouk lambada kizomba 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🌊 Zouk / Lambada 歌詞</span>
+              <time datetime="2026-03-29T02:31:00+08:00">2026-03-29</time>
+              <span>· 約 7 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Calema Vai 繁中歌詞翻譯</h2>
+            <p class="blog-card-excerpt">Lambada, Kizomba, Zouk Calema</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./lyrics/tromboranga-el-mundo-al-reves.html" class="blog-card" data-post-id="lyrics/tromboranga-el-mundo-al-reves.html" data-group="lyrics" data-series="salsa-lyrics" data-date="2026-03-29T01:13:00+08:00" data-order="44" data-search="tromboranga 顛倒的世界 el mundo al revés 歌詞翻譯 tromboranga 顛倒的世界 el mundo al revés salsa 歌詞翻譯 salsa 歌詞翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-lyrics">🎵 Salsa 歌詞翻譯</span>
+              <time datetime="2026-03-29T01:13:00+08:00">2026-03-29</time>
+              <span>· 約 6 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Tromboranga 顛倒的世界 El mundo al revés 歌詞翻譯</h2>
+            <p class="blog-card-excerpt">Tromboranga 顛倒的世界 El mundo al revés</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./zouknerds/s05-ep17-when-should-you-quit-how-to-avoid-burnout.html" class="blog-card" data-post-id="zouknerds/s05-ep17-when-should-you-quit-how-to-avoid-burnout.html" data-group="podcast" data-series="zouknerds" data-date="2026-03-20T00:00:00+08:00" data-order="60" data-search="zouknerds 第 5季第 17 集：什麼時候該放棄？如何避免職業倦怠？ special thanks to alisson sandi, host of the zouknerds podcast, for graciously granting permission for this non-profit translation. zouknerds podcast brazilian zouk zouknerds podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎧 ZoukNerds</span>
+              <time datetime="2026-03-20T00:00:00+08:00">2026-03-20</time>
+              <span>· 約 12 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">ZoukNerds 第 5季第 17 集：什麼時候該放棄？如何避免職業倦怠？</h2>
+            <p class="blog-card-excerpt">Special thanks to Alisson Sandi, host of the ZoukNerds Podcast, for graciously granting permission for this non-profit translation.</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./zouknerds/how-to-turn-comparison-into-powerful-aligned-inspiration-with-paloma-alves.html" class="blog-card" data-post-id="zouknerds/how-to-turn-comparison-into-powerful-aligned-inspiration-with-paloma-alves.html" data-group="podcast" data-series="zouknerds" data-date="2026-03-18T14:11:00+08:00" data-order="58" data-search="zouknerds 如何將「比較」轉化為強大且契合自我的「靈感」，嘉賓 paloma alves, 第 5 季 63 集 special thanks to alisson sandi, host of the zouknerds podcast, for graciously granting permission for this non-profit translation. zouknerds podcast brazilian zouk zouknerds podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎧 ZoukNerds</span>
+              <time datetime="2026-03-18T14:11:00+08:00">2026-03-18</time>
+              <span>· 約 14 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">ZoukNerds 如何將「比較」轉化為強大且契合自我的「靈感」，嘉賓 Paloma Alves, 第 5 季 63 集</h2>
+            <p class="blog-card-excerpt">Special thanks to Alisson Sandi, host of the ZoukNerds Podcast, for graciously granting permission for this non-profit translation.</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./zouknerds/stop-overthinking-finding-freedom-on-the-floor.html" class="blog-card" data-post-id="zouknerds/stop-overthinking-finding-freedom-on-the-floor.html" data-group="podcast" data-series="zouknerds" data-date="2026-03-16T19:41:00+08:00" data-order="59" data-search="zouknerds：停止過度思考，在舞池中找尋自由（第 5 季第 78 集） special thanks to alisson sandi, host of the zouknerds podcast, for graciously granting permission for this non-profit translation. zouknerds podcast brazilian zouk zouknerds podcast 翻譯">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🎧 ZoukNerds</span>
+              <time datetime="2026-03-16T19:41:00+08:00">2026-03-16</time>
+              <span>· 約 20 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">ZoukNerds：停止過度思考，在舞池中找尋自由（第 5 季第 78 集）</h2>
+            <p class="blog-card-excerpt">Special thanks to Alisson Sandi, host of the ZoukNerds Podcast, for graciously granting permission for this non-profit translation.</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/bei-gui-xun-de-mei-li-maria-malakou-fang-tan.html" class="blog-card" data-post-id="behind-the-shine/bei-gui-xun-de-mei-li-maria-malakou-fang-tan.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-16T15:30:00+08:00" data-order="47" data-search="&quot;被規訓的美麗&quot; - maria malakou 訪談 此篇採訪了 salsa 舞者 maria malakou 談論她對 salsa 圈內的觀察與感受 behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-16T15:30:00+08:00">2026-03-16</time>
+              <span>· 約 21 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">&quot;被規訓的美麗&quot; - Maria Malakou 訪談</h2>
+            <p class="blog-card-excerpt">此篇採訪了 Salsa 舞者 Maria Malakou 談論她對 Salsa 圈內的觀察與感受</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/karel-flores-fang-tan-2-wo-men-dou-zai-fu-quan-ti-zhi-xia-chang-da.html" class="blog-card" data-post-id="behind-the-shine/karel-flores-fang-tan-2-wo-men-dou-zai-fu-quan-ti-zhi-xia-chang-da.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-16T01:05:00+08:00" data-order="49" data-search="karel flores 訪談 2 - 我們都在父權體制下長大 https://www.youtube.com/watch?v=zvbgjibnhzg 莎莎舞界確實在 2024 年底至 2025 年初爆發類似 me too 的指控浪潮，主要集中在紐約等地的舞團濫權與性侵問題。 yamuleé 舞團創辦人 osmar perrones 被多名前團員… behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-16T01:05:00+08:00">2026-03-16</time>
+              <span>· 約 27 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Karel Flores 訪談 2 - 我們都在父權體制下長大</h2>
+            <p class="blog-card-excerpt">https://www.youtube.com/watch?v=ZvbgjibNHZg 莎莎舞界確實在 2024 年底至 2025 年初爆發類似 Me Too 的指控浪潮，主要集中在紐約等地的舞團濫權與性侵問題。 Yamuleé 舞團創辦人 Osmar Perrones 被多名前團員…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/karel-flores-fang-tan-1-wo-zhi-yao-fu-ze-piao-liang-miao-tiao-jiu-xing-le.html" class="blog-card" data-post-id="behind-the-shine/karel-flores-fang-tan-1-wo-zhi-yao-fu-ze-piao-liang-miao-tiao-jiu-xing-le.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-16T01:00:00+08:00" data-order="48" data-search="karel flores 採訪 part 1 - 我只要負責漂亮、苗條就行了 salsa karel flores behind the shines behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-16T01:00:00+08:00">2026-03-16</time>
+              <span>· 約 17 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Karel Flores 採訪 part 1 - 我只要負責漂亮、苗條就行了</h2>
+            <p class="blog-card-excerpt">Salsa Karel Flores Behind the Shines</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/yi-lian-jie-wei-qian-ti-edyta-czagowiec-fang-tan.html" class="blog-card" data-post-id="behind-the-shine/yi-lian-jie-wei-qian-ti-edyta-czagowiec-fang-tan.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-16T00:42:00+08:00" data-order="50" data-search="&quot;以連結為前提&quot; - edyta czagowiec 訪談 salsa 藝術家 edyta czagowiec behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-16T00:42:00+08:00">2026-03-16</time>
+              <span>· 約 16 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">&quot;以連結為前提&quot; - Edyta Czagowiec 訪談</h2>
+            <p class="blog-card-excerpt">Salsa 藝術家 Edyta Czagowiec</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/social-media-in-the-salsa-scene.html" class="blog-card" data-post-id="behind-the-shine/social-media-in-the-salsa-scene.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-15T18:27:00+08:00" data-order="52" data-search="翻譯 live in berlin - salsa 圈中的社群媒體現象 renato veronezi behind the shine spotify podcast: live in berlin - social media in the salsa scene trailer: https://www.instagram.com/reel/doe… behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-15T18:27:00+08:00">2026-03-15</time>
+              <span>· 約 24 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">翻譯 Live in Berlin - Salsa 圈中的社群媒體現象</h2>
+            <p class="blog-card-excerpt">Renato Veronezi Behind the Shine spotify podcast: Live in Berlin - Social Media in the Salsa scene Trailer: https://www.instagram.com/reel/DOe…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/alex-toledo-interview.html" class="blog-card" data-post-id="behind-the-shine/alex-toledo-interview.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-15T17:22:00+08:00" data-order="51" data-search="alex toledo: 不需外界背書的女性力量 youbue podcast 來源: behind the shines: &#x27;being feminine outside of male validation&#x27; - alex toledo - bts 這部影片全長約 42 分鐘，我們先從第一部分開始。 這部影片全長約 42 分鐘… behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-15T17:22:00+08:00">2026-03-15</time>
+              <span>· 約 22 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Alex Toledo: 不需外界背書的女性力量</h2>
+            <p class="blog-card-excerpt">Youbue Podcast 來源: Behind The Shines: &#x27;Being feminine outside of male validation&#x27; - Alex Toledo - BTS 這部影片全長約 42 分鐘，我們先從第一部分開始。 這部影片全長約 42 分鐘…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./salsa-language/alien-ramirez-interview-salsa-cuban-musicality.html" class="blog-card" data-post-id="salsa-language/alien-ramirez-interview-salsa-cuban-musicality.html" data-group="podcast" data-series="salsa-language" data-date="2026-03-15T17:08:00+08:00" data-order="56" data-search="alien ramirez 古巴舞蹈體系、與音樂對話及給舞者的秘訣 youtube podcast salsa language: alien ramirez: cuban dance methodologies, connecting with the music, secret for dancers 這部超過一個小時的訪談，alien rami… salsa language 訪談 salsa salsa language 古巴舞蹈">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🗣️ Salsa Language</span>
+              <time datetime="2026-03-15T17:08:00+08:00">2026-03-15</time>
+              <span>· 約 24 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Alien Ramirez 古巴舞蹈體系、與音樂對話及給舞者的秘訣</h2>
+            <p class="blog-card-excerpt">Youtube Podcast Salsa Language: Alien Ramirez: Cuban Dance Methodologies, Connecting with the Music, Secret for Dancers 這部超過一個小時的訪談，Alien Rami…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./salsa-language/alien-ramirez-interview-1-salsa-cuban-on1-on2.html" class="blog-card" data-post-id="salsa-language/alien-ramirez-interview-1-salsa-cuban-on1-on2.html" data-group="podcast" data-series="salsa-language" data-date="2026-03-15T17:04:00+08:00" data-order="57" data-search="alien ramirez: salsa 的起源、舞者不可或缺的技能，以及 on1 與 on2 的差異 youtube pocast 頻道 salsa language: alien ramirez: the origins of salsa, non-negotiable skills for dancers, dancing on 1 vs dancing on 2 salsa language 訪談 salsa salsa language 古巴舞蹈">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">🗣️ Salsa Language</span>
+              <time datetime="2026-03-15T17:04:00+08:00">2026-03-15</time>
+              <span>· 約 72 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">Alien Ramirez: Salsa 的起源、舞者不可或缺的技能，以及 On1 與 On2 的差異</h2>
+            <p class="blog-card-excerpt">Youtube Pocast 頻道 Salsa Language: Alien Ramirez: The Origins of Salsa, Non-Negotiable Skills for Dancers, Dancing on 1 vs Dancing on 2</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/dj-dmitri-interview-translation.html" class="blog-card" data-post-id="behind-the-shine/dj-dmitri-interview-translation.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-15T16:58:00+08:00" data-order="54" data-search="dj dmitri 採訪翻譯 &quot;behind the shine&quot; youtube / podcast: https://www.youtube.com/watch?v=j73cv8eafb4 這是一段內容非常豐富且充滿實戰經驗的訪談。dj dmitri 分享了從舞者轉變為頂尖 dj 的心路歷程，並深入探討了控場… behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-15T16:58:00+08:00">2026-03-15</time>
+              <span>· 約 39 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">DJ Dmitri 採訪翻譯</h2>
+            <p class="blog-card-excerpt">&quot;Behind the Shine&quot; youtube / podcast: https://www.youtube.com/watch?v=j73cv8eAfB4 這是一段內容非常豐富且充滿實戰經驗的訪談。DJ Dmitri 分享了從舞者轉變為頂尖 DJ 的心路歷程，並深入探討了控場…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+        <a href="./behind-the-shine/live-in-berlin-lead-follow-dynamics-translation.html" class="blog-card" data-post-id="behind-the-shine/live-in-berlin-lead-follow-dynamics-translation.html" data-group="podcast" data-series="behind-the-shine" data-date="2026-03-15T16:09:00+08:00" data-order="53" data-search="翻譯 live in berlin - salsa 舞蹈中的 lead 與 follow 互動關係 &quot;behind the shine&quot; youtube / podcast: https://www.youtube.com/watch?v=k4ac61c5zvi 這是一場非常精彩且深度的對談！根據你提供的《behind the shines》座談會逐字稿，這集的核心在探討\\「sa… behind the shine 訪談 salsa behind the shine 舞者訪談">
+          <div class="blog-card-main">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge group-podcast">✨ Behind the Shine</span>
+              <time datetime="2026-03-15T16:09:00+08:00">2026-03-15</time>
+              <span>· 約 33 分鐘</span>
+            </div>
+            <h2 class="blog-card-title">翻譯 Live in Berlin - Salsa 舞蹈中的 Lead 與 Follow 互動關係</h2>
+            <p class="blog-card-excerpt">&quot;Behind the Shine&quot; youtube / podcast: https://www.youtube.com/watch?v=K4Ac61c5zVI 這是一場非常精彩且深度的對談！根據你提供的《Behind the Shines》座談會逐字稿，這集的核心在探討\\「Sa…</p>
+            <p class="blog-card-match" hidden></p>
+            <div class="blog-card-footer">
+              <span>孫柏青 Pachinko</span>
+              <span class="blog-card-cta">閱讀全文 →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="blog-empty-state" id="blog-empty-state" hidden>
+        <p style="margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-main);">找不到符合條件的文章</p>
+        <p style="margin: 0.4rem 0 0; font-size: 0.9rem;">試試換個關鍵字，或點下方按鈕回到全部 60 篇文章。</p>
+        <button type="button" id="blog-reset-btn" class="blog-reset-btn">顯示全部文章</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" style="margin-top: 2rem;">
+    <div class="article-container">
+      <div class="footer-content" style="text-align: center;">
+        <p>&copy; <span id="year">2026</span> 孫柏青 SunPoChin (Pachinko). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+          <a href="../" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">← 返回 Dance 雙人舞專區</a>
+          &bull;
+          <a href="../knowledge/" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">知識分享專區</a>
+          &bull;
+          <a href="../playlist.html" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">現場播歌歌單</a>
+          &bull;
+          <a href="../../" style="color: var(--accent-primary, #38bdf8); text-decoration: none;">首頁作品集</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
+  <script defer src="blog.js"></script>
+  <script data-goatcounter="https://pachinko.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
