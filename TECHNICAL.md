@@ -615,6 +615,8 @@ life/
    - 60 篇文章正文純文字合計約 900 KB，不直接塞進 `index.html` 以免拖慢首屏；由 `scripts/build-blog.py` 另行輸出 `dance/blog/search-index.json`，在讀者聚焦或輸入搜尋框時才懶載入（lazy-load）。同時透過 Unicode NFD 去除重音符號比對（輸入 `Ayé` 或 `Aye`、`Rubén` 或 `Ruben` 皆可命中），並在命中卡片顯示 `<mark>` 內文高亮片段。
 3. **純 ASCII Slug 規範**：
    - 將原始含中文字元之檔名（如 `ai巷仔內-*`、`podcast-翻譯-影片-*`）轉換為乾淨語意 ASCII slug，避免跨瀏覽器與爬蟲環境出現冗長 Percent-Encoding 網址。
+4. **入口卡片去重合併**：
+   - 因歌詞翻譯與 Podcast 全文翻譯皆已整併至 `/dance/blog/`，將 `/dance/index.html` 與 `services.json` 原本對應 Hashnode 與 GitBook 的兩張重複入口卡片合併為單一「Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格」入口，同時於部落格內保留 `?category=podcast` 等深連結篩選供文章麵包屑回跳使用。
 
 ### 23.3 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |

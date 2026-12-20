@@ -70,24 +70,14 @@
       "badge": "音樂歌單"
     },
     {
-      "id": "social-dancing-notes",
-      "name": "一些雙人舞 podcast 全文翻譯",
-      "domain": "sunpochin.github.io/dance/blog",
-      "url": "https://sunpochin.github.io/dance/blog/?category=podcast",
-      "buttonText": "閱讀 Podcast 翻譯",
-      "summary": "社交雙人舞 Podcast（Behind the Shine、ZoukNerds、Salsa Language）全文翻譯與心得筆記整理。",
-      "category": "Blog",
-      "badge": "筆記翻譯"
-    },
-    {
-      "id": "lyrics-translation-blog",
-      "name": "Salsa, BrZouk, Bachata 歌詞翻譯部落格",
+      "id": "dance-blog",
+      "name": "Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格",
       "domain": "sunpochin.github.io/dance/blog",
       "url": "https://sunpochin.github.io/dance/blog/",
       "buttonText": "瀏覽雙人舞部落格",
-      "summary": "站內雙人舞與拉丁音樂部落格列表，收錄 60 篇經典舞曲繁中歌詞翻譯、拉丁新曲樂評與國外 Podcast 訪談。",
+      "summary": "站內雙人舞與拉丁音樂部落格，完整收錄 60 篇經典舞曲繁中歌詞翻譯、國外 Podcast 全文翻譯（Behind the Shine、ZoukNerds、Salsa Language）與拉丁新曲樂評。",
       "category": "Blog",
-      "badge": "歌詞翻譯"
+      "badge": "翻譯與樂評"
     }
   ]
 }
