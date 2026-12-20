@@ -598,3 +598,26 @@ life/
 | :--- | :--- |
 | **純客戶端 `fetch('moves.json')` 動態渲染詞條** | 部分輕量爬蟲與 AI 檢索器不會等待非同步 JS 渲染，將導致 100 招舞步名稱無法被穩定收錄。 |
 | **在頁面初始靜態放置 100 個 YouTube `<iframe>`** | 會觸發數十 MB 的播放器腳本與追蹤請求，嚴重拖慢手機首屏載入。 |
+
+---
+
+## 23. 雙人舞部落格站內遷移架構 (`/dance/blog/` + `scripts/build-blog.py`)
+
+### 23.1 問題背景
+原 `/dance/index.html` 中「Salsa, BrZouk, Bachata 歌詞翻譯部落格」外部連結指向的 `salsa-br-zouk-bachata-lyrics.hashnode.dev` 已失效（HTTP 404），且大量歌詞翻譯、國外 Podcast 全文翻譯與藝人新發行樂評分散於 GitBook（`sunpochin/social-dancing-notes`）。使用者希望改為站內「部落格列表」體驗，並一次性將全部內容搬回 `sunpochin.github.io` 獨立維護，不再依賴 Hashnode 或 GitBook。
+
+### 23.2 設計決策
+1. **Markdown 單一事實來源 + 零依賴 Python 生成器 (`scripts/build-blog.py`)**：
+   - 將原 `social-dancing-notes` 的 60 篇正式文章（排除自動化測試殘檔 `auto-test-page.md` 與 4 份重複草稿，保留未列入目錄但完整的 Fernando Sosa Part 1 訪談並修正誤植標題）匯入至 `dance/blog/posts/<category>/<slug>.md`，保留每篇自原 Git 歷史萃取的真實發布與修改時間戳記（ISO 8601 `+08:00`）。
+   - `scripts/build-blog.py` 僅使用 Python 標準函式庫（無須額外 pip/npm 套件），將 Markdown 編譯為 `/dance/blog/index.html` 與 60 篇獨立靜態 HTML 文章頁，同時自動將所有 GitBook `{% embed %}` 與舊版 YouTube `<iframe>` 轉譯為符合全站憲法的 **Lite YouTube Embed**（靜態封面圖＋點擊才載入 `iframe`）。
+2. **站內預渲染列表 + 輕量客戶端篩選 (`dance/blog/blog.js`)**：
+   - 60 張文章卡片全部靜態輸出於 `/dance/blog/index.html`（含 `Blog` / `BlogPosting` Schema.org JSON-LD），確保搜尋引擎與 AI 爬蟲完整索引；前端僅透過 `data-group`、`data-series`、`data-search` 與 `data-date` 屬性即時篩選與排序，並同步網址列 `?category=lyrics` / `?category=podcast` 參數，讓 `/dance/index.html` 的兩個入口能精準深度連結至站內部落格。
+3. **純 ASCII Slug 規範**：
+   - 將原始含中文字元之檔名（如 `ai巷仔內-*`、`podcast-翻譯-影片-*`）轉換為乾淨語意 ASCII slug，避免跨瀏覽器與爬蟲環境出現冗長 Percent-Encoding 網址。
+
+### 23.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **導入 Hugo / Jekyll / Astro 等靜態網站生成器** | 全站其餘頁面皆為 Zero-Build 純靜態 HTML（搭配輕量 Python 腳本如 `build-glossary.py`）；引入大型 SSG 會增加 CI/本地工具鏈維護成本，不如純標準庫 `scripts/build-blog.py` 輕巧可控。 |
+| **僅建立列表頁、點擊文章仍跳轉回 GitBook** | 無法達成「站內獨立維護、不再依賴外部平台」的目標，且外連至 GitBook 會分散主網域 SEO 權重並喪失全站一致的閱讀體驗與 Lite YouTube 效能優化。 |
+| **使用前端 JS 動態 `fetch()` 讀取 `.md` 即時渲染（SPA）** | 搜尋引擎與 AI 爬蟲難以穩定索引 60 篇文章正文，且單篇無法各自擁有獨立的 `<title>`、Open Graph 預覽圖與 `Article` JSON-LD 結構化資料。 |
