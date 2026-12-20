@@ -175,7 +175,7 @@ def format_inline(text: str) -> str:
         text,
     )
 
-    # 4. Markdown 連結 [label](url)
+    # 4. Markdown 連結 [label](url)（支援單層成對括號如 Wikipedia 條目網址）
     def repl_link(m: re.Match) -> str:
         label = m.group(1)
         url = m.group(2).strip()
@@ -186,7 +186,7 @@ def format_inline(text: str) -> str:
         inner = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", inner)
         return stash(f'<a href="{html.escape(url, quote=True)}"{attrs}>{inner}</a>')
 
-    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", repl_link, text)
+    text = re.sub(r"\[([^\]]+)\]\(((?:[^()\s]+|\([^()\s]*\))+)(?:\s+\"[^\"]*\")?\)", repl_link, text)
 
     # 5. <https://...> 自動連結
     text = re.sub(
@@ -434,19 +434,47 @@ def format_display_time(iso_str: str) -> str:
     return iso_str[:10]
 
 
+def extract_faq_items(md_text: str) -> list[dict]:
+    """
+    從 Markdown「## 常見問題」區塊自動擷取問答項目，轉為 FAQPage JSON-LD（AIEO 強化）。
+    為何自動擷取：確保文章內文與結構化問答單一來源同步，避免手動維護兩份重複文字。
+    """
+    faq_m = re.search(r"^##\s+常見問題[^\n]*\n(.*?)(?=^##\s+|\Z)", md_text, flags=re.M | re.S)
+    if not faq_m:
+        return []
+    block = faq_m.group(1)
+    items: list[dict] = []
+    for q_m in re.finditer(r"^\s*[-*]\s+\*\*(.+?)\*\*\s*\n((?:\s{2,}.+\n?)+)", block, flags=re.M):
+        question = q_m.group(1).strip()
+        answer = " ".join(line.strip() for line in q_m.group(2).splitlines() if line.strip())
+        # 剝除 Markdown 粗斜體與連結語法，保持 JSON-LD 純文字乾淨
+        answer = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", answer)
+        answer = re.sub(r"[*_`]", "", answer)
+        if question and answer:
+            items.append(
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+            )
+    return items
+
+
 def render_article_page(post: Post, prev_post: Post | None, next_post: Post | None) -> str:
     """產出單篇靜態 HTML 文章頁，包含 SEO JSON-LD、麵包屑、Vercount/GoatCounter 與上下篇導覽。"""
     group_label = GROUP_LABELS.get(post.group, post.series_label)
     series_badge = SERIES_META.get(post.series, (post.series_label, post.group))[0]
     keywords = ", ".join(dict.fromkeys(post.tags + ["雙人舞", "拉丁音樂", "孫柏青", "Pachinko"]))
 
-    jsonld = {
-        "@context": "https://schema.org",
+    article_ld: dict = {
         "@type": "Article",
         "headline": post.title,
         "description": post.description,
         "url": post.canonical_url,
         "inLanguage": "zh-TW",
+        "isAccessibleForFree": True,
+        "keywords": post.tags,
         "datePublished": post.date_iso,
         "dateModified": post.updated_iso,
         "articleSection": post.series_label,
@@ -461,7 +489,30 @@ def render_article_page(post: Post, prev_post: Post | None, next_post: Post | No
         },
     }
     if post.cover:
-        jsonld["image"] = post.cover
+        article_ld["image"] = post.cover
+
+    breadcrumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{SITE_BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{SITE_BASE}/dance/"},
+            {"@type": "ListItem", "position": 3, "name": "雙人舞部落格", "item": f"{SITE_BASE}/dance/blog/"},
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "name": group_label,
+                "item": f"{SITE_BASE}/dance/blog/?category={post.group}",
+            },
+            {"@type": "ListItem", "position": 5, "name": post.title, "item": post.canonical_url},
+        ],
+    }
+
+    graph: list[dict] = [article_ld, breadcrumb_ld]
+    faq_items = extract_faq_items(post.body_md)
+    if faq_items:
+        graph.append({"@type": "FAQPage", "mainEntity": faq_items})
+
+    jsonld = {"@context": "https://schema.org", "@graph": graph}
 
     cover_block = ""
     if post.cover:
@@ -702,17 +753,29 @@ def render_index_page(posts: list[Post]) -> str:
 
     jsonld = {
         "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格 | SunPoChin",
-        "description": f"孫柏青 Pachinko 的站內雙人舞與拉丁音樂部落格，完整收錄 {len(posts)} 篇經典舞曲繁中歌詞翻譯、Behind the Shine / ZoukNerds / Salsa Language 國外 Podcast 全文翻譯，以及拉丁藝人新發行樂評。",
-        "url": f"{SITE_BASE}/dance/blog/",
-        "inLanguage": "zh-TW",
-        "author": {
-            "@type": "Person",
-            "name": "孫柏青 SunPoChin (Pachinko)",
-            "url": f"{SITE_BASE}/",
-        },
-        "blogPost": blog_posts_ld,
+        "@graph": [
+            {
+                "@type": "Blog",
+                "name": "Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格 | SunPoChin",
+                "description": f"孫柏青 Pachinko 的站內雙人舞與拉丁音樂部落格，完整收錄 {len(posts)} 篇經典舞曲繁中歌詞翻譯、Behind the Shine / ZoukNerds / Salsa Language 國外 Podcast 全文翻譯，以及拉丁藝人新發行樂評。",
+                "url": f"{SITE_BASE}/dance/blog/",
+                "inLanguage": "zh-TW",
+                "author": {
+                    "@type": "Person",
+                    "name": "孫柏青 SunPoChin (Pachinko)",
+                    "url": f"{SITE_BASE}/",
+                },
+                "blogPost": blog_posts_ld,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{SITE_BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{SITE_BASE}/dance/"},
+                    {"@type": "ListItem", "position": 3, "name": "雙人舞部落格", "item": f"{SITE_BASE}/dance/blog/"},
+                ],
+            },
+        ],
     }
 
     sub_pills = [
