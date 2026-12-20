@@ -610,8 +610,9 @@ life/
 1. **Markdown 單一事實來源 + 零依賴 Python 生成器 (`scripts/build-blog.py`)**：
    - 將原 `social-dancing-notes` 的 60 篇正式文章（排除自動化測試殘檔 `auto-test-page.md` 與 4 份重複草稿，保留未列入目錄但完整的 Fernando Sosa Part 1 訪談並修正誤植標題）匯入至 `dance/blog/posts/<category>/<slug>.md`，保留每篇自原 Git 歷史萃取的真實發布與修改時間戳記（ISO 8601 `+08:00`）。
    - `scripts/build-blog.py` 僅使用 Python 標準函式庫（無須額外 pip/npm 套件），將 Markdown 編譯為 `/dance/blog/index.html` 與 60 篇獨立靜態 HTML 文章頁，同時自動將所有 GitBook `{% embed %}` 與舊版 YouTube `<iframe>` 轉譯為符合全站憲法的 **Lite YouTube Embed**（靜態封面圖＋點擊才載入 `iframe`）。
-2. **站內預渲染列表 + 輕量客戶端篩選 (`dance/blog/blog.js`)**：
-   - 60 張文章卡片全部靜態輸出於 `/dance/blog/index.html`（含 `Blog` / `BlogPosting` Schema.org JSON-LD），確保搜尋引擎與 AI 爬蟲完整索引；前端僅透過 `data-group`、`data-series`、`data-search` 與 `data-date` 屬性即時篩選與排序，並同步網址列 `?category=lyrics` / `?category=podcast` 參數，讓 `/dance/index.html` 的兩個入口能精準深度連結至站內部落格。
+2. **站內預渲染列表 + 懶載入全文檢索 (`dance/blog/blog.js` + `search-index.json`)**：
+   - 60 張文章卡片全部靜態輸出於 `/dance/blog/index.html`（含 `Blog` / `BlogPosting` Schema.org JSON-LD），確保搜尋引擎與 AI 爬蟲完整索引；前端透過 `data-group`、`data-series`、`data-search` 與 `data-date` 屬性即時篩選與排序，並同步網址列 `?category=lyrics` / `?category=podcast` 參數。
+   - 60 篇文章正文純文字合計約 900 KB，不直接塞進 `index.html` 以免拖慢首屏；由 `scripts/build-blog.py` 另行輸出 `dance/blog/search-index.json`，在讀者聚焦或輸入搜尋框時才懶載入（lazy-load）。同時透過 Unicode NFD 去除重音符號比對（輸入 `Ayé` 或 `Aye`、`Rubén` 或 `Ruben` 皆可命中），並在命中卡片顯示 `<mark>` 內文高亮片段。
 3. **純 ASCII Slug 規範**：
    - 將原始含中文字元之檔名（如 `ai巷仔內-*`、`podcast-翻譯-影片-*`）轉換為乾淨語意 ASCII slug，避免跨瀏覽器與爬蟲環境出現冗長 Percent-Encoding 網址。
 

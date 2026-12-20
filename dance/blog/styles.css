@@ -315,6 +315,35 @@
   overflow: hidden;
 }
 
+/* 全文搜尋命中片段提示：僅在搜尋內文命中時顯示，讓讀者立刻看到歌詞或訪談哪一段符合 */
+.blog-card-match {
+  margin: 0.15rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #78350f;
+}
+
+.blog-card-match[hidden] {
+  display: none;
+}
+
+.blog-card-match-label {
+  font-weight: 700;
+  color: #92400e;
+}
+
+.blog-card-match mark {
+  background: #fde047;
+  color: #0f172a;
+  padding: 0 0.2rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
 .blog-card-footer {
   display: flex;
   align-items: center;

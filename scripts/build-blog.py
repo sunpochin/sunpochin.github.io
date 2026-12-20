@@ -407,6 +407,25 @@ def estimate_read_minutes(text: str) -> int:
     return max(1, math.ceil(len(plain) / 340))
 
 
+def extract_plain_text_for_search(md_text: str) -> str:
+    """
+    將 Markdown 正文清為可全文檢索的純文字（保留西文／葡文重音字元以利顯示命中片段）。
+    為何獨立輸出到 search-index.json 而非塞入 index.html：
+    60 篇文章正文合計約 900 KB，若直接塞進 index.html 的 data-search 會拖慢首屏載入；
+    改由 search-index.json 在使用者聚焦或輸入搜尋框時才懶載入（lazy-load），兼顧首屏速度與全文檢索。
+    """
+    txt = re.sub(r"<!--.*?-->", " ", md_text, flags=re.S)
+    txt = re.sub(r"\{%.*?%\}", " ", txt)
+    txt = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", txt)
+    txt = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", txt)
+    txt = re.sub(r"https?://\S+", " ", txt)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\\([\-_&\.\(\)\[\]#\*!~>])", r"\1", txt)
+    txt = re.sub(r"[#*`>_~|\\]+", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+
 def format_display_time(iso_str: str) -> str:
     """將 ISO 8601 時間格式化為 YYYY-MM-DD HH:mm。"""
     m = re.match(r"^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})", iso_str)
@@ -659,7 +678,7 @@ def render_index_page(posts: list[Post]) -> str:
             )
 
         cards_html.append(
-            f"""        <a href="./{html.escape(p.rel_url, quote=True)}" class="blog-card" data-group="{html.escape(p.group, quote=True)}" data-series="{html.escape(p.series, quote=True)}" data-date="{html.escape(p.date_iso, quote=True)}" data-order="{p.order}" data-search="{html.escape(search_tokens, quote=True)}">
+            f"""        <a href="./{html.escape(p.rel_url, quote=True)}" class="blog-card" data-post-id="{html.escape(p.rel_url, quote=True)}" data-group="{html.escape(p.group, quote=True)}" data-series="{html.escape(p.series, quote=True)}" data-date="{html.escape(p.date_iso, quote=True)}" data-order="{p.order}" data-search="{html.escape(search_tokens, quote=True)}">
           <div class="blog-card-main">
             <div class="blog-card-meta">
               <span class="blog-cat-badge group-{html.escape(p.group, quote=True)}">{html.escape(series_badge)}</span>
@@ -668,6 +687,7 @@ def render_index_page(posts: list[Post]) -> str:
             </div>
             <h2 class="blog-card-title">{html.escape(p.title)}</h2>
             <p class="blog-card-excerpt">{html.escape(p.description)}</p>
+            <p class="blog-card-match" hidden></p>
             <div class="blog-card-footer">
               <span>孫柏青 Pachinko</span>
               <span class="blog-card-cta">閱讀全文 →</span>
@@ -805,7 +825,7 @@ def render_index_page(posts: list[Post]) -> str:
             <svg class="blog-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input type="search" id="blog-search-input" class="blog-search-input" placeholder="搜尋歌名、藝人、舞者或關鍵字（例如 Frankie、Rubén Blades、Zouk）..." aria-label="搜尋部落格文章">
+            <input type="search" id="blog-search-input" class="blog-search-input" placeholder="全文搜尋歌名、歌詞、藝人、舞者或關鍵字（例：Ayé、Aye、Frankie、Rubén）..." aria-label="全文搜尋部落格文章">
             <button type="button" id="blog-search-clear" class="blog-search-clear" aria-label="清除搜尋" hidden>&times;</button>
           </div>
           <select id="blog-sort-select" class="blog-sort-select" aria-label="文章排序方式">
@@ -928,6 +948,13 @@ def main() -> None:
             )
 
     (BLOG_ROOT / "index.html").write_text(render_index_page(posts), encoding="utf-8")
+
+    # 輸出獨立的全文搜尋索引（供 blog.js 在輸入搜尋時懶載入，不拖累 index.html 初次載入速度）
+    search_index = {p.rel_url: extract_plain_text_for_search(p.body_md) for p in posts}
+    (BLOG_ROOT / "search-index.json").write_text(
+        json.dumps(search_index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
 
     # 同步更新 sitemap.xml 中的部落格區塊（以標記註解取代，避免覆蓋全站其他條目）
     sitemap_path = REPO_ROOT / "sitemap.xml"
