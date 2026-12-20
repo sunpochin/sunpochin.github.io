@@ -3,8 +3,8 @@ title: "Pa' Que Venga el Iré — Papucho y Manana Club｜Salsa 歌詞翻譯與 
 group: "lyrics"
 series: "salsa-lyrics"
 series_label: "Salsa 歌詞翻譯"
-date: "2026-12-21T03:56:00+08:00"
-updated: "2026-12-21T04:16:00+08:00"
+date: "2026-12-21T12:26:00+08:00"
+updated: "2026-12-21T12:26:00+08:00"
 description: "古巴 Timba／Salsa 樂團 Papucho y Manana Club 名曲《Pa' Que Venga el Iré》（願福氣與好運降臨）完整西中逐句歌詞翻譯，深入解析約魯巴（Yoruba）Santería 信仰、Moyugba 開壇禱詞、Odù Ifá 命卦與 sarayeye 淨化儀式。"
 tags: ["Salsa", "Timba", "Afro-Cuban", "Yoruba", "歌詞翻譯"]
 order: 62
