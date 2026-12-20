@@ -4,7 +4,7 @@ group: "lyrics"
 series: "salsa-lyrics"
 series_label: "Salsa 歌詞翻譯"
 date: "2026-04-30T20:32:00+08:00"
-updated: "2026-04-30T20:41:00+08:00"
+updated: "2026-12-21T03:32:00+08:00"
 description: "這首歌《Flores para Tu Altar》（獻給妳祭壇的花朵）是一首充滿宗教色彩與熱情的古巴風格作品。這裡提到的「祭壇」與「花朵」，並非一般的裝飾，而是源自於聖特里亞教（Santería）——這是一種結合了西非約魯巴（Yoruba）信仰與天主教色彩的古巴本土宗教。"
 tags: ["Salsa", "歌詞翻譯"]
 order: 43
@@ -12,7 +12,13 @@ order: 43
 
 ## Youtube
 
+Los Gofiones & Lucrecia 版本：
+
 {% embed url="https://www.youtube.com/watch?v=k5G4aq_ivjk" %}
+
+Celina González 版本：
+
+{% embed url="https://www.youtube.com/watch?v=9lVlk0EDxts" %}
 
 這首歌《Flores para Tu Altar》（獻給妳祭壇的花朵）是一首充滿宗教色彩與熱情的古巴風格作品。這裡提到的「祭壇」與「花朵」，並非一般的裝飾，而是源自於聖特里亞教（Santería）——這是一種結合了西非約魯巴（Yoruba）信仰與天主教色彩的古巴本土宗教。
 
