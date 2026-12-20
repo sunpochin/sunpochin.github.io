@@ -57,8 +57,11 @@ else
   ERRORS=$((ERRORS + 1))
 fi
 
-# 4. 檢查關鍵靜態資源是否存在 (防止破圖)
+# 4. 檢查關鍵靜態資源是否存在 (防止破圖與 GitHub Pages Jekyll 誤觸發)
+# 為何必須檢查 .nojekyll：本站為純靜態 HTML，若缺少 .nojekyll，GitHub Pages 會啟用 Jekyll 解析
+# dance/blog/posts/*.md 中的 GitBook {% embed %} 語法並拋出 Liquid Exception 導致部署失敗。
 ASSETS_TO_CHECK=(
+  ".nojekyll"
   "assets/images/sunpochin-outdoor.jpg"
   "assets/images/sunpochin-dj.jpg"
   "favicon.svg"
