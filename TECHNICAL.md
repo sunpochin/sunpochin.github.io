@@ -617,6 +617,9 @@ life/
    - 將原始含中文字元之檔名（如 `ai巷仔內-*`、`podcast-翻譯-影片-*`）轉換為乾淨語意 ASCII slug，避免跨瀏覽器與爬蟲環境出現冗長 Percent-Encoding 網址。
 4. **入口卡片去重合併**：
    - 因歌詞翻譯與 Podcast 全文翻譯皆已整併至 `/dance/blog/`，將 `/dance/index.html` 與 `services.json` 原本對應 Hashnode 與 GitBook 的兩張重複入口卡片合併為單一「Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格」入口，同時於部落格內保留 `?category=podcast` 等深連結篩選供文章麵包屑回跳使用。
+5. **根目錄加入 `.nojekyll` 停用 GitHub Pages 預設 Jekyll 建置**：
+   - 本站為 100% 預先編譯完成的純靜態 HTML 網站，並未使用 Jekyll。未放置 `.nojekyll` 時，GitHub Pages 預設會啟動 `actions/jekyll-build-pages`，嘗試用 Liquid 解析 `dance/blog/posts/**/*.md` 原始 Markdown 中的 GitBook `{% embed url="..." %}` 語法，導致部署報錯 `Liquid Exception: Unknown tag 'embed'` 而無法上線。
+   - 新增根目錄空檔 `.nojekyll` 後，GitHub Pages 直接發布靜態檔案，徹底根除 Liquid 解析衝突，同時顯著縮短部署時間。
 
 ### 23.3 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |
@@ -624,3 +627,4 @@ life/
 | **導入 Hugo / Jekyll / Astro 等靜態網站生成器** | 全站其餘頁面皆為 Zero-Build 純靜態 HTML（搭配輕量 Python 腳本如 `build-glossary.py`）；引入大型 SSG 會增加 CI/本地工具鏈維護成本，不如純標準庫 `scripts/build-blog.py` 輕巧可控。 |
 | **僅建立列表頁、點擊文章仍跳轉回 GitBook** | 無法達成「站內獨立維護、不再依賴外部平台」的目標，且外連至 GitBook 會分散主網域 SEO 權重並喪失全站一致的閱讀體驗與 Lite YouTube 效能優化。 |
 | **使用前端 JS 動態 `fetch()` 讀取 `.md` 即時渲染（SPA）** | 搜尋引擎與 AI 爬蟲難以穩定索引 60 篇文章正文，且單篇無法各自擁有獨立的 `<title>`、Open Graph 預覽圖與 `Article` JSON-LD 結構化資料。 |
+| **建立 `_config.yml` 僅 `exclude: [dance/blog/posts]` 或改寫原始 `.md` 語法** | 全站原本就不需要 Jekyll；保留 Jekyll 只會浪費建置時間，未來任何文件或新文章若含 `{{` / `{%` 仍可能再度觸發 Liquid 爆錯。直接加入 `.nojekyll` 才是純靜態站點最乾淨的標準作法。 |
