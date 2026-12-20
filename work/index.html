@@ -9,16 +9,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- 
-    搜尋引擎索引控制：
-    指示搜尋引擎不要索引此求職/作品頁面，保持服務首頁與求職履歷分離，
-    同時維持公開網址供面試官與獵頭直接存取。
-  -->
-  <meta name="robots" content="noindex, nofollow">
-  
+  <!-- 依憲法維持公開可索引：移除舊版限制索引標記，確保工程履歷與作品集可被搜尋引擎與 AI 爬蟲收錄 -->
   <title>孫柏青 | 資深前端工程師與作品集 (Engineering & Work)</title>
   <meta name="description" content="SunPoChin 的前端工程、系統架構與專案作品展示。專注於高效能 Web 應用、家庭照護營運系統與無依賴輕量架構。">
+  <meta name="keywords" content="孫柏青, SunPoChin, 資深前端工程師, Senior Frontend Engineer, React, TypeScript, 家健錄, Care Translate, 系統架構">
   <meta name="author" content="SunPoChin">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://sunpochin.github.io/work/">
+  <meta property="og:title" content="孫柏青 | 資深前端工程師與作品集 (Engineering & Work)">
+  <meta property="og:description" content="SunPoChin 的前端工程、系統架構與專案作品展示。專注於高效能 Web 應用、家庭照護營運系統與無依賴輕量架構。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/">
+  <!-- SEO／AIEO 結構化資料：資深前端工程師履歷與作品集實體描述 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "name": "孫柏青 | 資深前端工程師與作品集",
+        "url": "https://sunpochin.github.io/work/",
+        "inLanguage": "zh-TW",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "孫柏青 SunPoChin",
+          "jobTitle": "Senior Frontend Engineer",
+          "url": "https://sunpochin.github.io/",
+          "knowsAbout": ["Frontend Architecture", "React", "TypeScript", "Automated Testing", "Caregiving Web Apps"]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷與作品集", "item": "https://sunpochin.github.io/work/" }
+        ]
+      }
+    ]
+  }
+  </script>
   
   <!-- 向量 SVG 門牌圖示 (使用上一層圖示) -->
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">

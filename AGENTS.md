@@ -88,3 +88,11 @@ When finishing implementation or git-related work, end the final response with:
 * **Antigravity (AGY)**：[`GEMINI.md`](GEMINI.md) + `AGENTS.md`
 * **Claude Code**：[`CLAUDE.md`](CLAUDE.md) → `AGENTS.md`
 * **GPT / Codex / Copilot**：原生讀取 `AGENTS.md`，並於 [`.github/copilot-instructions.md`](.github/copilot-instructions.md) 提供精簡轉接。
+
+---
+
+## 8. SEO & AIEO 全站公開索引憲法 (Public Search & AI Indexing)
+
+* **公開頁面一律允許搜尋與 AI 索引**：
+  - 全站所有公開作品集、履歷與內容頁面（包含 `/work/`、`/`、`/dance/`、`/salsa/`、`/svetlana/`、`/family-health-note/`、`/care-translate/`）**必須維持可被搜尋引擎與 AI 爬蟲索引**，嚴禁擅自加上 `noindex` 或 `nofollow`（僅 `robots.txt` 排除之 `_template.html` 範本頁為例外）。
+  - 公開入口頁與文章頁應維持完整的 `<link rel="canonical">`、Open Graph 與 Schema.org JSON-LD（`Person`、`ProfilePage`、`Article`、`BreadcrumbList`、`FAQPage`、`SoftwareApplication` 等），並於新增或更新公開頁面時同步 `sitemap.xml` 與 `llms.txt`。
