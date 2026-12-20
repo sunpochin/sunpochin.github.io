@@ -636,14 +636,15 @@ life/
 ### 24.1 問題背景
 在為 `/dance/blog/lyrics/pa-que-venga-el-ire.html` 導入快速導讀表與 `FAQPage` 問答結構時，盤點全站發現：
 1. `/dance/blog/` 雖然每篇皆有 `Article` JSON-LD，但缺少 `BreadcrumbList`、`keywords`、`isAccessibleForFree` 以及由 `## 常見問題` 自動萃取的 `FAQPage` 結構化資料；且 `build-blog.py` 的 Markdown 連結正則會被含括號的網址（如 Wikipedia 的 `Ori_(Yoruba)`）截斷。
-2. 主入口頁（`index.html`、`dance/index.html`、`dance/playlist.html`、`family-health-note/index.html`、`care-translate/index.html`）缺少 `canonical` 與 Schema.org 實體描述（`Person`、`WebSite`、`CollectionPage`、`SoftwareApplication`）；而 `work/index.html` 因刻意維持 `noindex, nofollow`，應排除在索引強化範圍外。
+2. 主入口頁（`index.html`、`dance/index.html`、`dance/playlist.html`、`family-health-note/index.html`、`care-translate/index.html`）缺少 `canonical` 與 Schema.org 實體描述，且 `work/index.html` 遺留了與 `sitemap.xml`／`llms.txt` 相衝突的 `noindex, nofollow`。
 
 ### 24.2 設計決策
 1. **生成器層級統一強化（`scripts/build-blog.py`）**：
    - 採用 `@graph` 統一輸出 `Article`（含 `keywords`、`isAccessibleForFree`）、`BreadcrumbList` 與自動從 `## 常見問題` 擷取的 `FAQPage` JSON-LD，避免手動複製 61 份 HTML 或為短篇樂評硬塞樣板字。
    - 修正 Markdown 連結正則支援單層成對括號，確保百科條目外鏈不破版。
-2. **核心入口頁補齊實體 Schema 與 Canonical**：
-   - 於 5 個公開可索引入口頁補齊 `<link rel="canonical">` 與對應的 JSON-LD 實體，並同步更新 `llms.txt` 記載的部落格總篇數（61 篇，含 12 篇歌詞翻譯），維持 `/work/` 之 `noindex, nofollow` 隔離策略不變。
+2. **核心入口頁（含 `/work/`）補齊實體 Schema 與 Canonical**：
+   - 依使用者裁示將「全站公開頁面（含 `/work/`）一律允許搜尋與 AI 索引」寫入 `AGENTS.md` 第 8 節憲法，移除 `work/index.html` 的 `noindex, nofollow` 並補上 `ProfilePage` + `BreadcrumbList` JSON-LD。
+   - 於其餘 5 個公開入口頁補齊 `<link rel="canonical">` 與對應的 JSON-LD 實體，並同步更新 `llms.txt` 記載的部落格總篇數（61 篇，含 12 篇歌詞翻譯）。
 
 ### 24.3 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |
