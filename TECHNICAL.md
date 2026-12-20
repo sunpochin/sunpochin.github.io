@@ -628,3 +628,24 @@ life/
 | **僅建立列表頁、點擊文章仍跳轉回 GitBook** | 無法達成「站內獨立維護、不再依賴外部平台」的目標，且外連至 GitBook 會分散主網域 SEO 權重並喪失全站一致的閱讀體驗與 Lite YouTube 效能優化。 |
 | **使用前端 JS 動態 `fetch()` 讀取 `.md` 即時渲染（SPA）** | 搜尋引擎與 AI 爬蟲難以穩定索引 60 篇文章正文，且單篇無法各自擁有獨立的 `<title>`、Open Graph 預覽圖與 `Article` JSON-LD 結構化資料。 |
 | **建立 `_config.yml` 僅 `exclude: [dance/blog/posts]` 或改寫原始 `.md` 語法** | 全站原本就不需要 Jekyll；保留 Jekyll 只會浪費建置時間，未來任何文件或新文章若含 `{{` / `{%` 仍可能再度觸發 Liquid 爆錯。直接加入 `.nojekyll` 才是純靜態站點最乾淨的標準作法。 |
+
+---
+
+## 24. 全站 SEO 與 AIEO（AI 搜尋引擎優化）結構化升級
+
+### 24.1 問題背景
+在為 `/dance/blog/lyrics/pa-que-venga-el-ire.html` 導入快速導讀表與 `FAQPage` 問答結構時，盤點全站發現：
+1. `/dance/blog/` 雖然每篇皆有 `Article` JSON-LD，但缺少 `BreadcrumbList`、`keywords`、`isAccessibleForFree` 以及由 `## 常見問題` 自動萃取的 `FAQPage` 結構化資料；且 `build-blog.py` 的 Markdown 連結正則會被含括號的網址（如 Wikipedia 的 `Ori_(Yoruba)`）截斷。
+2. 主入口頁（`index.html`、`dance/index.html`、`dance/playlist.html`、`family-health-note/index.html`、`care-translate/index.html`）缺少 `canonical` 與 Schema.org 實體描述（`Person`、`WebSite`、`CollectionPage`、`SoftwareApplication`）；而 `work/index.html` 因刻意維持 `noindex, nofollow`，應排除在索引強化範圍外。
+
+### 24.2 設計決策
+1. **生成器層級統一強化（`scripts/build-blog.py`）**：
+   - 採用 `@graph` 統一輸出 `Article`（含 `keywords`、`isAccessibleForFree`）、`BreadcrumbList` 與自動從 `## 常見問題` 擷取的 `FAQPage` JSON-LD，避免手動複製 61 份 HTML 或為短篇樂評硬塞樣板字。
+   - 修正 Markdown 連結正則支援單層成對括號，確保百科條目外鏈不破版。
+2. **核心入口頁補齊實體 Schema 與 Canonical**：
+   - 於 5 個公開可索引入口頁補齊 `<link rel="canonical">` 與對應的 JSON-LD 實體，並同步更新 `llms.txt` 記載的部落格總篇數（61 篇，含 12 篇歌詞翻譯），維持 `/work/` 之 `noindex, nofollow` 隔離策略不變。
+
+### 24.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **批次為所有 60 篇舊文章強行補寫「導讀表＋FAQ」正文** | 短篇樂評或單段訪談摘要本就精簡，硬塞重複樣板反而稀釋原創內容價值且增加維護負擔；由生成器統一補強結構化 Schema 才是零維護成本的正解。 |
