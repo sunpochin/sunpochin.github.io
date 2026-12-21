@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  全站 Sitemap Index（總站點地圖索引）
+  為何拆分 sitemap-main.xml 與 sitemap-flamenco.xml：
+  全站突破 700 頁（含 616 篇 Flamenco 歷史典藏），拆分主站與典藏子地圖可讓 scripts/build-blog.py
+  與 scripts/build-flamenco.py 各自獨立維護 lastmod，並讓 Search Console 清楚追蹤各分區收錄率。
+-->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://sunpochin.github.io/sitemap-main.xml</loc>
+    <lastmod>2026-12-21</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://sunpochin.github.io/sitemap-flamenco.xml</loc>
+    <lastmod>2026-12-21</lastmod>
+  </sitemap>
+</sitemapindex>

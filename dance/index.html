@@ -21,7 +21,7 @@
   <meta property="og:title" content="SunPoChin | 雙人舞與生活筆記 (Life & Leisure)">
   <meta property="og:description" content="SunPoChin 的生活與娛樂筆記入口。包含現場播歌 (Pachinko)、雙人舞知識分享、Salsa, BrZouk, Bachata 舞班課程、Podcast 全文翻譯、Spotify 歌單與歌詞翻譯部落格。">
   <link rel="canonical" href="https://sunpochin.github.io/dance/">
-  <!-- SEO／AIEO 結構化資料：雙人舞與拉丁音樂門牌總覽與麵包屑 -->
+  <!-- SEO／AIEO 結構化資料：雙人舞門牌總覽並於入口頁保留完整 #person 實體 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +31,37 @@
         "name": "SunPoChin 雙人舞與生活筆記",
         "url": "https://sunpochin.github.io/dance/",
         "inLanguage": "zh-TW",
-        "author": { "@type": "Person", "name": "孫柏青 SunPoChin (Pachinko)", "url": "https://sunpochin.github.io/" }
+        "author": { "@id": "https://sunpochin.github.io/#person" },
+        "publisher": { "@id": "https://sunpochin.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sunpochin.github.io/#person",
+        "name": "孫柏青 SunPoChin (Pachinko)",
+        "alternateName": ["Pachinko", "SunPoChin", "孫柏青"],
+        "url": "https://sunpochin.github.io/",
+        "image": "https://sunpochin.github.io/assets/images/sunpochin-outdoor.jpg",
+        "jobTitle": "Senior Frontend Engineer & Music Culture Researcher",
+        "sameAs": [
+          "https://github.com/sunpochin",
+          "https://www.linkedin.com/in/sunpochin/",
+          "https://open.spotify.com/user/sunpochin",
+          "https://flamenco-pachinko.blogspot.com/",
+          "https://sunpochin.hashnode.dev/"
+        ],
+        "knowsAbout": [
+          "Frontend Architecture",
+          "TypeScript",
+          "React",
+          "Automated Testing",
+          "Caregiving Web Apps",
+          "Flamenco",
+          "Salsa Musicality",
+          "Bachata",
+          "Brazilian Zouk",
+          "Fado",
+          "Sevdah"
+        ]
       },
       {
         "@type": "BreadcrumbList",

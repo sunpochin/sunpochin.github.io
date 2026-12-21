@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+from person_entity import person_compact
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
 
@@ -106,6 +108,9 @@ def build_jsonld_html(title: str, description: str, page_url: str, series_label:
         "description": description,
         "url": page_url,
         "inLanguage": ["zh-TW", "en"],
+        # 透過全站統一 #person @id 標註字彙表整理者與發布者
+        "creator": person_compact(),
+        "publisher": person_compact(),
         "hasDefinedTerm": defined_terms,
     }
     return (

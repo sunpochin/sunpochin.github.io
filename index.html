@@ -26,26 +26,47 @@
   <meta property="og:description" content="專注於真實家庭照護的前端工程師。旗艦作品：家健錄 JiaJian Log — 為家人與印尼看護打造的雙語健康紀錄工具。">
   <meta property="og:image" content="https://sunpochin.github.io/assets/images/sunpochin-outdoor.jpg">
   <link rel="canonical" href="https://sunpochin.github.io/">
-  <!-- SEO／AIEO 結構化資料：明確定義個人主體與全站入口，利於搜尋引擎與 AI 摘要判讀 -->
+  <!-- SEO／AIEO 結構化資料：全站統一 Personal Entity Graph（#person + sameAs + knowsAbout） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://sunpochin.github.io/#website",
         "name": "孫柏青 SunPoChin (Pachinko)",
         "url": "https://sunpochin.github.io/",
-        "inLanguage": "zh-TW"
+        "inLanguage": "zh-TW",
+        "publisher": { "@id": "https://sunpochin.github.io/#person" }
       },
       {
         "@type": "Person",
+        "@id": "https://sunpochin.github.io/#person",
         "name": "孫柏青 SunPoChin (Pachinko)",
-        "alternateName": ["SunPoChin", "Pachinko"],
+        "alternateName": ["Pachinko", "SunPoChin", "孫柏青"],
         "url": "https://sunpochin.github.io/",
         "image": "https://sunpochin.github.io/assets/images/sunpochin-outdoor.jpg",
-        "jobTitle": "Frontend Engineer & Caregiving Product Developer",
-        "knowsAbout": ["Frontend Engineering", "React", "TypeScript", "Caregiving Tech", "Salsa", "Bachata", "Brazilian Zouk"],
-        "sameAs": ["https://github.com/sunpochin"]
+        "jobTitle": "Senior Frontend Engineer & Music Culture Researcher",
+        "sameAs": [
+          "https://github.com/sunpochin",
+          "https://www.linkedin.com/in/sunpochin/",
+          "https://open.spotify.com/user/sunpochin",
+          "https://flamenco-pachinko.blogspot.com/",
+          "https://sunpochin.hashnode.dev/"
+        ],
+        "knowsAbout": [
+          "Frontend Architecture",
+          "TypeScript",
+          "React",
+          "Automated Testing",
+          "Caregiving Web Apps",
+          "Flamenco",
+          "Salsa Musicality",
+          "Bachata",
+          "Brazilian Zouk",
+          "Fado",
+          "Sevdah"
+        ]
       }
     ]
   }
