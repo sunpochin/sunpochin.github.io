@@ -18,10 +18,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from person_entity import SITE_BASE, person_compact
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BLOG_ROOT = REPO_ROOT / "dance" / "blog"
 POSTS_ROOT = BLOG_ROOT / "posts"
-SITE_BASE = "https://sunpochin.github.io"
 
 GROUP_LABELS = {
     "lyrics": "✍️ 歌詞翻譯",
@@ -478,15 +479,9 @@ def render_article_page(post: Post, prev_post: Post | None, next_post: Post | No
         "datePublished": post.date_iso,
         "dateModified": post.updated_iso,
         "articleSection": post.series_label,
-        "author": {
-            "@type": "Person",
-            "name": "孫柏青 SunPoChin (Pachinko)",
-            "url": f"{SITE_BASE}/",
-        },
-        "publisher": {
-            "@type": "Person",
-            "name": "孫柏青 SunPoChin (Pachinko)",
-        },
+        # 透過全站統一 #person @id 串聯個人知識圖譜
+        "author": person_compact(),
+        "publisher": person_compact(),
     }
     if post.cover:
         article_ld["image"] = post.cover
@@ -762,11 +757,8 @@ def render_index_page(posts: list[Post]) -> str:
                 "description": f"孫柏青 Pachinko 的站內雙人舞與拉丁音樂部落格，完整收錄 {len(posts)} 篇經典舞曲繁中歌詞翻譯、Behind the Shine / ZoukNerds / Salsa Language 國外 Podcast 全文翻譯，以及拉丁藝人新發行樂評。",
                 "url": f"{SITE_BASE}/dance/blog/",
                 "inLanguage": "zh-TW",
-                "author": {
-                    "@type": "Person",
-                    "name": "孫柏青 SunPoChin (Pachinko)",
-                    "url": f"{SITE_BASE}/",
-                },
+                "author": person_compact(),
+                "publisher": person_compact(),
                 "blogPost": blog_posts_ld,
             },
             {

@@ -18,11 +18,12 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from person_entity import PERSON_NAME, SITE_BASE, person_compact, person_full, person_ref
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FLAMENCO_ROOT = REPO_ROOT / "flamenco"
 DATA_PATH = FLAMENCO_ROOT / "data" / "posts.json"
 POSTS_OUT_DIR = FLAMENCO_ROOT / "posts"
-SITE_BASE = "https://sunpochin.github.io"
 
 CAT_LABELS = {
     "flamenco": "💃 Flamenco 佛拉明哥",
@@ -99,21 +100,33 @@ def build_post_page(post: dict, prev_post: dict | None, next_post: dict | None) 
         else "<div></div>"
     )
 
+    # 採用 @graph 結合 BlogPosting 與 BreadcrumbList，並透過共用 #person @id 串聯全站作者權威
     ld_json = json.dumps(
         {
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": post["title"],
-            "datePublished": post["published"],
-            "dateModified": post["updated"],
-            "url": canonical,
-            "inLanguage": "zh-TW",
-            "articleSection": cat_label,
-            "author": {
-                "@type": "Person",
-                "name": "孫柏青 SunPoChin (Pachinko)",
-                "url": f"{SITE_BASE}/",
-            },
+            "@graph": [
+                {
+                    "@type": "BlogPosting",
+                    "headline": post["title"],
+                    "datePublished": post["published"],
+                    "dateModified": post["updated"],
+                    "url": canonical,
+                    "inLanguage": "zh-TW",
+                    "isAccessibleForFree": True,
+                    "articleSection": cat_label,
+                    "author": person_compact(),
+                    "publisher": person_compact(),
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{SITE_BASE}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{SITE_BASE}/dance/"},
+                        {"@type": "ListItem", "position": 3, "name": "Flamenco 佛拉明哥典藏", "item": f"{SITE_BASE}/flamenco/"},
+                        {"@type": "ListItem", "position": 4, "name": post["title"], "item": canonical},
+                    ],
+                },
+            ],
         },
         ensure_ascii=False,
     )
@@ -249,19 +262,30 @@ def build_index_page(posts: list[dict]) -> str:
             f"{excerpt_html}{tags_block}</a>"
         )
 
+    # 主入口頁（/flamenco/）於 @graph 內保留完整 Person 實體（含 sameAs 與 knowsAbout）供知識圖譜聚合
     ld_json = json.dumps(
         {
             "@context": "https://schema.org",
-            "@type": "Blog",
-            "name": "Flamenco 佛拉明哥與舊部落格典藏 | SunPoChin",
-            "description": f"完整備份自 flamenco-pachinko.blogspot.com（2005–2024），收錄 {len(posts)} 篇佛拉明哥曲式、歌詞翻譯、吉他與吟唱賞析、世界音樂及生活隨筆。",
-            "url": f"{SITE_BASE}/flamenco/",
-            "inLanguage": "zh-TW",
-            "author": {
-                "@type": "Person",
-                "name": "孫柏青 SunPoChin (Pachinko)",
-                "url": f"{SITE_BASE}/",
-            },
+            "@graph": [
+                {
+                    "@type": "Blog",
+                    "name": "Flamenco 佛拉明哥與舊部落格典藏 | SunPoChin",
+                    "description": f"完整備份自 flamenco-pachinko.blogspot.com（2005–2024），收錄 {len(posts)} 篇佛拉明哥曲式、歌詞翻譯、吉他與吟唱賞析、世界音樂及生活隨筆。",
+                    "url": f"{SITE_BASE}/flamenco/",
+                    "inLanguage": "zh-TW",
+                    "author": person_ref(),
+                    "publisher": person_ref(),
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{SITE_BASE}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{SITE_BASE}/dance/"},
+                        {"@type": "ListItem", "position": 3, "name": "Flamenco 佛拉明哥典藏", "item": f"{SITE_BASE}/flamenco/"},
+                    ],
+                },
+                person_full(),
+            ],
         },
         ensure_ascii=False,
     )
@@ -452,12 +476,8 @@ def build_archive_page(posts: list[dict]) -> str:
                     "url": canonical,
                     "inLanguage": "zh-TW",
                     "isPartOf": {"@type": "Blog", "url": f"{SITE_BASE}/flamenco/"},
-                    "author": {
-                        "@type": "Person",
-                        "@id": f"{SITE_BASE}/#person",
-                        "name": "孫柏青 SunPoChin (Pachinko)",
-                        "url": f"{SITE_BASE}/",
-                    },
+                    "author": person_compact(),
+                    "publisher": person_compact(),
                 },
                 {
                     "@type": "BreadcrumbList",
