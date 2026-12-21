@@ -1,0 +1,266 @@
+/*
+  檔案用途：Flamenco 佛拉明哥與舊部落格典藏分區樣式表
+  所在層：sunpochin.github.io/flamenco/styles.css
+  設計決策說明：
+  1. 繼承 ../dance/blog/styles.css 與 ../dance/knowledge/styles.css 的 Clean Editorial Slate 系統，
+     確保與全站排版、響應式斷點及 Lite YouTube Embed 完全一致。
+  2. 以 Flamenco 深紅／赤陶色（#b91c1c）作為分區視覺辨識色，並補充 616 篇規模所需的分頁導覽與年份篩選元件。
+*/
+
+@import "../dance/blog/styles.css";
+
+:root {
+  --flamenco-accent: #b91c1c;
+  --flamenco-accent-hover: #991b1b;
+  --flamenco-light: rgba(185, 28, 28, 0.08);
+  --flamenco-border: rgba(185, 28, 28, 0.25);
+}
+
+.flamenco-badge {
+  background: var(--flamenco-light);
+  color: var(--flamenco-accent);
+  border: 1px solid var(--flamenco-border);
+}
+
+.blog-pill.is-active {
+  background: var(--flamenco-accent);
+  border-color: var(--flamenco-accent);
+  color: #ffffff;
+}
+
+.blog-pill:hover {
+  border-color: var(--flamenco-border);
+  background: var(--flamenco-light);
+}
+
+.flamenco-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.flamenco-controls-row .blog-search-wrap {
+  flex: 1 1 240px;
+}
+
+.flamenco-select {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.flamenco-select:focus {
+  outline: 2px solid var(--flamenco-border);
+  border-color: var(--flamenco-accent);
+}
+
+/* 616 篇典藏卡片列表：單欄或雙欄自適應 */
+.flamenco-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.flamenco-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.flamenco-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--flamenco-border);
+  box-shadow: var(--shadow-card);
+}
+
+.flamenco-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.flamenco-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--flamenco-light);
+  color: var(--flamenco-accent);
+}
+
+.flamenco-cat-badge[data-cat="world"] {
+  background: rgba(14, 116, 144, 0.08);
+  color: #0e7490;
+}
+
+.flamenco-cat-badge[data-cat="latin"] {
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+}
+
+.flamenco-cat-badge[data-cat="life"] {
+  background: rgba(71, 85, 105, 0.1);
+  color: #475569;
+}
+
+.flamenco-yt-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.flamenco-card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.flamenco-card-excerpt {
+  margin: 0;
+  font-size: 0.9125rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.flamenco-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.flamenco-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 0.12rem 0.5rem;
+  border-radius: 6px;
+}
+
+/* 分頁控制列 */
+.flamenco-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1rem 0;
+}
+
+.flamenco-page-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.flamenco-page-btn:hover:not(:disabled) {
+  border-color: var(--flamenco-border);
+  background: var(--flamenco-light);
+}
+
+.flamenco-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.flamenco-page-info {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 單篇文章頁面內文圖片與原始部落格封存提示 */
+.flamenco-article-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: 0.75rem 0;
+}
+
+.flamenco-article-body {
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+
+.flamenco-video-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.flamenco-video-stack .video-wrapper {
+  margin: 0;
+}
+
+.flamenco-origin-box {
+  margin-top: 1.75rem;
+  padding: 0.9rem 1.15rem;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.flamenco-origin-box a {
+  color: var(--flamenco-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.flamenco-origin-box a:hover {
+  text-decoration: underline;
+}
+
+.archive-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+mark {
+  background: rgba(250, 204, 21, 0.35);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
