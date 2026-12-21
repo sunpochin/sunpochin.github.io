@@ -43,457 +43,423 @@ order: 62
 
 ## 歌詞逐句翻譯與宗教註解
 
-### 第一段：Yemayá，海洋的母親
+### 🌊 [Intro] 前奏：Yemayá，海洋的母親
 
-Yemayá hace suyo\
-Yemayá 將一切納入自己的庇護。
+Yemayá asesú, asesú Yemayá 🌊
 
-Hace suyo Yemayá\
-Yemayá 將一切收歸自己守護。
+> 耶馬亞（Yemayá）的阿賽蘇化身啊，阿賽蘇・耶馬亞。
 
-Yemayá hace suyo\
-Yemayá 將一切納入自己的庇護。
+Yemayá asesú, es la reina del mundo
 
-Es la dueña del mundo\
-她是世界的主宰。
+> 耶馬亞・阿賽蘇，她是世界的女王。
 
-Hace suyo Yemayá\
-Yemayá 將一切收歸自己的庇護。
+Asesú Yemayá, es la dueña del mar
 
-Es la dueña del mar\
-她是海洋的主宰。
+> 阿賽蘇・耶馬亞，她是大海的主人。
 
-Yemayá bolodo\
-Yemayá Olódò（水域／河流之主，可能為其稱號變體）¹。
+Yemayá olodo, olodo Yemayá
 
-Bolodo Yemayá\
-Olódò，Yemayá。
+> 耶馬亞・歐洛多（Olódò，水域／河流之主），歐洛多・耶馬亞。
 
-Bendición mamá\
-媽媽，請賜予我祝福。
+Bendición mamá
 
-Para vivir feliz\
-讓我能夠幸福地生活。
+> 媽媽，請賜予我祝福。
 
-### 第二段：向眾神靈祈求
+---
 
-Hacen falta muchas cosas\
-要過上幸福的生活，需要很多條件。
+### 🙏 [Verse 1] 主歌一：向眾神靈祈求
 
-Si quieres que sean hermosas\
-如果你希望這些事情都能美好如願，
+Para vivir feliz, hacen falta muchas cosas ✨
 
-Solo tienes que pedir con fe\
-你只需要懷著信念，虔誠地祈求。
+> 要過上幸福的生活，需要許多條件。
 
-Que Olokí a ti\
-願 Olokun（深海之神，音譯作 Olokí）對你²，
+Si quieres que sean hermosas, solo tienes que pedir con fe
 
-Te mantenga bendecido\
-持續賜予祝福，讓你一直受到庇護。
+> 如果你想讓這一切變得美好，你只需要懷著信心虔誠祈求。
 
-Que Eleguá te abra el camino\
-願 Eleguá 為你開啟前方的道路。
+Que Olokun a ti te mantenga bendecido
 
-Y Changó te de su ashé\
-願 Changó 賜予你祂的神聖力量（ashé）³。
+> 願深海之神歐洛昆（Olokun）讓你常保蒙福、受到庇護。
 
-Que Obatalá ponga firme tu cabeza\
-願 Obatalá 穩固你的「頭」（Orí：心智、判斷力與內在命運）⁴。
+Que Eleguá te abra el camino y Changó te dé su aché
 
-Que Oshun te dé la riqueza\
-願 Oshun 賜予你財富。
+> 願艾雷瓜（Eleguá）為你打開道路，願**搶購**賜予你祂的神聖靈力（aché）。
 
-Y Yemayá la confianza\
-願 Yemayá 賜予你信心與安全感。
+Que Obatalá ponga firme tu cabeza 👑
 
-Y que tu Ocún\
-也願你的 Okún（海洋之力），
+> 願**歐巴打蠟**穩固你的「頭」（Orí：心智、判斷力與個人命運根基）。
 
-Mantenga la tierra mansa\
-讓大地保持平靜與安寧。
+Que Oshún te dé la riqueza y Yemayá la confianza
 
-Que Oshosi a punta de lanza\
-願 Oshosi 揮舞長矛，
+> 願歐純（Oshún）賜予你財富，願耶馬亞賜予你信心與安定。
 
-Te aparte del alayé\
-替你驅離小人、惡意與紛爭（原詞疑為 arayé）⁵。
+Y que tu Ogún mantenga la tierra mansa ⚔️
 
-Pídele a Orula\
-向 Orula（智慧與占卜之神）祈求吧⁶。
+> 願你的歐貢（Ogún）揮刀闢路，讓這片土地保持平靜與安寧。
 
-Que te vuelva un hombre serio\
-願祂讓你成為一個穩重、正直的人。
+Y Ochosi a punta de lanza te aparte del arayé
 
-Y Oyá desde el cementerio\
-願 Oyá 從墓園之中，
+> 願歐喬西（Ochosi）以長矛的鋒芒，替你隔絕所有小人、惡意與紛爭（arayé）。
 
-Ponga el viento a tu favor\
-讓風向轉而對你有利。
+Pídele a Orula que te vuelva un hombre serio 🕊️
 
-Salazaró\
-San Lázaro（聖拉撒路／Babalú-Ayé）啊！⁷
+> 向歐魯拉（Orula）祈求，讓你成為一個穩重、正直的人。
 
-El viejito milagroso\
-那位創造奇蹟的老爺爺。
+Y Oyá desde el cementerio ponga el viento a tu favor
 
-Te llene el alma de gozo\
-願祂讓你的靈魂充滿喜悅。
+> 願歐雅（Oyá）從墓園吹起順風，讓風勢站在你這一邊。
 
-Y te guarde en su rincón\
-並將你庇護在祂的角落／El Rincón 聖地庇蔭之下⁷。
+San Lázaro, el viejito milagroso
 
-### 第三段：珍惜神靈給予的祝福
+> 聖拉撒路（San Lázaro／Babalú-Ayé），那位創造奇蹟的老人家，
 
-Si los Orichás te dan, te dan\
-如果眾神靈要賜予你恩惠，祂們就會賜予你。
+Te llene el alma de gozo y te guarde en su rincón
 
-Es necesario que entiendas\
-但你必須明白一件事，
+> 願祂讓你的靈魂充滿喜悅，並將你庇護在祂的角落／El Rincón 聖地庇蔭之下。
 
-Que si los quieres tener\
-如果你希望一直得到祂們的眷顧，
+Que si los Orishas te van a dar, es necesario que entiendas 🙏
 
-Es para que lo atiendas\
-你就必須好好照料、敬奉這份恩典。
+> 如果歐里沙（Orishas）眾神要賜予你恩惠，你必須明白一件事，
 
-Porque si no\
-因為如果你不（這樣做的話），
+Que si los quieres tener, es para que los atiendas
 
-Le das valor a tu prenda\
-不珍惜、不敬奉你的 prenda（祭器／護身聖物）⁸，
+> 如果你想擁有祂們的眷顧，你就必須好好供奉與照料祂們。
 
-Te suspenden el iré\
-祂們就可能收回賜予你的福氣（iré）。
+Porque si no le das valor a tu prenda
 
-Y te quitan la merienda\
-甚至連你的點心（日常福分與供養）都不留給你！
+> 因為如果你不重視你的聖器／祭壇（prenda），
 
-Ahí na' má'\
-就這樣，沒別的了！
+Te suspenden el iré y te quitan la merienda
 
-### 第四段：每天向 Orula 祈求
+> 祂們就會收回賜予你的好運（iré），連你的日常福分與生計（merienda）都一併奪走。
 
-Por eso pídele a Orula todos los días\
-所以，每天都要向 Orula 祈求。
+---
 
-Salud, amor, dinero muchacho\
-健康、愛情、金錢啊，朋友！
+### ✨ [Spoken Break] 口白過門
 
-Pa' que venga el ashé\
-願神聖的力量降臨。
+¡Ahí na' má'! 🔥
 
-Pa' que venga el iré\
-願福氣與平安到來。
+> 就這樣，沒別的了！
 
-Y ahora pídele, pídele\
-現在就祈求吧，祈求吧！
+Por eso pídele a Orula todos los días
 
-Pídele a Orula\
-向 Orula 祈求。
+> 所以每天都要向歐魯拉祈求，
 
-Pa' que venga el iré\
-願福氣降臨。
+Salud, amor, dinero, muchacho
 
-Que Orula no te abandona\
-因為 Orula 不會拋棄你。
+> 健康、愛情、金錢啊，兄弟們！
 
-Pídele, pídele, pídele, pídele\
-祈求吧、祈求吧、祈求吧、繼續祈求！
+Pa' que venga el aché, pa' que venga el iré
 
-Que venga el ashé\
-願神聖的力量降臨。
+> 好讓神聖靈力（aché）降臨，好讓福氣（iré）到來。
 
-Pídele a Orula\
-向 Orula 祈求。
+Y ahora pídele, ¡pídele!
 
-Pa' que venga el iré\
-願福氣降臨。
+> 現在就向祂祈求，祈求吧！
 
-Para que tú siempre tengire\
-願你永遠都能擁有福氣（tengire 為 tengas iré 縮合詞）⁹。
+---
 
-Lo que tiene' que pedir con fe\
-你應該懷著信念，祈求你真正需要的東西。
+### 🙌 [Coro 1] 副歌一：向 Orula 祈求好運
 
-Que se vaya to' lo malo\
-願所有不好的事情都離去。
+**Coro:** Pídele a Orula pa' que venga el iré 🙌
 
-Que se aleje el alayé\
-願所有小人、惡意與紛爭（arayé）都遠離你⁵。
+> **合音：** 向歐魯拉祈求吧，好讓好運（iré）降臨！
 
-Pídele a Orula\
-向 Orula 祈求。
+**Voz:** Que Orula no te abandona, pídele, pídele, pídele, pídele, que venga el aché
 
-Pa' que venga el iré\
-願福氣降臨。
+> **主唱：** 因為歐魯拉不會拋棄你的，求祂、求祂、再求祂，好讓靈力降臨。
 
-Pídele cosas buenas\
-祈求美好的事物。
+**Coro:** Pídele a Orula pa' que venga el iré
 
-Que lo malo se te vire al revés\
-願所有壞事都反轉，不再傷害你。
+> **合音：** 向歐魯拉祈求吧，好讓好運降臨！
 
-Pídele a Orula\
-向 Orula 祈求。
+**Voz:** ¿Cómo? Para que tú siempre tengas iré (tengire), lo que tienes que pedir con fe
 
-Pa' que venga el iré\
-願福氣降臨。
+> **主唱：** 怎麼說？為了讓你永遠擁有好運，你必須懷著信心虔誠祈求，
 
-Ahí na' má'\
-就這樣，沒別的了！
+**Voz:** Que se vaya to' lo malo, que se aleje el arayé
 
-Pídele a Orula\
-向 Orula 祈求。
+> **主唱：** 讓所有不好的事情離去，讓所有小人與厄運（arayé）遠離你。
 
-Pa' que venga el iré\
-願福氣降臨。
+**Coro:** Pídele a Orula pa' que venga el iré
 
-### 第五段：Lucumí 儀式吟唱（打散的 Moyugba 與 Odu Ifá）
+> **合音：** 向歐魯拉祈求吧，好讓好運降臨！
 
-*以下保留歌詞原唱順序與網傳寫法，並在譯文中補上還原詞與推測說明¹⁰。*
+**Voz:** Pídele cosas buenas, que lo malo se te vire al revés
 
-Escucha\
-聽好了！
+> **主唱：** 向祂祈求美好的事物，讓所有壞事為你徹底反轉。
 
-Orú, mo ba o siní\
-（原文轉錄失真，推測含 Orun／Oru「靈界／儀式組曲」與 mo ibà「我致敬」詞根，無法可靠逐字還原）¹¹。
+**Coro:** Pídele a Orula pa' que venga el iré
 
-Ka wó laché yenguelá\
-（前段近似向 Changó 或王者致敬的喊聲 Kàwò l'àṣẹ「王者帶著力量」；後段待考）¹¹。
+> **合音：** 向歐魯拉祈求吧，好讓好運降臨！
 
-Te ka to te wa ngó ni\
-（原文轉錄失真，無法可靠逐字還原）¹¹。
+**Voz:** ¡Ahí na' má'!
 
-Pá ba la wa ti pa pún\
-（原文轉錄失真，疑為 Babalawo 等禱詞音變，無法可靠逐字還原）¹¹。
+> **主唱：** 就是這樣！
 
-Shé wu lé te wu lé o pa mi ya\
-（前段發音接近椰子占卜核心卦象 Oshe Bile／Ose Irete；後半待考）¹²。
+**Coro:** Pídele a Orula pa' que venga el iré
 
-Pa' que tú vea que e' verdá\
-讓你看看，這一切都是真的！
+> **合音：** 向歐魯拉祈求吧，好讓好運降臨！
 
-Omi tuto, ana tuto\
-清涼之水，暢通的道路（Omi tútù, onà tútù）¹³。
+**Voz:** ¡Escucha!
 
-Tuto elé, tuto la roye\
-家宅安寧，Eleguá 的化身 Laroye 也安寧（Tútù ilé, tútù Laroye）¹³。
+> **主唱：** 聽好了！
 
-Tuto la ropa, tuto la wico pa bí\
-（前半轉錄誤差大，標準祈禱通常接 owó／omó 金錢與子嗣；後半音近經典祝詞 Arikú Babagwa「遠離死亡、長壽安康」）¹³。
+---
 
-Pa' to' lo je' que un ta ya aquí\
-獻給所有此刻在場的人（加勒比西語口語省音）¹⁴。
+### 🥁 [Moyugba / Rap Verse] 第五段：打散的 Moyugba 祈禱文與 Odù Ifá 命卦
 
-Mira, ashé baba, ashé yeyé\
-看吧！願父親／男性長輩與母親／女性長輩賜予祝福與力量（Ashé Bàbá, ashé Yèyé）¹⁴。
+Odu mofá, osun ifá, aché, ilé la te ka 📿
 
-Ashémí olúo, e'pa churé\
-願我的高階祭司師父 Olúwo 賜予祝福（後半推測為領路導師 Olúwo Siguayu 或祈福詞）¹⁵。
+> 祈求奧杜（Odù）與伊法（Ifá）的啟示與靈力，護持這座聖殿與祭壇。
 
-Ashémí oyú ponakán, mo tu rayekún\
-願我的第一副教父／副教母 Oyugbona kan 賜予祝福；並唸出推測為 Otura Yekú（Otura Yekun）的命卦¹⁵ ¹⁶。
+Tote wa, oni babalawo, odí fa fun
 
-Ashémí yalocha, ewí yimí\
-願我的女性 Ocha 祭司 Iyalocha 賜予祝福（後半推測涉及 ewé 聖草或個人聖名，待考）¹⁵。
+> 向伊法體系與巴布拉沃（Babalawo）祭司致敬的祈禱句。
 
-Ashémí afe tepí\
-願我的 Ifá 女性神職助理 Apetebí 賜予祝福¹⁵。
+Chewele chewele pa' mí, pa' que tú veas que e' verdá
 
-Ashé pa' to' usté' que e'tan aquí\
-願所有在場的你們每一個人都得到祝福與力量！¹⁴
+> 祝我平安順遂，讓你看看這一切都是真的！（前段發音近似椰子占卜卦象 Oshe Bile）
 
-Ashémí babaré, awo runmi la o sa kule ya\
-願我的靈性父親／師長 Babaré 賜予祝福；敬稟 Orúnmila 祭司與命卦 Osá Kuleyá（Osá Ogunda）¹⁵ ¹⁶。
+Omi tuto, ana tuto, tuto ilé, tuto laroye 💧
 
-Iyó emí o mo pa Yemayá\
-（近似宣告信仰歸屬 Emí omó Yemayá）「我是 Yemayá 之子」（pa 疑為連音或西語「獻給」）¹⁴。
+> 清涼之水，暢通的道路，家宅（ilé）安寧，願艾雷瓜的化身 Laroye 也安寧。
 
-Awo runmi la okunda bete\
-敬稟 Orúnmila 祭司與命卦 Ogunda Bede／Biode（Ogunda Ogbe，少數可能指 Ogunda Keté）¹⁶。
+Tuto la ropa, tuto la owo ko fa fí, pa' todos los que están aquí
 
-### 第六段：教父啊，幫我除掉厄運！
+> 衣物潔淨、財富平安，祝福所有此刻在場的人。
 
-Wachutú, wachutité\
-Wachutú, wachutité！（節奏性襯詞）¹⁷
+Mira, aché babá, aché yeyé
 
-¿Cómo?\
-怎麼了？
+> 看吧！願父親（男性長輩／神靈）與母親（女性長輩／神靈）賜予靈力。
 
-Padrino quítame esta sal de encima\
-教父啊，幫我把身上的「鹽」（衰氣與霉運）除掉吧！¹⁸
+Aché mi olúo, ifá churé, aché mi oyubona kan
 
-Que yo lo que quiero es el iré\
-因為我真正想要的，就是福氣與平安（iré）！
+> 願我的高階祭司師父（Olúo）、伊法的庇佑，以及我的第一副教父／副教母（Oyugbona kan）賜予靈力。
 
-No, no, no\
-不、不、不！
+Otura Yekún, aché mi iyalocha, ewé iyé
 
-Wachutú, wachutité\
-Wachutú, wachutité！
+> 敬稟命卦 Otura Yekun（第 198 卦），願我的女性祭司（Iyalocha）與神聖草藥（ewé）賜予靈力。
 
-Mano arriba\
-舉起雙手！
+Aché mi apeteví, aché pa' todos ustedes que están aquí
 
-Díselo\
-告訴他吧！
+> 願我的 Ifá 女性神職助理（Apetebí）賜予靈力，願所有在場的你們都得到祝福！
 
-Padrino quítame esta sal de encima\
-教父啊，幫我把身上的霉運除掉吧！
+Aché mi babaré, awó Orúnmila, Osá Kuleyá
 
-Que yo lo que quiero es el iré\
-我想要的只有福氣與平安！
+> 願我的靈性父親（Babaré）、奧倫米拉祭司與命卦 Osá Kuleya（第 160 卦）賜予靈力。
 
-Padrino\
-教父啊！
+Iyó emí omó Yemayá, awó Orúnmila Okúndá Bede
 
-Wachutú, wachutité\
-Wachutú, wachutité！
+> 而我，耶馬亞之子，奧倫米拉祭司，敬稟命卦 Ogunda Biode（第 137 卦）。
 
-Quítalo, quítalo\
-把它除掉！把它除掉！
+---
 
-Padrino quítame esta sal de encima\
-教父啊，幫我把身上的霉運除掉吧！
+### 🧹 [Coro 2] 第六段：教父啊，幫我除掉厄運！
 
-Que yo lo que quiero es el iré\
-我想要的只有福氣與平安！
+**Coro:** Wachutú, wachutité
 
-Dale, vamos\
-來吧，繼續！
+> **合音：** Wachutú, wachutité！（炒熱舞池的節奏襯詞）
 
-Wachutú\
-Wachutú！
+**Voz:** ¿Cómo?
 
-Que esto es pa' mucho y ma' nada\
-這可是大場面，還有得熱鬧呢！（口語唱詞確切含義待考）
+> **主唱：** 怎麼了？
 
-Padrino quítame esta sal de encima\
-教父啊，幫我把身上的霉運除掉吧！
+**Coro:** Padrino, quítame esta sal de encima, que yo lo que quiero es el iré 🧂
 
-Que yo lo que quiero es el iré\
-我想要的只有福氣與平安！
+> **合音：** 教父（Padrino）啊，幫我把身上的「鹽」（衰氣與霉運）除掉吧，我只想要好運（iré）！
 
-Ay padrino, quítame esta sal de encima\
-哎呀，教父啊，幫我把身上的霉運除掉吧！
+**Voz:** No, no, no
 
-Wachutú, wachutité\
-Wachutú, wachutité！
+> **主唱：** 不、不、不！
 
-Padrino quítame esta sal de encima\
-教父啊，幫我把身上的霉運除掉吧！
+**Coro:** Wachutú, wachutité
 
-Que yo lo que quiero es el iré\
-我想要的只有福氣與平安！
+> **合音：** Wachutú, wachutité！
 
-### 第七段：我已經去占卜與淨化了！
+**Voz:** ¡Manos arriba!
 
-Ya yo me consulté\
-我已經去占卜、請示神諭了。
+> **主唱：** 雙手舉起來！
 
-Y e'to yo e'tá ritú tirándome popo a la cara\
-而這些破事／不好的靈體（ritú 推測為 espíritu 口語略讀或 rito 誤寫）還在把大便往我臉上丟！¹⁹
+**Coro:** Wachutú, wachutité
 
-E'tá bueno ya, que eso no hará\
-夠了！這種事情不會再發生了。
+> **合音：** Wachutú, wachutité！
 
-Si tu e'tá oso, o dale por ahí pa' allá\
-如果你正陷在厄運（osogbo）裡，就趕快去處理、遠離那個困境吧！
+**Voz:** ¡Díselo!
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣（iré）裡了，我已經安穩過關了（ortara 疑似轉錄誤差，可能為 otan／Oturá 等）²⁰。
+> **主唱：** 告訴祂吧！
 
-Y tú, dale pa' casa a tu padrino\
-至於你，趕快去你教父家吧！
+**Coro:** Padrino, quítame esta sal de encima, que yo lo que quiero es el iré
 
-¿Y qué?\
-那又怎樣？
+> **合音：** 教父啊，幫我把身上的霉運除掉吧，我只想要好運！
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧（指向 sarayeye 淨化儀式）²¹！
+**Voz:** ¡Padrino!
 
-Salte de eso\
-趕快擺脫那些不好的東西！
+> **主唱：** 教父！
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣裡了，我已經安穩過關了（ortara 詳見註解）²⁰。
+**Coro:** Wachutú, wachutité
 
-¿Qué cosa?\
-什麼？
+> **合音：** Wachutú, wachutité！
 
-Y tú, dale pa' casa a tu padrino\
-你啊，趕快去你教父家吧！
+**Voz:** ¡Quítalo, quítalo!
 
-Ahí na' má'\
-就這樣，沒別的了！
+> **主唱：** 把它除掉、除掉！
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+**Coro:** Wachutú, wachutité
 
-Oye, que te cogió la peligrosa\
-喂，那位危險的（災厄或死亡）已經找上你了！²²
+> **合音：** Wachutú, wachutité！
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣裡了，我已經安穩過關了。
+**Coro:** Padrino, quítame esta sal de encima, que yo lo que quiero es el iré
 
-Y tú, dale pa' casa a tu padrino\
-你啊，趕快去你教父家吧！
+> **合音：** 教父啊，幫我把身上的霉運除掉吧，我只想要好運！
 
-Dale pa' casa a tu padrino\
-快去你教父家！
+**Voz:** ¡Dale mambo!
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+> **主唱：** 來點曼波節奏吧！
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+**Coro:** Wachutú, wachutité
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣裡了，我已經安穩過關了。
+> **合音：** Wachutú, wachutité！
 
-Te cogió la peligrosa\
-危險的災厄已經找上你了！
+**Voz:** Esto es pa' Pucho y Manana Club
 
-Y tú, dale pa' casa a tu padrino\
-你啊，趕快去你教父家吧！
+> **主唱：** 這是獻給 Papucho 和 Manana Club 的！
 
-¿Y qué?\
-那又怎樣？
+**Coro:** Padrino, quítame esta sal de encima, que yo lo que quiero es el iré
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+> **合音：** 教父啊，幫我把身上的霉運除掉吧，我只想要好運！
 
-Pásalo, pásalo, pásalo\
-擦過去！擦過去！再擦一次！
+**Voz:** ¡Ay padrino, quítame esta sal de encima!
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣裡了，我已經安穩過關了。
+> **主唱：** 哎呀教父，幫我把身上的霉運除掉吧！
 
-Y tú, dale pa' casa a tu padrino\
-你啊，趕快去你教父家吧！
+**Coro:** Padrino, quítame esta sal de encima, que yo lo que quiero es el iré
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+> **合音：** 教父啊，幫我把身上的霉運除掉吧，我只想要好運！
 
-Yo ya no estoy en cara\
-我已經不在那種倒楣處境裡了（推測可能為西語 en candela／en nada 等轉錄誤差）²³。
+---
 
-Ya estoy iré, ya estoy ortara\
-我已經在福氣裡了，我已經安穩過關了。
+### 🐔 [Bridge & Coro 3 / Outro] 第七段：我已經占卜與淨化了！
 
-Seguro\
-沒錯！絕對如此！
+Ya yo me consulté, que estoy otará
 
-Como Ananás Club\
-就像「Ananás Club」（高機率為樂團名 Manana Club 的聽寫誤字）²⁴。
+> 我已經去占卜請示神諭了，我現在穩固無比（otará）。
 
-Y tú, dale pa' casa a tu padrino\
-你啊，趕快去你教父家吧！
+Y tú tirándome popó a la cara
 
-Pásate un pollo por la cara\
-拿一隻雞擦過臉淨化除晦氣吧！
+> 而你卻一直往我臉上潑髒水（講壞話／弄臭我）。
 
+Está bueno ya, que eso no hará
+
+> 夠了喔，這樣做是不會得逞的。
+
+Si tú estás osogbo, dale bori pa' allá
+
+> 如果你正陷在厄運（osogbo）裡，就快去那邊做個「洗頭淨化儀式（bori）」吧！
+
+**Coro:** Yo estoy iré
+
+> **合音：** 我已經在福氣（iré）之中了！
+
+**Voz:** ¡Vamos!
+
+> **主唱：** 衝啊！
+
+**Coro:** Yo estoy otará, ¿y tú?
+
+> **合音：** 我正穩固無比（otará），那你呢？
+
+**Coro:** Dale pa' casa de tu padrino
+
+> **合音：** 快去你教父家吧！
+
+**Voz:** ¿Y qué?
+
+> **主唱：** 然後呢？
+
+**Coro:** Pásate un pollo por la cara 🐓
+
+> **合音：** 拿隻雞在你臉上掃一掃（sarayeye 除穢儀式）吧！
+
+**Voz:** ¡Salte de eso!
+
+> **主唱：** 快脫離那種狀態吧！
+
+**Coro:** Yo estoy iré
+
+> **合音：** 我已經在福氣之中了！
+
+**Voz:** ¿Qué cosa?
+
+> **主唱：** 什麼東西？
+
+**Coro:** Yo estoy otará, ¿y tú?
+
+> **合音：** 我正穩固無比，那你呢？
+
+**Coro:** Dale pa' casa de tu padrino
+
+> **合音：** 快去你教父家吧！
+
+**Voz:** ¡Ahí na' má'!
+
+> **主唱：** 就是這樣！
+
+**Coro:** Pásate un pollo por la cara
+
+> **合音：** 拿隻雞在你臉上掃一掃吧！
+
+**Voz:** Oye, que te cogió la peligrosa... ¡Vamos!
+
+> **主唱：** 喂，那位危險的（災厄或死亡 Ikú）已經找上你了⋯⋯走吧！
+
+**Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
+
+> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+
+**Coro:** Dale pa' casa de tu padrino, pásate un pollo por la cara
+
+> **合音：** 快去你教父家，拿隻雞在你臉上掃一掃吧！
+
+**Voz:** Dale pa' casa de tu padrino, pásate un pollo por la cara, mujer
+
+> **主唱：** 快去你教父家，拿隻雞在你臉上掃一掃吧，女人！
+
+**Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
+
+> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+
+**Voz:** ¡Que te cogió la peligrosa!
+
+> **主唱：** 危險的災厄已經找上你了！
+
+**Coro:** Dale pa' casa de tu padrino
+
+> **合音：** 快去你教父家吧！
+
+**Voz:** ¿Y qué?
+
+> **主唱：** 然後呢？
+
+**Coro:** Pásate un pollo por la cara
+
+> **合音：** 拿隻雞在你臉上掃一掃吧！
+
+**Voz:** ¡Pásalo, pásalo, pásalo!
+
+> **主唱：** 掃過去、掃過去、掃過去！
+
+**Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
+
+> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+
+**Coro:** Dale pa' casa de tu padrino, pásate un pollo por la cara
+
+> **合音：** 快去你教父家，拿隻雞在你臉上掃一掃吧！
+
+**Voz:** ¡Seguro! Con Manana Club...
+
+> **主唱：** 沒錯！和 Manana Club 一起⋯⋯
 ---
 
 ## 深度宗教註解與文獻查證
