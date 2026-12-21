@@ -31,6 +31,14 @@ CAT_LABELS = {
     "life": "📝 隨筆與其他",
 }
 
+# 純靜態總目錄專用的精簡分類標籤，降低 616 筆清單的視覺雜訊與 HTML 體積
+ARCHIVE_CAT_SHORT = {
+    "flamenco": "Flamenco",
+    "world": "世界音樂",
+    "latin": "Salsa/拉丁",
+    "life": "隨筆",
+}
+
 
 def render_lite_youtube(yt_id: str, title: str) -> str:
     """輸出符合全站效能規範的 Lite YouTube Embed HTML 片段（不含靜態 iframe）。"""
@@ -192,7 +200,7 @@ def build_post_page(post: dict, prev_post: dict | None, next_post: dict | None) 
     <div class="container">
       <div class="footer-content">
         <p>&copy; 2026 孫柏青 SunPoChin (Pachinko) &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-        <p class="footer-subtext"><a href="../">返回 Flamenco 典藏總覽</a> &bull; <a href="../../dance/">Dance 雙人舞門牌</a></p>
+        <p class="footer-subtext"><a href="../">返回 Flamenco 典藏總覽</a> &bull; <a href="../archive/">616 篇年份總目錄</a> &bull; <a href="../../dance/">Dance 雙人舞門牌</a></p>
       </div>
     </div>
   </footer>
@@ -305,6 +313,9 @@ def build_index_page(posts: list[dict]) -> str:
       <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.35rem;">
         完整抓取自 <a href="https://flamenco-pachinko.blogspot.com/" target="_blank" rel="noopener noreferrer" style="color: var(--flamenco-accent);">flamenco-pachinko.blogspot.com</a>，共收錄 <strong>{len(posts)}</strong> 篇文章（含 {cat_counts['flamenco']} 篇佛拉明哥歌詞翻譯、曲式、吉他與吟唱筆記）。
       </p>
+      <div>
+        <a href="./archive/" class="flamenco-archive-cta">📚 完整 {len(posts)} 篇年份總目錄（純文字索引） →</a>
+      </div>
     </div>
   </header>
 
@@ -361,6 +372,9 @@ def build_index_page(posts: list[dict]) -> str:
         <span id="flamenco-page-info" class="flamenco-page-info">第 1 / {(len(posts) + 29) // 30} 頁</span>
         <button type="button" id="flamenco-next-btn" class="flamenco-page-btn">下一頁 →</button>
       </nav>
+      <div class="flamenco-archive-footer-link">
+        <a href="./archive/" class="flamenco-archive-cta">📚 完整 {len(posts)} 篇年份總目錄（純文字索引） →</a>
+      </div>
     </div>
   </main>
 
@@ -379,8 +393,168 @@ def build_index_page(posts: list[dict]) -> str:
 """
 
 
+def build_archive_page(posts: list[dict]) -> str:
+    """生成零 JS 依賴的純靜態全目錄頁 /flamenco/archive/index.html。
+
+    為何獨立提供純靜態總目錄頁：
+    OAI-SearchBot、PerplexityBot、Claude-SearchBot 等多數 AI 爬蟲不執行前端 JS；
+    /flamenco/index.html 為了首屏效能僅靜態渲染前 30 篇，因此透過 /flamenco/archive/
+    一次輸出全部 616 篇靜態 HTML 超連結，徹底解除非 JS 爬蟲盲區並維持檔案小於 200 KB。
+    """
+    posts_by_year: dict[str, list[dict]] = {}
+    for p in posts:
+        yr = p["year"] if p["year"].isdigit() else "其他"
+        posts_by_year.setdefault(yr, []).append(p)
+
+    sorted_years = sorted(
+        posts_by_year.keys(),
+        key=lambda y: (0, -int(y)) if y.isdigit() else (1, 0),
+    )
+
+    year_nav_pills = "".join(
+        f'<a href="#year-{y}" class="archive-year-pill">{y}<span>({len(posts_by_year[y])})</span></a>'
+        for y in sorted_years
+    )
+
+    year_sections = []
+    for y in sorted_years:
+        items_html = []
+        for p in posts_by_year[y]:
+            cat = p["category"]
+            short_cat = ARCHIVE_CAT_SHORT.get(cat, cat)
+            date_esc = html.escape(p["date"])
+            slug_esc = html.escape(p["slug"])
+            title_esc = html.escape(p["title"])
+            items_html.append(
+                f'<li class="archive-item">'
+                f'<time datetime="{date_esc}">{date_esc}</time>'
+                f'<span class="flamenco-cat-badge" data-cat="{html.escape(cat)}">{short_cat}</span>'
+                f'<a href="../posts/{slug_esc}.html">{title_esc}</a>'
+                f"</li>"
+            )
+        year_sections.append(
+            f'<section id="year-{y}" class="archive-year-section" aria-labelledby="heading-{y}">'
+            f'<h2 id="heading-{y}" class="archive-year-heading">{y} 年'
+            f'<span class="archive-year-count">共 {len(posts_by_year[y])} 篇</span></h2>'
+            f'<ul class="archive-list">{"".join(items_html)}</ul>'
+            f"</section>"
+        )
+
+    canonical = f"{SITE_BASE}/flamenco/archive/"
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CollectionPage",
+                    "name": f"Flamenco 佛拉明哥與舊部落格完整年份總目錄 ({len(posts)} 篇)",
+                    "description": f"依年份（{sorted_years[0]}–{sorted_years[-1]}）完整列出孫柏青 Pachinko 自舊部落格備份之全部 {len(posts)} 篇佛拉明哥、世界音樂與拉丁音樂文章純靜態索引。",
+                    "url": canonical,
+                    "inLanguage": "zh-TW",
+                    "isPartOf": {"@type": "Blog", "url": f"{SITE_BASE}/flamenco/"},
+                    "author": {
+                        "@type": "Person",
+                        "@id": f"{SITE_BASE}/#person",
+                        "name": "孫柏青 SunPoChin (Pachinko)",
+                        "url": f"{SITE_BASE}/",
+                    },
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{SITE_BASE}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{SITE_BASE}/dance/"},
+                        {"@type": "ListItem", "position": 3, "name": "Flamenco 佛拉明哥典藏", "item": f"{SITE_BASE}/flamenco/"},
+                        {"@type": "ListItem", "position": 4, "name": "年份總目錄", "item": canonical},
+                    ],
+                },
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!--
+  檔案用途：Flamenco 佛拉明哥與舊部落格完整年份總目錄 (/flamenco/archive/index.html)
+  為何由 scripts/build-flamenco.py 生成：
+  1. 零 JavaScript 依賴，直接輸出全部 {len(posts)} 篇文章的純 HTML 連結，供不執行 JS 的 AI 搜尋爬蟲與純文字瀏覽器一次抓取。
+  2. 依年份（{sorted_years[0]}–{sorted_years[-1]}）分組並保持緊湊結構，兼顧手機瀏覽體驗與 < 200 KB 輕量檔案體積。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>完整 {len(posts)} 篇年份總目錄 | Flamenco 佛拉明哥典藏 | SunPoChin</title>
+  <meta name="description" content="依年份（{sorted_years[0]}–{sorted_years[-1]}）一次瀏覽全部 {len(posts)} 篇 Flamenco 佛拉明哥歌詞翻譯、曲式、吉他、吟唱、世界音樂與舊部落格典藏純文字索引。">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="完整 {len(posts)} 篇年份總目錄 | Flamenco 佛拉明哥典藏 | SunPoChin">
+  <meta property="og:description" content="零 JS 純靜態全目錄：{sorted_years[0]}–{sorted_years[-1]} 共 {len(posts)} 篇佛拉明哥與世界音樂文章一次查閱。">
+  <link rel="canonical" href="{canonical}">
+  <script type="application/ld+json">{ld_json}</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header life-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="全站導覽" style="margin-bottom: 1.5rem;">
+        <a href="../../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../" class="nav-link">首頁</a>
+          <a href="../../dance/" class="nav-link">💃 Dance 雙人舞</a>
+          <a href="../" class="nav-link active" style="color: var(--flamenco-accent); font-weight: 700;">🌹 Flamenco 典藏</a>
+          <a href="../../salsa/" class="nav-link">📖 Salsa 字彙表</a>
+          <a href="../../work/" class="nav-btn">工程履歷 (/work/)</a>
+        </div>
+      </nav>
+
+      <nav class="breadcrumb" aria-label="麵包屑導覽" style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+        <a href="../../" style="color: inherit; text-decoration: none;">首頁</a> /
+        <a href="../../dance/" style="color: inherit; text-decoration: none;">Dance 雙人舞</a> /
+        <a href="../" style="color: inherit; text-decoration: none;">Flamenco 佛拉明哥典藏</a> /
+        <span style="color: var(--flamenco-accent); font-weight: 600;">年份總目錄</span>
+      </nav>
+
+      <div class="section-meta">
+        <span class="meta-label">COMPLETE ARCHIVE INDEX</span>
+        <span class="meta-badge-warm flamenco-badge">{sorted_years[-1]}–{sorted_years[0]} 全量 {len(posts)} 篇</span>
+      </div>
+      <h1 class="site-title life-title" style="font-size: 2rem; font-weight: 800; margin-top: 0.5rem; color: var(--text-main);">Flamenco 典藏完整年份總目錄</h1>
+      <p class="site-subtitle" style="font-size: 1rem; color: var(--text-muted); margin-top: 0.35rem;">
+        本頁為純靜態 HTML 全文索引（免載入分頁腳本），一次列出全部 <strong>{len(posts)}</strong> 篇文章。若需要關鍵字搜尋或細分主題篩選，請前往 <a href="../" style="color: var(--flamenco-accent); font-weight: 600;">互動式典藏總覽頁 ↗</a>。
+      </p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container article-container">
+      <nav class="archive-year-nav" aria-label="年份快速跳轉">
+        {year_nav_pills}
+      </nav>
+      {"".join(year_sections)}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2026 孫柏青 SunPoChin (Pachinko) &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+        <p class="footer-subtext"><a href="../">返回 Flamenco 互動總覽</a> &bull; <a href="../../dance/">Dance 雙人舞門牌</a> &bull; <a href="../../work/">完整工程履歷 (/work/)</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
 def build_flamenco_sitemap(posts: list[dict], today_iso: str) -> str:
-    """產出包含 /flamenco/ 入口與全部 616 篇靜態文章頁的 sitemap-flamenco.xml。
+    """產出包含 /flamenco/ 入口、/flamenco/archive/ 全目錄與全部 616 篇靜態文章頁的 sitemap-flamenco.xml。
 
     為何獨立拆出 sitemap-flamenco.xml：
     616 篇歷史典藏與主站頁面更新頻率不同，獨立子地圖可由建置腳本全自動維護精確 lastmod，
@@ -394,7 +568,15 @@ def build_flamenco_sitemap(posts: list[dict], today_iso: str) -> str:
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.9</priority>\n"
             "  </url>"
-        )
+        ),
+        (
+            "  <url>\n"
+            f"    <loc>{SITE_BASE}/flamenco/archive/</loc>\n"
+            f"    <lastmod>{today_iso}</lastmod>\n"
+            "    <changefreq>monthly</changefreq>\n"
+            "    <priority>0.85</priority>\n"
+            "  </url>"
+        ),
     ]
     for p in posts:
         lastmod = (p.get("updated") or p.get("published") or p["date"])[:10]
@@ -465,8 +647,11 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 4. 生成總覽頁 index.html
+    # 4. 生成總覽頁 index.html 與零 JS 全目錄頁 archive/index.html
     (FLAMENCO_ROOT / "index.html").write_text(build_index_page(posts), encoding="utf-8")
+    archive_dir = FLAMENCO_ROOT / "archive"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    (archive_dir / "index.html").write_text(build_archive_page(posts), encoding="utf-8")
 
     # 5. 生成全量 sitemap-flamenco.xml 並同步 sitemap_index.xml
     (REPO_ROOT / "sitemap-flamenco.xml").write_text(
@@ -476,7 +661,7 @@ def main() -> None:
 
     print(
         f"✅ 已生成 {len(posts)} 篇 Flamenco 典藏頁面、posts-index.json、"
-        "search-index.json、index.html 與 sitemap-flamenco.xml"
+        "search-index.json、index.html、archive/index.html 與 sitemap-flamenco.xml"
     )
 
 
