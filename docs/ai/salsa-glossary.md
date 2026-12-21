@@ -7,7 +7,7 @@
 ## 1. 單一資料來源與署名規範 (Single Source of Truth & Attribution)
 
 1. **資料來源唯一性**：所有詞彙、步驟編號、所屬群組與示範連結，一律維護於 [`salsa/moves.json`](../../salsa/moves.json)。
-2. **靜態 HTML 同步渲染**：每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa/on2/footwork/index.html`、`salsa/on2/partnerwork/index.html` 與 `salsa/on1/footwork/index.html` 中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
+2. **靜態 HTML 同步渲染**：每次修改 `moves.json` 後，**必須執行** `python3 scripts/build-glossary.py` 重新生成 `salsa/on2/footwork/index.html`、`salsa/on2/partnerwork/index.html`、`salsa/on1/footwork/index.html` 以及 `/salsa/families/` 下的 13 個動作家族專頁與總覽頁中的靜態詞條卡片與 `JSON-LD DefinedTermSet`。
 3. **創作者署名（Credit）**：引用 Diego Rivera y Yaritza 之教學影片時，頁面與資料必須明確署名 **Diego Rivera y Yaritza**，並附上原 YouTube 歌單與官方 Instagram（`https://www.instagram.com/dysalsaacademy/`）。未來納入其他老師來源時亦同。
 4. **輕量 YouTube 嵌入（Lite Embed）**：恪遵 [`docs/ai/frontend-performance.md`](frontend-performance.md)，點擊「▶ 觀看示範」才動態載入 `youtube-nocookie.com` 播放器。
 

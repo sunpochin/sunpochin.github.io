@@ -15,6 +15,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
+BASE_URL = "https://sunpochin.github.io"
+FAMILIES_DIR = REPO_ROOT / "salsa" / "families"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
@@ -43,9 +45,12 @@ def build_filters_html(families: list, moves: list, aria_label: str) -> str:
         cnt = counts.get(f["id"], 0)
         if cnt == 0:
             continue
+        # 指向獨立動作家族專頁，讓使用者篩選單一家族時能一鍵進入練習導讀與 On2/On1 對照頁
+        family_url = f"../../families/{f['id']}/"
         buttons.append(
             f'<button type="button" class="filter-pill" data-family="{html.escape(f["id"])}" '
-            f'data-desc="{html.escape(f["desc"])}" aria-pressed="false">'
+            f'data-desc="{html.escape(f["desc"])}" data-family-label="{html.escape(f["label"])}" '
+            f'data-family-url="{html.escape(family_url)}" aria-pressed="false">'
             f'{html.escape(f["label"])} <span class="filter-pill-count">({cnt})</span></button>'
         )
     return (
@@ -55,20 +60,36 @@ def build_filters_html(families: list, moves: list, aria_label: str) -> str:
     )
 
 
-def build_cards_html(moves: list, family_map: dict, grid_id: str) -> str:
-    """為各分頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
+def build_cards_html(
+    moves: list,
+    family_map: dict,
+    grid_id: str,
+    list_back_url: str = "",
+    series_badge: str = "",
+) -> str:
+    """為列表頁與家族專頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
     cards = []
     for m in moves:
         fam = family_map[m["family"]]
         step_str = f"Step {m['step']:02d}/100"
         search_tokens = f"{m['step']} {m['name']} {fam['label']} {fam['en']}".lower()
         yt_url = f"https://www.youtube.com/watch?v={m['youtubeId']}&list={m['playlistId']}&index={m['playlistIndex']}"
+        tag_html = (
+            f'<span class="family-tag">{html.escape(series_badge)}</span>'
+            if series_badge
+            else f'<span class="family-tag">{html.escape(fam["label"])}</span>'
+        )
+        back_link_html = (
+            f'<a class="family-step-meta" href="{html.escape(list_back_url)}#{html.escape(m["id"])}">總表 ↗</a>'
+            if list_back_url
+            else ""
+        )
         cards.append(
             f"""          <article class="glossary-card" id="{html.escape(m['id'])}" data-family="{html.escape(m['family'])}" data-search="{html.escape(search_tokens)}">
             <div>
               <div class="glossary-card-top">
                 <span class="step-badge">{step_str}</span>
-                <span class="family-tag">{html.escape(fam['label'])}</span>
+                {tag_html}
               </div>
               <h3 class="glossary-card-title">
                 <a href="#{html.escape(m['id'])}">{html.escape(m['name'])}</a>
@@ -76,7 +97,10 @@ def build_cards_html(moves: list, family_map: dict, grid_id: str) -> str:
             </div>
             <div class="glossary-card-actions">
               <button type="button" class="yt-toggle-btn" data-yt-id="{html.escape(m['youtubeId'])}" data-list-id="{html.escape(m['playlistId'])}" data-title="{html.escape(m['name'])}" aria-expanded="false">▶ 觀看示範</button>
-              <a class="yt-ext-link" href="{html.escape(yt_url)}" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a>
+              <div style="display: inline-flex; align-items: center; gap: 0.65rem;">
+                {back_link_html}
+                <a class="yt-ext-link" href="{html.escape(yt_url)}" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a>
+              </div>
             </div>
           </article>"""
         )
@@ -124,6 +148,421 @@ def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url:
     target_html.write_text(content, encoding="utf-8")
 
 
+def build_family_page(
+    fam: dict,
+    kind: str,
+    sections: list,
+    all_families: list,
+    prev_fam: dict | None,
+    next_fam: dict | None,
+) -> None:
+    """生成單一動作家族專頁 /salsa/families/<family-id>/index.html（保留總表，額外提供專攻練習視圖）。"""
+    fam_id = fam["id"]
+    fam_label = fam["label"]
+    fam_en = fam["en"]
+    fam_desc = fam["desc"]
+    page_url = f"{BASE_URL}/salsa/families/{fam_id}/"
+    kind_label = "Footwork 單人腳步" if kind == "footwork" else "Partnerwork 雙人引帶"
+    total_count = sum(len(s["moves"]) for s in sections)
+
+    # 挑選第一支影片縮圖作為 LINE / IG 社群分享預覽圖
+    first_yt = ""
+    for s in sections:
+        if s["moves"]:
+            first_yt = s["moves"][0]["youtubeId"]
+            break
+    og_image_tag = (
+        f'  <meta property="og:image" content="https://i.ytimg.com/vi/{html.escape(first_yt)}/hqdefault.jpg">\n'
+        if first_yt
+        else ""
+    )
+
+    # 組裝 DefinedTermSet JSON-LD
+    defined_terms = []
+    for s in sections:
+        for m in s["moves"]:
+            defined_terms.append(
+                {
+                    "@type": "DefinedTerm",
+                    "name": m["name"],
+                    "termCode": f"Step {m['step']}/100",
+                    "description": f"{s['series_label']}（{fam_label} / {fam_en}），第 {m['step']} 步，示範來源：Diego Rivera y Yaritza。",
+                    "url": f"{page_url}#{m['id']}",
+                    "inDefinedTermSet": page_url,
+                }
+            )
+    termset_jsonld = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "@id": page_url,
+        "name": f"{fam_label}（{fam_en}）｜Salsa {kind_label} 家族專頁",
+        "description": f"{fam_desc} 收錄 {total_count} 招示範與練習要訣，來源：Diego Rivera y Yaritza。",
+        "url": page_url,
+        "inLanguage": ["zh-TW", "en"],
+        "hasDefinedTerm": defined_terms,
+    }
+    breadcrumb_jsonld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{BASE_URL}/dance/"},
+            {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": f"{BASE_URL}/salsa/"},
+            {"@type": "ListItem", "position": 4, "name": "動作家族專頁", "item": f"{BASE_URL}/salsa/families/"},
+            {"@type": "ListItem", "position": 5, "name": fam_label, "item": page_url},
+        ],
+    }
+
+    # 統計膠囊與快速跳轉膠囊
+    stat_pills = [
+        f'<span class="glossary-stat-pill">🗂️ <strong>{html.escape(kind_label)}</strong></span>',
+        f'<span class="glossary-stat-pill">🎯 合計：<strong>{total_count} 招</strong></span>',
+    ]
+    for s in sections:
+        stat_pills.append(
+            f'<a class="glossary-stat-pill" href="#{html.escape(s["anchor"])}" style="text-decoration: none; color: var(--text-main);">'
+            f'{html.escape(s["short_label"])}：<strong>{len(s["moves"])} 招</strong></a>'
+        )
+    stat_pills.append(
+        '<a class="glossary-stat-pill" href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: var(--accent-warm); font-weight: 700;">'
+        '📷 Instagram (@dysalsaacademy) ↗</a>'
+    )
+
+    # 練習導讀區（有填入 focus / music / practiceTip 才渲染）
+    guide_items = []
+    if fam.get("focus"):
+        guide_items.append(
+            f'          <div class="family-guide-item">\n'
+            f'            <div class="family-guide-label">CORE FOCUS · 核心動作要訣</div>\n'
+            f'            <p class="family-guide-text">{html.escape(fam["focus"])}</p>\n'
+            f'          </div>'
+        )
+    if fam.get("music"):
+        guide_items.append(
+            f'          <div class="family-guide-item family-guide-item--music">\n'
+            f'            <div class="family-guide-label">MUSICALITY · 適合音樂段落</div>\n'
+            f'            <p class="family-guide-text">{html.escape(fam["music"])}</p>\n'
+            f'          </div>'
+        )
+    if fam.get("practiceTip"):
+        guide_items.append(
+            f'          <div class="family-guide-item family-guide-item--tip">\n'
+            f'            <div class="family-guide-label">DRILL PATH · 建議練習順序</div>\n'
+            f'            <p class="family-guide-text">{html.escape(fam["practiceTip"])}</p>\n'
+            f'          </div>'
+        )
+    guide_html = (
+        '      <section class="family-guide-card" aria-label="動作家族練習導讀">\n'
+        + "\n".join(guide_items)
+        + "\n      </section>\n"
+        if guide_items
+        else ""
+    )
+
+    # 各拍點／系列卡片區塊
+    family_map = {fam_id: fam}
+    sections_html_parts = []
+    for s in sections:
+        cards_html = build_cards_html(
+            s["moves"],
+            family_map,
+            s["grid_id"],
+            list_back_url=s["list_url"],
+            series_badge=s["short_label"],
+        )
+        sections_html_parts.append(
+            f"""      <section id="{html.escape(s['anchor'])}" aria-label="{html.escape(s['series_label'])}">
+        <div class="family-section-heading">
+          <h2>{html.escape(s['series_label'])}（{len(s['moves'])} 招）</h2>
+          <a class="family-section-meta" href="{html.escape(s['list_url'])}?family={html.escape(fam_id)}">回到{html.escape(s['list_name'])}篩選檢視 →</a>
+        </div>
+{cards_html}
+      </section>"""
+        )
+
+    # 上一個 / 下一個家族與全部 13 家族快速導覽
+    prev_html = (
+        f'<a class="series-jump-link" href="../{html.escape(prev_fam["id"])}/">← {html.escape(prev_fam["label"])}</a>'
+        if prev_fam
+        else '<span></span>'
+    )
+    next_html = (
+        f'<a class="series-jump-link" href="../{html.escape(next_fam["id"])}/">{html.escape(next_fam["label"])} →</a>'
+        if next_fam
+        else '<span></span>'
+    )
+    nav_pills = []
+    for af in all_families:
+        cls = "family-nav-pill is-current" if af["id"] == fam_id else "family-nav-pill"
+        aria = ' aria-current="page"' if af["id"] == fam_id else ""
+        nav_pills.append(
+            f'          <a class="{cls}" href="../{html.escape(af["id"])}/"{aria}>{html.escape(af["label"])}</a>'
+        )
+
+    # 計算總覽頁摘要（含 On2/On1 數量）
+    summary_parts = [f"{s['short_label']} {len(s['moves'])} 招" for s in sections]
+    summary_str = " / ".join(summary_parts)
+
+    page_html = f"""<!--
+  檔案用途：Salsa 動作家族專頁 — {html.escape(fam_label)} (/salsa/families/{html.escape(fam_id)}/)
+  所在層：sunpochin.github.io/salsa/families/{html.escape(fam_id)}/index.html
+  設計說明：由 scripts/build-glossary.py 從 salsa/moves.json 自動生成，提供專攻練習導讀、On2/On1 同頁對照與 Lite YouTube Embed。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{html.escape(fam_label)}（{html.escape(fam_en)}）｜Salsa {html.escape(kind_label)} — SunPoChin</title>
+  <meta name="description" content="{html.escape(fam_desc)} 收錄 {html.escape(summary_str)}（共 {total_count} 招），整理自 Diego Rivera y Yaritza 教學歌單，附練習要訣與示範影片。">
+  <meta name="keywords" content="{html.escape(fam_en)}, {html.escape(fam_label)}, Salsa On2, Salsa On1, Salsa {html.escape(kind)}, Diego Rivera y Yaritza">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{html.escape(page_url)}">
+  <meta property="og:title" content="{html.escape(fam_label)}（{html.escape(fam_en)}）｜Salsa 動作家族專頁">
+  <meta property="og:description" content="{html.escape(fam_desc)}（{html.escape(summary_str)}）">
+{og_image_tag}
+  <link rel="canonical" href="{html.escape(page_url)}">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+
+  <script type="application/ld+json">
+{json.dumps(breadcrumb_jsonld, ensure_ascii=False, indent=2)}
+  </script>
+  <script type="application/ld+json">
+{json.dumps(termset_jsonld, ensure_ascii=False, indent=2)}
+  </script>
+</head>
+<body>
+  <header class="site-header life-header" style="padding-bottom: 0;">
+    <div class="container">
+      <nav class="nav-bar" aria-label="門牌頁面導覽" style="margin-bottom: 1.5rem;">
+        <a href="../../../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../../dance/" class="nav-link">Dance 雙人舞專區</a>
+          <a href="../../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="../" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🗂️ 動作家族</a>
+          <a href="../../on2/footwork/" class="nav-link">🦶 On2 百式</a>
+          <a href="../../on2/partnerwork/" class="nav-link">🤝 Partnerwork</a>
+        </div>
+      </nav>
+
+      <nav class="breadcrumb-nav" aria-label="路徑導覽" style="margin-bottom: 1.25rem;">
+        <a href="../../../" class="breadcrumb-link">首頁</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../../../dance/" class="breadcrumb-link">Dance 雙人舞筆記</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../../" class="breadcrumb-link">Salsa 字彙表</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../" class="breadcrumb-link">動作家族</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">{html.escape(fam_label)}</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="glossary-hero" aria-label="{html.escape(fam_label)} 介紹">
+        <div class="section-meta">
+          <span class="meta-label">SALSA FAMILY · {html.escape(fam_en.upper())}</span>
+          <span class="meta-badge-warm">Diego Rivera y Yaritza</span>
+        </div>
+        <h1 class="site-title life-title" style="font-size: 2.05rem; font-weight: 800; margin-top: 0.5rem;">{html.escape(fam_label)}</h1>
+        <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 780px;">
+          {html.escape(fam_desc)} 本頁整理此家族全部變體與練習重點；想一次瀏覽百式總表可隨時返回 <a href="../../on2/footwork/" style="color: var(--accent-warm); font-weight: 700;">On2 Footworks 百式</a> 或 <a href="../../on2/partnerwork/" style="color: var(--accent-primary); font-weight: 700;">On2 Partnerworks 百式</a>。
+        </p>
+
+        <div class="glossary-stats-row">
+          {" ".join(stat_pills)}
+        </div>
+      </section>
+
+{guide_html}
+{chr(10).join(sections_html_parts)}
+
+      <nav class="family-nav-section" aria-label="其他 Salsa 動作家族導覽">
+        <div class="family-prev-next">
+          {prev_html}
+          {next_html}
+        </div>
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.65rem;">切換其他動作家族專頁（共 {len(all_families)} 類）</div>
+        <div class="family-nav-grid">
+{chr(10).join(nav_pills)}
+        </div>
+      </nav>
+
+      <footer class="article-footer" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+        <div>
+          <span>整理維護：<a href="../../../" style="color: var(--text-main); font-weight: 600;">孫柏青 SunPoChin</a></span>
+          <span style="margin: 0 0.5rem;">·</span>
+          <span>Credit：Diego Rivera y Yaritza（<a href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">IG @dysalsaacademy</a>）</span>
+        </div>
+        <div id="vercount_container_page_pv" style="display: none;">
+          瀏覽人次：<span id="vercount_value_page_pv">0</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../../glossary.js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
+</body>
+</html>
+"""
+    out_dir = FAMILIES_DIR / fam_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(page_html, encoding="utf-8")
+
+
+def build_families_index_page(fw_entries: list, pw_entries: list) -> None:
+    """生成 /salsa/families/index.html 家族總覽頁，方便瀏覽全部 13 個主題專頁。"""
+    page_url = f"{BASE_URL}/salsa/families/"
+    total_families = len(fw_entries) + len(pw_entries)
+
+    def render_hub_cards(entries: list) -> str:
+        items = []
+        for entry in entries:
+            fam = entry["fam"]
+            badge_str = " · ".join(f"{s['short_label']} {len(s['moves'])}" for s in entry["sections"])
+            items.append(
+                f"""          <a class="family-hub-card" href="./{html.escape(fam['id'])}/">
+            <div class="family-hub-card-top">
+              <span class="family-hub-en">{html.escape(fam['en'])}</span>
+              <span class="step-badge">{html.escape(badge_str)}</span>
+            </div>
+            <h3 class="family-hub-title">{html.escape(fam['label'])}</h3>
+            <p class="family-hub-desc">{html.escape(fam['desc'])}</p>
+          </a>"""
+            )
+        return "\n".join(items)
+
+    breadcrumb_jsonld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{BASE_URL}/dance/"},
+            {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": f"{BASE_URL}/salsa/"},
+            {"@type": "ListItem", "position": 4, "name": "動作家族專頁", "item": page_url},
+        ],
+    }
+
+    page_html = f"""<!--
+  檔案用途：Salsa 動作家族專頁總覽 (/salsa/families/)
+  所在層：sunpochin.github.io/salsa/families/index.html
+  設計說明：由 scripts/build-glossary.py 從 salsa/moves.json 自動生成，彙整 10 個 Footwork 家族與 3 個 Partnerwork 家族專頁。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salsa 動作家族專頁總覽（{total_families} 類）— SunPoChin</title>
+  <meta name="description" content="依動作家族專攻練習 Salsa：彙整 Suzy Q、Pachanga、Flare、Crossover、Swing、Turns、Kicks、Clave 等 10 個 Footwork 家族與 3 個 Partnerwork 家族專頁，支援 On2 / On1 同頁對照。">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{html.escape(page_url)}">
+  <meta property="og:title" content="Salsa 動作家族專頁總覽（{total_families} 類）">
+  <meta property="og:description" content="保留百式總表的同時，依動作家族整理專攻練習指南與 On2 / On1 對照。">
+
+  <link rel="canonical" href="{html.escape(page_url)}">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script type="application/ld+json">
+{json.dumps(breadcrumb_jsonld, ensure_ascii=False, indent=2)}
+  </script>
+</head>
+<body>
+  <header class="site-header life-header" style="padding-bottom: 0;">
+    <div class="container">
+      <nav class="nav-bar" aria-label="門牌頁面導覽" style="margin-bottom: 1.5rem;">
+        <a href="../../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../dance/" class="nav-link">Dance 雙人舞專區</a>
+          <a href="../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="./" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🗂️ 動作家族</a>
+          <a href="../on2/footwork/" class="nav-link">🦶 On2 百式</a>
+          <a href="../on2/partnerwork/" class="nav-link">🤝 Partnerwork</a>
+        </div>
+      </nav>
+
+      <nav class="breadcrumb-nav" aria-label="路徑導覽" style="margin-bottom: 1.25rem;">
+        <a href="../../" class="breadcrumb-link">首頁</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../../dance/" class="breadcrumb-link">Dance 雙人舞筆記</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../" class="breadcrumb-link">Salsa 字彙表</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">動作家族專頁</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="glossary-hero" aria-label="動作家族專頁介紹">
+        <div class="section-meta">
+          <span class="meta-label">SALSA FAMILIES · DRILL HUBS</span>
+          <span class="meta-badge-warm">主題專攻 · On2 / On1 對照</span>
+        </div>
+        <h1 class="site-title life-title" style="font-size: 2.05rem; font-weight: 800; margin-top: 0.5rem;">Salsa 動作家族專頁（{total_families} 類）</h1>
+        <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 780px;">
+          想今天專攻某一系（例如練透 Suzy Q 或 Pachanga）、對照 On2 與 On1 差異，或分享練習清單給舞友？從下方選擇家族進入專頁。想一次瀏覽完整編號總表，可前往 <a href="../on2/footwork/" style="color: var(--accent-warm); font-weight: 700;">On2 Footworks 百式（100 招）</a>。
+        </p>
+      </section>
+
+      <section class="section-block" style="margin-top: 0; padding-top: 0; border-top: none;" aria-label="Footwork 單人腳步家族">
+        <div class="section-header">
+          <h2 class="section-heading">Footwork 單人腳步家族（{len(fw_entries)} 類）</h2>
+          <p class="section-subheading">涵蓋 On2 百式全部 100 招與 On1 已收錄 20 招，有雙版本者將於同頁分區對照</p>
+        </div>
+        <div class="family-hub-grid">
+{render_hub_cards(fw_entries)}
+        </div>
+      </section>
+
+      <section class="section-block" aria-label="Partnerwork 雙人引帶家族">
+        <div class="section-header">
+          <h2 class="section-heading">Partnerwork 雙人引帶家族（{len(pw_entries)} 類）</h2>
+          <p class="section-subheading">依旋轉軸心與基礎換位整理目前已發布的 On2 雙人百式</p>
+        </div>
+        <div class="family-hub-grid">
+{render_hub_cards(pw_entries)}
+        </div>
+      </section>
+
+      <footer class="article-footer" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+        <div>
+          <span>整理維護：<a href="../../" style="color: var(--text-main); font-weight: 600;">孫柏青 SunPoChin</a></span>
+          <span style="margin: 0 0.5rem;">·</span>
+          <span>Credit：Diego Rivera y Yaritza（<a href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">IG @dysalsaacademy</a>）</span>
+        </div>
+        <div id="vercount_container_page_pv" style="display: none;">
+          瀏覽人次：<span id="vercount_value_page_pv">0</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <script defer src="https://events.vercount.one/js"></script>
+</body>
+</html>
+"""
+    FAMILIES_DIR.mkdir(parents=True, exist_ok=True)
+    (FAMILIES_DIR / "index.html").write_text(page_html, encoding="utf-8")
+
+
 def main() -> None:
     data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
 
@@ -132,7 +571,7 @@ def main() -> None:
         "ON2_FOOTWORK",
         "Salsa On2 Footworks 百式｜Diego Rivera y Yaritza",
         "整理自 Diego Rivera y Yaritza 的 Salsa On2 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga、Turns 等十大群組分類。",
-        "https://sunpochin.github.io/salsa/on2/footwork/",
+        f"{BASE_URL}/salsa/on2/footwork/",
         "Salsa On2 Footworks 百式",
         data["footworkFamilies"],
         data["footworkMoves"],
@@ -144,7 +583,7 @@ def main() -> None:
         "ON2_PARTNERWORK",
         "Salsa On2 Partnerworks 百式｜Diego Rivera y Yaritza",
         "整理自 Diego Rivera y Yaritza 的 Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
-        "https://sunpochin.github.io/salsa/on2/partnerwork/",
+        f"{BASE_URL}/salsa/on2/partnerwork/",
         "Salsa On2 Partnerworks 百式",
         data["partnerworkFamilies"],
         data["partnerworkMoves"],
@@ -156,17 +595,89 @@ def main() -> None:
         "ON1_FOOTWORK",
         "Salsa On1 Footworks 百式｜Diego Rivera y Yaritza",
         "整理自 Diego Rivera y Yaritza 的 Salsa On1 Footwork 100 Steps 教學歌單，依 Suzy Q、Flare、Pachanga 等群組分類。",
-        "https://sunpochin.github.io/salsa/on1/footwork/",
+        f"{BASE_URL}/salsa/on1/footwork/",
         "Salsa On1 Footworks 百式",
         data["footworkFamilies"],
         data["on1FootworkMoves"],
         "on1-footwork-grid",
     )
 
+    # 組裝並生成 10 個 Footwork 家族與 3 個 Partnerwork 家族專頁
+    fw_entries = []
+    for fam in data["footworkFamilies"]:
+        on2_moves = [m for m in data["footworkMoves"] if m["family"] == fam["id"]]
+        on1_moves = [m for m in data["on1FootworkMoves"] if m["family"] == fam["id"]]
+        sections = []
+        if on2_moves:
+            sections.append(
+                {
+                    "anchor": "on2",
+                    "grid_id": f"family-{fam['id']}-on2-grid",
+                    "short_label": "On2",
+                    "series_label": "Salsa On2 Footworks",
+                    "list_name": "On2 百式總表",
+                    "list_url": "../../on2/footwork/",
+                    "moves": on2_moves,
+                }
+            )
+        if on1_moves:
+            sections.append(
+                {
+                    "anchor": "on1",
+                    "grid_id": f"family-{fam['id']}-on1-grid",
+                    "short_label": "On1",
+                    "series_label": "Salsa On1 Footworks",
+                    "list_name": "On1 百式總表",
+                    "list_url": "../../on1/footwork/",
+                    "moves": on1_moves,
+                }
+            )
+        if sections:
+            fw_entries.append({"fam": fam, "kind": "footwork", "sections": sections})
+
+    pw_entries = []
+    for fam in data["partnerworkFamilies"]:
+        pw_moves = [m for m in data["partnerworkMoves"] if m["family"] == fam["id"]]
+        if pw_moves:
+            pw_entries.append(
+                {
+                    "fam": fam,
+                    "kind": "partnerwork",
+                    "sections": [
+                        {
+                            "anchor": "on2-partnerwork",
+                            "grid_id": f"family-{fam['id']}-pw-grid",
+                            "short_label": "On2 雙人",
+                            "series_label": "Salsa On2 Partnerworks",
+                            "list_name": "On2 雙人百式總表",
+                            "list_url": "../../on2/partnerwork/",
+                            "moves": pw_moves,
+                        }
+                    ],
+                }
+            )
+
+    all_entries = fw_entries + pw_entries
+    all_families = [e["fam"] for e in all_entries]
+    for i, entry in enumerate(all_entries):
+        prev_fam = all_families[i - 1] if i > 0 else None
+        next_fam = all_families[i + 1] if i < len(all_families) - 1 else None
+        build_family_page(
+            entry["fam"],
+            entry["kind"],
+            entry["sections"],
+            all_families,
+            prev_fam,
+            next_fam,
+        )
+
+    build_families_index_page(fw_entries, pw_entries)
+
     print(
         f"✅ 已成功生成：On2 Footworks ({len(data['footworkMoves'])} 招)、"
         f"On2 Partnerworks ({len(data['partnerworkMoves'])} 招)、"
-        f"On1 Footworks ({len(data['on1FootworkMoves'])} 招)"
+        f"On1 Footworks ({len(data['on1FootworkMoves'])} 招)、"
+        f"動作家族專頁 ({len(all_entries)} 類 + 總覽頁)"
     )
 
 

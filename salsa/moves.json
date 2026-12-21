@@ -20,61 +20,91 @@
       "id": "suzy-q",
       "label": "Suzy Q 類",
       "en": "Suzy Q Family",
-      "desc": "交叉踏步與重心左右移轉家族，Salsa On2 最具代表性的核心 Shines 語彙。"
+      "desc": "交叉踏步與重心左右移轉家族，Salsa On2 最具代表性的核心 Shines 語彙。",
+      "focus": "前腳交叉踏地時膝蓋保持微彎彈性，髖關節與胸腔自然反向扭轉，避免上下跳動或身體前傾。",
+      "music": "適合中快板 Montuno、管樂齊奏（Mambo section）或需要橫向換位的 Shines 段落。",
+      "practiceTip": "先練穩原地 Suzy Q（1-2-3 / 5-6-7 重心完整轉移），再依序加上 Suzy Q Plus、on the Run 與 Downtown 等行進變化。"
     },
     {
       "id": "flare",
       "label": "Flare 類",
       "en": "Flare Family",
-      "desc": "腿部畫圓掃腿與擺盪家族，強調髖關節延展與視覺張力。"
+      "desc": "腿部畫圓掃腿與擺盪家族，強調髖關節延展與視覺張力。",
+      "focus": "支撐腳軸心穩定、核心收緊，掃腿由髖關節帶動畫圓，讓重心確實落在支撐腿腳掌內側。",
+      "music": "適合強拍清楚的重音段落、Break 或想在 Shines 裡做視覺停頓亮點的樂句。",
+      "practiceTip": "由 Half Flare 與 Monti Flare 建立掃腿軌跡，再進階到 Full Flare 與雙重提昇變化，放慢拍速確保腳踝不拖地。"
     },
     {
       "id": "pachanga",
       "label": "Pachanga 類",
       "en": "Pachanga Family",
-      "desc": "源自古巴的膝蓋彈跳、滑步與雙腳交替律動。"
+      "desc": "源自古巴的膝蓋彈跳、滑步與雙腳交替律動。",
+      "focus": "關鍵在「重心微傾＋膝蓋前後彈性」的持續律動（bounce），而非硬踩腳跟；保持肩膀放鬆下沉。",
+      "music": "最適合帶有 Charanga、長笛／小提琴編曲或輕快切分鼓點的 Pachanga 與老派 Mambo。",
+      "practiceTip": "先用 Single Pachanga 找到單邊彈跳與踩點節奏，再接 Double Pachanga、Walk 與 Wakana 等組合。"
     },
     {
       "id": "crossover",
       "label": "Crossover 交叉行進類",
       "en": "Crossovers & Walks",
-      "desc": "前後交叉換位與橫向、縱向行進腳步。"
+      "desc": "前後交叉換位與橫向、縱向行進腳步。",
+      "focus": "每一步交叉都要清楚區分「重心腳」與「移動腳」，並讓骨盆順著前進方向自然打開。",
+      "music": "適合人聲主歌過渡、空間移動或準備切換面向與方向的樂句。",
+      "practiceTip": "建議搭配 Basic 與 Front Double Cross 串成八拍循環，確認順向 Crossover 與 Reverse Crossover 的腳掌角度。"
     },
     {
       "id": "swing",
       "label": "Swing 擺盪類",
       "en": "Swing Family",
-      "desc": "重心擺盪與圓弧方向切換步法。"
+      "desc": "重心擺盪與圓弧方向切換步法。",
+      "focus": "利用軀幹與手臂的慣性做出圓弧擺盪，避免只用腳尖硬轉造成膝蓋壓力。",
+      "music": "適合流暢連貫、帶有搖擺感的樂句，或從直線 Shines 切換為圓弧面向時使用。",
+      "practiceTip": "從 Half Swing 與 Swing 3-7 練起，體會 3、7 拍重心擺出與收回的弧線，再挑戰 Full / Circular Swing。"
     },
     {
       "id": "turns-spins",
       "label": "Turns & Spins 旋轉類",
       "en": "Turns, Spirals & Pivots",
-      "desc": "單人自轉、螺旋轉（Spiral）與軸心轉（Pivot / Hook）。"
+      "desc": "單人自轉、螺旋轉（Spiral）與軸心轉（Pivot / Hook）。",
+      "focus": "先鎖定視覺焦點（Spotting），雙臂靠近身體中軸，軸心轉時重心確實放在前腳掌（ball of the foot）。",
+      "music": "適合樂句收尾的 4–8 拍加速點，或歌曲進入高能量副歌前的轉折。",
+      "practiceTip": "先確認 Spiral 與 Broken Left Turn 的重心停頓，再練 Hook Turn 與連續旋轉；轉完保持能立刻接回 Basic。"
     },
     {
       "id": "kicks-taps",
       "label": "Kicks & Taps 踢點類",
       "en": "Kicks, Flicks & Taps",
-      "desc": "踢腿、勾腳（Flick）、點地（Tap）與切分頓點。"
+      "desc": "踢腿、勾腳（Flick）、點地（Tap）與切分頓點。",
+      "focus": "所有 Tap 都是「點地不放重心」，踢腳與勾腳（Flick）講究收腿速度比踢出去的高度更重要。",
+      "music": "適合打擊樂（Timbales / Conga / Bongo）特別明顯、需要卡點與切分趣味的段落。",
+      "practiceTip": "練習時默念每拍的重心腳，先用慢速抓穩 Toe Heel Tap 與 Flick Side Basic，再逐步提高脆度與速度。"
     },
     {
       "id": "clave-rhythm",
       "label": "Clave 節奏音樂性類",
       "en": "Clave & Syncopation",
-      "desc": "對準 2-3 / 3-2 Clave、Changui 與 Son 節奏型的腳步。"
+      "desc": "對準 2-3 / 3-2 Clave、Changui 與 Son 節奏型的腳步。",
+      "focus": "先聽出樂曲中 Clave、Conga 與 Tumbao 的位置，讓腳步的頓點去貼合真實樂器而非硬數 1-8。",
+      "music": "適合音樂性表現、Son / Changui 風格編曲，以及明顯能聽見 Clave 拍型的段落。",
+      "practiceTip": "建議邊拍手打 2-3 / 3-2 Clave 邊踩 2123 與 Changui，錄影回看自己的重音是否與鼓點同步。"
     },
     {
       "id": "partner-mirror",
       "label": "Partnerwork 對應類",
       "en": "Partnerwork Shines",
-      "desc": "在 Solo 狀態練習雙人引帶與跟隨（CBL / Inside / Outside Turn）的腳步。"
+      "desc": "在 Solo 狀態練習雙人引帶與跟隨（CBL / Inside / Outside Turn）的腳步。",
+      "focus": "即使沒有舞伴，也要想像對方的軌跡與槽線（slot），維持正確的面對方向與腳步開合。",
+      "music": "適合暖身或雙人課前的獨立腳步校準，任何中速 Salsa 歌曲皆適用。",
+      "practiceTip": "將 Leader 與 Follower 兩邊腳步都踩一遍，能大幅提升 Social 舞池中的換位空間感與預判能力。"
     },
     {
       "id": "classic-style",
       "label": "Classic 經典大招類",
       "en": "Classic & Signature",
-      "desc": "經典 Mambo 致敬、身體律動與特色造型步法。"
+      "desc": "經典 Mambo 致敬、身體律動與特色造型步法。",
+      "focus": "這類招式辨識度高，核心在「姿態、眼神與身體律動」的完整性，而不只是把腳步踩對。",
+      "music": "適合用來作為個人 Shines 亮點、致敬經典樂曲段落或舞會互動即興。",
+      "practiceTip": "此家族共 22 招，建議每次只挑 2–3 招代表造型（如 Freddy Mambo Jazz、Play the Bongos）反覆練到自然流露。"
     }
   ],
   "partnerworkRoadmap": {
@@ -1102,19 +1132,28 @@
       "id": "right-turn",
       "label": "Right Turn 類（右轉系）",
       "en": "Right Turn Family",
-      "desc": "以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。"
+      "desc": "以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。",
+      "focus": "準備拍（prep）與手部框架（frame）高度要穩定，右轉時順著舞伴頭頂畫圓而非硬拉手腕。",
+      "music": "適合副歌與能量上揚的段落，清楚傳達旋轉方向並預留安全落點。",
+      "practiceTip": "先穩固單純 Right Turn 與 Outside Turn 的軸線距離，再逐步疊加 Copa、Shadow 或雙手變化。"
     },
     {
       "id": "left-turn",
       "label": "Left Turn 類（左轉系）",
       "en": "Left Turn Family",
-      "desc": "以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。"
+      "desc": "以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。",
+      "focus": "Leader 及時讓出槽線（slot）並維持順暢的軌道引帶，Follower 在每拍落腳時保持中心收斂。",
+      "music": "適合流動感強、需要連續換位或展現圓滑旋轉張力的樂句。",
+      "practiceTip": "先將 Crossbody Lead Inside Turn 練到零碰撞，再挑戰 360、Loop 等需要雙方同步調整距離的組合。"
     },
     {
       "id": "foundation-cbl",
       "label": "Foundation & CBL 基礎換位類",
       "en": "Foundation & CBL",
-      "desc": "Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。"
+      "desc": "Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。",
+      "focus": "張力（connection）來自背部與核心延伸而非手指捏緊，每一步重心轉移清楚是所有進階招式的前提。",
+      "music": "適合整首曲子的起手暖身、樂句之間的呼吸與重整節奏。",
+      "practiceTip": "每次練舞前用 5 分鐘把 Basic、Side Step 與 Crossbody Lead 的距離與框架校準，雙人流暢度會明顯升級。"
     }
   ],
   "partnerworkMoves": [

@@ -14,7 +14,53 @@
 
     let activeFamily = 'all';
 
-    function applyFilters() {
+    function syncUrlState(query) {
+      // 將篩選群組與搜尋字詞寫回網址查詢參數，從家族專頁按「返回」時才不會遺失原本篩選狀態
+      if (!window.history || !window.history.replaceState) return;
+      const params = new URLSearchParams(window.location.search);
+      if (activeFamily && activeFamily !== 'all') {
+        params.set('family', activeFamily);
+      } else {
+        params.delete('family');
+      }
+      if (query) {
+        params.set('q', query);
+      } else {
+        params.delete('q');
+      }
+      const nextSearch = params.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+
+    function updateFamilyBanner(btn) {
+      if (!familyBanner) return;
+      const desc = btn ? btn.dataset.desc || '' : '';
+      const familyUrl = btn ? btn.dataset.familyUrl || '' : '';
+      const familyName = btn ? (btn.dataset.familyLabel || '').trim() : '';
+
+      if (activeFamily === 'all' || (!desc && !familyUrl)) {
+        familyBanner.hidden = true;
+        familyBanner.innerHTML = '';
+        return;
+      }
+
+      familyBanner.innerHTML = '';
+      const textEl = document.createElement('span');
+      textEl.textContent = desc;
+      familyBanner.appendChild(textEl);
+
+      if (familyUrl) {
+        const link = document.createElement('a');
+        link.className = 'family-banner-link';
+        link.href = familyUrl;
+        link.textContent = `前往 ${familyName || '家族'} 專頁（練習要訣 / 對照） →`;
+        familyBanner.appendChild(link);
+      }
+      familyBanner.hidden = false;
+    }
+
+    function applyFilters(shouldSyncUrl) {
       const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
       let visibleCount = 0;
 
@@ -34,6 +80,7 @@
 
       if (countLabel) countLabel.textContent = `顯示 ${visibleCount} / ${cards.length} 招`;
       if (emptyState) emptyState.hidden = visibleCount > 0;
+      if (shouldSyncUrl) syncUrlState(query);
     }
 
     if (filterContainer) {
@@ -47,22 +94,35 @@
           el.setAttribute('aria-pressed', el === btn ? 'true' : 'false');
         });
 
-        const desc = btn.dataset.desc || '';
-        if (familyBanner) {
-          if (activeFamily !== 'all' && desc) {
-            familyBanner.textContent = desc;
-            familyBanner.hidden = false;
-          } else {
-            familyBanner.hidden = true;
-          }
-        }
-
-        applyFilters();
+        updateFamilyBanner(btn);
+        applyFilters(true);
       });
     }
 
     if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', () => applyFilters(true));
+    }
+
+    // 載入頁面時還原網址中的 ?family= 與 ?q= 狀態，支援分享篩選結果與返回保留狀態
+    const initParams = new URLSearchParams(window.location.search);
+    const initQuery = initParams.get('q') || '';
+    const initFamily = initParams.get('family') || 'all';
+    if (searchInput && initQuery) {
+      searchInput.value = initQuery;
+    }
+    if (filterContainer && initFamily !== 'all') {
+      const targetBtn = filterContainer.querySelector(`.filter-pill[data-family="${CSS.escape(initFamily)}"]`);
+      if (targetBtn) {
+        activeFamily = initFamily;
+        filterContainer.querySelectorAll('.filter-pill').forEach((el) => {
+          el.classList.toggle('is-active', el === targetBtn);
+          el.setAttribute('aria-pressed', el === targetBtn ? 'true' : 'false');
+        });
+        updateFamilyBanner(targetBtn);
+      }
+    }
+    if (initQuery || initFamily !== 'all') {
+      applyFilters(false);
     }
   });
 
