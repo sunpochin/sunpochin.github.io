@@ -13,7 +13,9 @@ scripts/build-flamenco.py — Flamenco 佛拉明哥與舊部落格典藏（/flam
 
 import html
 import json
+import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -377,9 +379,57 @@ def build_index_page(posts: list[dict]) -> str:
 """
 
 
+def build_flamenco_sitemap(posts: list[dict], today_iso: str) -> str:
+    """產出包含 /flamenco/ 入口與全部 616 篇靜態文章頁的 sitemap-flamenco.xml。
+
+    為何獨立拆出 sitemap-flamenco.xml：
+    616 篇歷史典藏與主站頁面更新頻率不同，獨立子地圖可由建置腳本全自動維護精確 lastmod，
+    同時避免人工維護主站 sitemap 時誤刪或遺漏任何一篇文章網址。
+    """
+    entries = [
+        (
+            "  <url>\n"
+            f"    <loc>{SITE_BASE}/flamenco/</loc>\n"
+            f"    <lastmod>{today_iso}</lastmod>\n"
+            "    <changefreq>monthly</changefreq>\n"
+            "    <priority>0.9</priority>\n"
+            "  </url>"
+        )
+    ]
+    for p in posts:
+        lastmod = (p.get("updated") or p.get("published") or p["date"])[:10]
+        loc = html.escape(f"{SITE_BASE}/flamenco/posts/{p['slug']}.html")
+        entries.append(
+            "  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            "    <changefreq>yearly</changefreq>\n"
+            "    <priority>0.7</priority>\n"
+            "  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+
+
+def sync_sitemap_index_lastmod(today_iso: str) -> None:
+    """同步更新 sitemap_index.xml 與向下相容 sitemap.xml 中的 sitemap-flamenco.xml lastmod。"""
+    pattern = r"(<loc>https://sunpochin\.github\.io/sitemap-flamenco\.xml</loc>\s*<lastmod>)[^<]+(</lastmod>)"
+    for idx_name in ("sitemap_index.xml", "sitemap.xml"):
+        idx_path = REPO_ROOT / idx_name
+        if idx_path.exists():
+            idx_text = idx_path.read_text(encoding="utf-8")
+            updated = re.sub(pattern, rf"\g<1>{today_iso}\g<2>", idx_text, count=1)
+            idx_path.write_text(updated, encoding="utf-8")
+
+
 def main() -> None:
     posts = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     POSTS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    today_iso = date.today().isoformat()
 
     # 1. 生成 616 篇靜態 HTML
     for i, post in enumerate(posts):
@@ -418,7 +468,16 @@ def main() -> None:
     # 4. 生成總覽頁 index.html
     (FLAMENCO_ROOT / "index.html").write_text(build_index_page(posts), encoding="utf-8")
 
-    print(f"✅ 已生成 {len(posts)} 篇 Flamenco 典藏頁面、posts-index.json、search-index.json 與 index.html")
+    # 5. 生成全量 sitemap-flamenco.xml 並同步 sitemap_index.xml
+    (REPO_ROOT / "sitemap-flamenco.xml").write_text(
+        build_flamenco_sitemap(posts, today_iso), encoding="utf-8"
+    )
+    sync_sitemap_index_lastmod(today_iso)
+
+    print(
+        f"✅ 已生成 {len(posts)} 篇 Flamenco 典藏頁面、posts-index.json、"
+        "search-index.json、index.html 與 sitemap-flamenco.xml"
+    )
 
 
 if __name__ == "__main__":

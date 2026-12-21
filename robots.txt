@@ -1,19 +1,51 @@
 # 允許所有搜尋引擎與 AI 爬蟲索引公開內容，但排除知識專區的文章範本頁
+# 為何同時為各主流與 AI 搜尋爬蟲單獨宣告規則：
+# 1. RFC 9309 規範下，特定 User-agent 區塊不會繼承 User-agent: * 的規則，因此每組皆補上 Disallow: _template.html 避免誤抓範本。
+# 2. 明確放行 OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-SearchBot 等 AI 搜尋引擎，避免雲端快取或預設策略誤判。
 User-agent: *
 Allow: /
 Disallow: /dance/knowledge/_template.html
 
-# 明確歡迎主流 AI 搜尋與研究爬蟲抓取公開教學與作品集
+# 主流傳統搜尋引擎
+User-agent: Googlebot
+Allow: /
+Disallow: /dance/knowledge/_template.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dance/knowledge/_template.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /dance/knowledge/_template.html
+
+# AI 搜尋引擎與引用爬蟲（OpenAI / Perplexity / Anthropic / Google）
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dance/knowledge/_template.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dance/knowledge/_template.html
+
 User-agent: GPTBot
 Allow: /
+Disallow: /dance/knowledge/_template.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /dance/knowledge/_template.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dance/knowledge/_template.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /dance/knowledge/_template.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /dance/knowledge/_template.html
 
-Sitemap: https://sunpochin.github.io/sitemap.xml
+Sitemap: https://sunpochin.github.io/sitemap_index.xml
