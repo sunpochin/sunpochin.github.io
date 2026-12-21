@@ -671,3 +671,45 @@ life/
 | :--- | :--- |
 | **只抓有 `flamenco` 標籤的文章、捨棄其餘文章** | 許多早年佛拉明哥文章未打 `flamenco` 標籤（僅標記曲式或歌者名），且使用者希望完整備份舊站；採全量 616 篇抓取並提供分類與子篩選才不遺漏任何紀錄。 |
 | **將 616 張卡片與全文直接塞入 `flamenco/index.html`** | 會讓單一 HTML 超過 1.5 MB 且初始 DOM 過肥；拆分為靜態首頁 30 篇 + `posts-index.json` + 懶載入 `search-index.json` 兼顧首屏速度與完整檢索。 |
+
+---
+
+## 26. SEO / AIEO Phase 1：基礎爬蟲解鎖與舊站權重移轉（Issues #104–#108）
+
+### 26.1 問題背景
+完成 616 篇 `/flamenco/` 典藏搬遷後，全站突破 710 個公開頁面，但仍存在五大搜尋與 AI 爬蟲瓶頸：
+1. `sitemap.xml` 僅收錄 `/flamenco/` 首頁，未暴露 616 篇獨立文章網址與 `lastmod`，且 `robots.txt` 尚未明確放行新一代 AI 搜尋爬蟲（`OAI-SearchBot`、`ChatGPT-User`、`Claude-SearchBot`、`Applebot`）。
+2. `/flamenco/index.html` 為兼顧首屏效能僅靜態輸出前 30 篇，第 31–616 篇仰賴 `flamenco.js` 動態分頁，導致不執行 JavaScript 的 AI 搜尋爬蟲幾乎看不到 95% 歷史文章。
+3. 各分區頁面的 Schema.org `Person` 定義各自為政且缺少統一 `@id`、`sameAs` 與完整跨領域 `knowsAbout`，搜尋與 AI 知識圖譜難以將「前端工程師」與「佛拉明哥／拉丁音樂研究者」聚合為同一實體。
+4. 舊部落格 `flamenco-pachinko.blogspot.com` 累積近 20 年網域權重與外鏈，尚未建立跨網域 Canonical 訊號與訪客搬遷導流橋接。
+5. 靜態站點每次發布新內容需被動等待 Bing / Google 重新爬取，影響 ChatGPT Search（底層依賴 Bing）的收錄時效。
+
+### 26.2 設計決策與實作架構
+1. **分拆式 Sitemap Index 與 RFC 9309 `robots.txt`（#104）**：
+   - 建立 `sitemap_index.xml` 指向 `sitemap-main.xml`（主站 93 頁，由 `scripts/build-blog.py` 維護部落格區塊）與 `sitemap-flamenco.xml`（由 `scripts/build-flamenco.py` 每次自動產出 `/flamenco/`、`/flamenco/archive/` 與全部 616 篇含精確 `lastmod` 之獨立網址）。
+   - 因 GitHub Pages 無法為 `sitemap.xml` 設定 HTTP 301 重定向，將原 `sitemap.xml` 升級為與 `sitemap_index.xml` 內容一致之合法 `<sitemapindex>`，確保既有 Search Console 提交不中斷且立即解鎖 616 篇文章。
+   - `robots.txt` 指向 `sitemap_index.xml`，並逐一放行 `Googlebot`、`Bingbot`、`Applebot`、`OAI-SearchBot`、`ChatGPT-User`、`GPTBot`、`PerplexityBot`、`Claude-SearchBot`、`ClaudeBot`、`Google-Extended`；依 RFC 9309 規則於每組皆明確保留 `Disallow: /dance/knowledge/_template.html`。
+2. **零 JS 純靜態全目錄頁 `/flamenco/archive/`（#105）**：
+   - 於 `scripts/build-flamenco.py` 新增 `build_archive_page()`，依年份（2024 → 2005）直接輸出全部 616 篇 `<a href="../posts/<slug>.html">` 純 HTML 清單、日期與精簡分類標籤，並內嵌 `CollectionPage` + `BreadcrumbList` JSON-LD。
+   - 全頁零可執行 `<script>`、檔案僅約 175.5 KB（遠低於 200 KB 上限），並於 `/flamenco/index.html` 頁首與分頁列下方、文章頁尾、`sitemap-flamenco.xml` 及 `llms.txt` 全面串聯。
+3. **全站統一 Personal Entity Graph（#106）**：
+   - 新增 `scripts/person_entity.py` 作為唯一事實來源，定義 Canonical `"@id": "https://sunpochin.github.io/#person"`、已驗證之 `sameAs`（GitHub、LinkedIn、Spotify、舊 Blogger、Hashnode）與跨領域 `knowsAbout`（前端架構、TypeScript、自動化測試、Flamenco、Salsa Musicality、Brazilian Zouk、Fado、Sevdah 等）。
+   - 四大主入口頁（`/`、`/work/`、`/dance/`、`/flamenco/`）在 `@graph` 中保留完整 `Person` 節點；其餘 707 個公開文章與子頁（涵蓋 `build-blog.py`、`build-flamenco.py`、`build-glossary.py` 與靜態知識／Svetlana 頁面）採用含 `@type`、`@id`、`name`、`url` 之精簡參照，兼顧跨頁知識圖譜串聯與單頁 Google Rich Results 驗證不缺 `name` 欄位。
+   - 內建 `python3 scripts/person_entity.py --check` 自動化稽核指令，可於 1 秒內驗證全站 711 個公開 HTML 的 JSON-LD 語法與實體參照一致性。
+4. **Blogger 舊站單行外部腳本橋接（#107）**：
+   - `scripts/build-flamenco.py` 自動產出 `flamenco/blogger-map.json`（616 筆純 pathname → 新站網址對照表，相容 `.blogspot.tw` 等區域網域與 `?m=1` 行動版參數）與 `flamenco/blogger-bridge.js`。
+   - 橋接腳本非同步讀取對照表後優先覆寫／插入 `<link rel="canonical">` 供 Googlebot WRS 辨識搬遷，並注入獨立樣式前綴之頂部搬遷橫幅；預留 `AUTO_REDIRECT` 開關、`data-auto-redirect="true"` 屬性與 `?noredirect=1` 除錯豁免參數，以及網路失敗／未知路徑安全退回 `/flamenco/`。
+   - 撰寫 [`docs/blogger-migration-guide.md`](docs/blogger-migration-guide.md) 提供 30 秒一次性貼上步驟與未來純靜態 XML Canonical 升級路線。
+5. **GitHub Actions IndexNow 自動推播與驗證清單（#108）**：
+   - 於根目錄建立公開網域驗證檔 `fd997637de0948b188f55f93c2aa50f6.txt`（依 IndexNow 協議刻意公開，非機密憑證）。
+   - 新增零依賴推播腳本 `scripts/submit-indexnow.py` 與 `.github/workflows/indexnow.yml`：當 `main` 分支有 `.html` 新增或修改時自動透過 `git diff` 篩出公開頁（自動略過 `_template.html`、`meta refresh` 跳轉頁與 `noindex` 頁），單次自動推播上限 100 筆（優先淺層入口頁），並以腳本內異常攔截 + `continue-on-error: true` 雙重防呆確保不阻擋部署；同時支援 `workflow_dispatch`（預設 `core` 12 個核心入口與 `dry_run` 模式）。
+   - 撰寫 [`docs/search-console-setup.md`](docs/search-console-setup.md) 供站長於上線後 5 分鐘完成 GSC、Bing Webmaster Tools 與 IndexNow 端對端驗證。
+
+### 26.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **把 616 篇 Flamenco 網址全部塞回單一 `sitemap.xml`** | 單檔將突破 4,300 行且 `build-blog.py` 與 `build-flamenco.py` 容易互相覆寫；拆分 `sitemap_index.xml` → `sitemap-main.xml` + `sitemap-flamenco.xml` 更利於 GSC 分區診斷與獨立自動化維護。 |
+| **在 707 篇子頁僅寫 `"author": {"@id": "..."}` 而不附 `name`** | Google Rich Results Test 針對單頁獨立檢查 `Article` / `BlogPosting` 結構化資料時，缺少 `author.name` 會產生警告；採精簡四欄位（`@type`、`@id`、`name`、`url`）可同時滿足跨頁圖譜與單頁驗證。 |
+| **在 `sameAs` 臆測尚未提供的 Instagram / YouTube 個人頻道網址** | 錯誤或 404 的 `sameAs` 會污染實體圖譜可信度；現階段僅放入經 GitHub Profile 與站內實證的 5 個真實官方檔案，日後補齊新帳號時只需編輯 `scripts/person_entity.py` 單檔即可同步。 |
+| **於 repo 根目錄直接新增 616 份 `/YYYY/MM/*.html` 舊 Blogger 路徑跳轉檔** | 會大幅污染主站根目錄結構且維護成本高；先採零侵入的單行 `blogger-bridge.js` 即可完成 Canonical 與導流，並於 `docs/blogger-migration-guide.md` 保留進階靜態 XML 升級方案供日後按需評估。 |
+| **在 `.github/workflows/indexnow.yml` 內用純 Bash/jq 手拼 JSON 與路徑過濾** | Bash 處理含空白／特殊字元檔名、HTML 內容 `meta refresh` 檢查與本機 `--dry-run` 測試均較脆弱；改以零依賴 `scripts/submit-indexnow.py` 更易測試與維護。 |

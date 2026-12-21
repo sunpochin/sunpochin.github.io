@@ -1,0 +1,67 @@
+# .github/workflows/indexnow.yml — IndexNow 自動推播工作流程
+# 為何建立此 Workflow：
+# ChatGPT Search 底層高度依賴 Bing 索引；當 main 分支有公開 HTML 新增或更新時，
+# 自動透過 IndexNow 協議通知 Bing / Yandex / Seznam，讓新內容在數小時內進入索引。
+# 加上 continue-on-error 防呆，確保外部 API 偶發異常絕不阻擋靜態網站部署流程。
+
+name: IndexNow Auto-Notify
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "要推播的網址（留空或填 core 代表推播全站 12 個核心入口頁；可填多個以逗號或換行分隔）"
+        required: false
+        default: "core"
+        type: string
+      dry_run:
+        description: "僅檢視將送出的 JSON Payload，不實際呼叫 IndexNow API"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # 保留完整歷史，確保 multi-commit merge push 時 git diff before..after 不會失敗
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Notify IndexNow (Bing / Yandex / Seznam)
+        # 雙重防呆：即使腳本內部已攔截 HTTP 錯誤，仍加 continue-on-error 確保永不影響 repo 綠燈狀態
+        continue-on-error: true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          INPUT_URLS: ${{ inputs.urls }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          EXTRA_ARGS=()
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            EXTRA_ARGS+=(--manual-urls "${INPUT_URLS:-core}")
+            if [[ "$INPUT_DRY_RUN" == "true" ]]; then
+              EXTRA_ARGS+=(--dry-run)
+            fi
+          fi
+          python3 scripts/submit-indexnow.py "${EXTRA_ARGS[@]}"
