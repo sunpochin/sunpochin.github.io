@@ -559,6 +559,8 @@ def render_article_page(post: Post, prev_post: Post | None, next_post: Post | No
 
     yt_script = '  <script defer src="../../knowledge/yt-lite.js"></script>\n' if post.has_youtube else ""
     og_image_tag = f'  <meta property="og:image" content="{html.escape(post.cover, quote=True)}">\n' if post.cover else ""
+    # 為歌詞分類加上專屬 class，讓雙語逐句翻譯能套用成對排版而不影響其他文章的通用 blockquote
+    article_cls = "article-body is-lyrics-article" if post.group == "lyrics" else "article-body"
 
     return f"""<!--
   檔案用途：雙人舞部落格單篇文章頁（由 scripts/build-blog.py 依據 dance/blog/posts/{post.folder}/{post.slug}.md 自動生成）
@@ -656,7 +658,7 @@ def render_article_page(post: Post, prev_post: Post | None, next_post: Post | No
 
   <main class="main-content">
     <div class="article-container">
-      <article class="article-body">
+      <article class="{article_cls}">
 {cover_block}
 {post.body_html}
 

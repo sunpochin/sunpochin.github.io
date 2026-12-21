@@ -465,6 +465,34 @@
   margin-bottom: 0;
 }
 
+/* ==========================================================================
+   雙語歌詞排版強化（UI/UX Pro Max 編輯對照層級：僅套用於歌詞分類文章）
+   為何不用通用 blockquote 灰底大框：逐句翻譯若套用預設引文框，會產生數十個厚重灰底方塊與過大間距，打斷閱讀韻律。
+   改以「緊密成對＋細天藍導引線＋高對比色階」呈現，讓原文與中文譯文一眼成雙。
+   ========================================================================== */
+.article-body.is-lyrics-article p:has(+ blockquote) {
+  margin: 1.15rem 0 0.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 1.03rem;
+  line-height: 1.55;
+}
+
+.article-body.is-lyrics-article p + blockquote {
+  margin: 0 0 0.95rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 2.5px solid var(--accent-primary-border);
+  background: transparent;
+  border-radius: 0;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.article-body.is-lyrics-article p + blockquote p {
+  margin: 0;
+}
+
 .article-body hr {
   border: none;
   border-top: 1px solid var(--border-subtle);
