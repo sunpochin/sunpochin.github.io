@@ -650,3 +650,24 @@ life/
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
 | **批次為所有 60 篇舊文章強行補寫「導讀表＋FAQ」正文** | 短篇樂評或單段訪談摘要本就精簡，硬塞重複樣板反而稀釋原創內容價值且增加維護負擔；由生成器統一補強結構化 Schema 才是零維護成本的正解。 |
+
+---
+
+## 25. Flamenco 佛拉明哥與舊部落格典藏分區（`/flamenco/`）
+
+### 25.1 背景與目標
+將 2005–2024 年累積於 Blogger（`https://flamenco-pachinko.blogspot.com/`）的 616 篇文章完整抓取備份至站內獨立分區 `/flamenco/`，並以 Flamenco 佛拉明哥（440 篇）為核心分類主軸，同時保留世界音樂（Fado / Sevdah / Tango，63 篇）、Salsa/Bachata/Zouk（41 篇）與早期隨筆（72 篇）。
+
+### 25.2 設計決策與架構
+1. **Single Source of Truth（`flamenco/data/posts.json`）＋ 零依賴生成器（`scripts/build-flamenco.py`）**：
+   - 透過 Blogger JSON Feed 分頁抓取全部 616 篇文章並本地備份 4 張 Blogger 圖片至 `flamenco/assets/images/`，消除外部圖床失效風險。
+   - 清除早期 2010 年失效 Flash `<object>` 嵌入，並自動萃取文章內 YouTube 連結轉為 **Lite YouTube Embed**（靜態縮圖 + 點擊載入 `iframe`，複用 `dance/knowledge/yt-lite.js`）。
+2. **首屏 SEO ＋ 616 篇高效能分頁與懶載入全文檢索**：
+   - `flamenco/index.html` 靜態輸出最新 30 篇文章卡片確保零 JS 可讀性與 SEO，前端 `flamenco/flamenco.js` 透過輕量 `posts-index.json`（288 KB）提供 616 篇分類／子主題／年份篩選與每頁 30 篇分頁，避免一次在 DOM 渲染 616 張卡片造成卡頓。
+   - 全文搜尋（`search-index.json`，1.2 MB）在使用者聚焦或輸入搜尋框時才懶載入，並沿用 NFD 去重音正規化比對西班牙文／葡萄牙文重音字（如 `alegría` / `Camarón`）。
+
+### 25.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **只抓有 `flamenco` 標籤的文章、捨棄其餘文章** | 許多早年佛拉明哥文章未打 `flamenco` 標籤（僅標記曲式或歌者名），且使用者希望完整備份舊站；採全量 616 篇抓取並提供分類與子篩選才不遺漏任何紀錄。 |
+| **將 616 張卡片與全文直接塞入 `flamenco/index.html`** | 會讓單一 HTML 超過 1.5 MB 且初始 DOM 過肥；拆分為靜態首頁 30 篇 + `posts-index.json` + 懶載入 `search-index.json` 兼顧首屏速度與完整檢索。 |

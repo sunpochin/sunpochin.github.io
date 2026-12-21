@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""
+scripts/build-flamenco.py — Flamenco 佛拉明哥與舊部落格典藏（/flamenco/）靜態頁面生成腳本
+
+為何需要此腳本：
+1. 以 flamenco/data/posts.json（自 https://flamenco-pachinko.blogspot.com/ 完整備份之 616 篇文章）為唯一資料來源，
+   一次生成總覽頁（flamenco/index.html）、616 篇獨立靜態文章頁（flamenco/posts/*.html）、
+   輕量篩選索引（flamenco/posts-index.json）與全文搜尋索引（flamenco/search-index.json）。
+2. 零外部套件依賴（僅使用 Python 標準函式庫），確保在本機與 CI 皆可快速重現。
+3. 所有內含 YouTube 影片的文章一律生成 Lite YouTube Embed（靜態封面圖＋點擊才載入 iframe），
+   嚴格遵守 docs/ai/frontend-performance.md 規範。
+"""
+
+import html
+import json
+from collections import Counter
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FLAMENCO_ROOT = REPO_ROOT / "flamenco"
+DATA_PATH = FLAMENCO_ROOT / "data" / "posts.json"
+POSTS_OUT_DIR = FLAMENCO_ROOT / "posts"
+SITE_BASE = "https://sunpochin.github.io"
+
+CAT_LABELS = {
+    "flamenco": "💃 Flamenco 佛拉明哥",
+    "world": "🌍 世界音樂",
+    "latin": "🎵 Salsa / 拉丁",
+    "life": "📝 隨筆與其他",
+}
+
+
+def render_lite_youtube(yt_id: str, title: str) -> str:
+    """輸出符合全站效能規範的 Lite YouTube Embed HTML 片段（不含靜態 iframe）。"""
+    safe_id = html.escape(yt_id, quote=True)
+    safe_title = html.escape(title, quote=True)
+    return (
+        f'<div class="video-wrapper" data-yt-id="{safe_id}" data-yt-title="{safe_title}">'
+        f'<button type="button" class="yt-lite-trigger" aria-label="播放影片：{safe_title}">'
+        f'<img src="https://i.ytimg.com/vi/{safe_id}/hqdefault.jpg" alt="{safe_title}" loading="lazy" decoding="async">'
+        f'<span class="yt-lite-play" aria-hidden="true">'
+        f'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+        f"</span></button></div>"
+    )
+
+
+def build_post_page(post: dict, prev_post: dict | None, next_post: dict | None) -> str:
+    title_esc = html.escape(post["title"])
+    desc_esc = html.escape(post["excerpt"] or post["title"], quote=True)
+    date_esc = html.escape(post["date"])
+    cat_label = CAT_LABELS.get(post["category"], post["category"])
+    canonical = f"{SITE_BASE}/flamenco/posts/{post['slug']}.html"
+
+    # 若文章含 YouTube 影片，最多於文首呈現前 3 支 Lite Embed 播放器，避免過多 DOM
+    yt_ids = post.get("youtube_ids") or []
+    videos_html = ""
+    has_yt = len(yt_ids) > 0
+    if has_yt:
+        embeds = "\n".join(
+            render_lite_youtube(vid, post["title"]) for vid in yt_ids[:3]
+        )
+        videos_html = f'<section class="flamenco-video-stack" aria-label="相關影音">{embeds}</section>'
+
+    tags_html = "".join(
+        f'<span class="flamenco-tag">#{html.escape(t)}</span>'
+        for t in (post.get("tags") or [])
+    )
+    tags_block = (
+        f'<div class="flamenco-card-tags" style="margin-top: 0.75rem;">{tags_html}</div>'
+        if tags_html
+        else ""
+    )
+
+    orig_url = post.get("original_url") or "https://flamenco-pachinko.blogspot.com/"
+    orig_link = f'<a href="{html.escape(orig_url, quote=True)}" target="_blank" rel="noopener noreferrer">查看原 Blogger 存檔連結 ↗</a>'
+
+    nav_prev = (
+        f'<a href="./{html.escape(prev_post["slug"])}.html" class="article-nav-link prev">'
+        f'<span class="article-nav-label">← 較新一篇</span>'
+        f'<span class="article-nav-title">{html.escape(prev_post["title"])}</span></a>'
+        if prev_post
+        else "<div></div>"
+    )
+    nav_next = (
+        f'<a href="./{html.escape(next_post["slug"])}.html" class="article-nav-link next">'
+        f'<span class="article-nav-label">較舊一篇 →</span>'
+        f'<span class="article-nav-title">{html.escape(next_post["title"])}</span></a>'
+        if next_post
+        else "<div></div>"
+    )
+
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": post["title"],
+            "datePublished": post["published"],
+            "dateModified": post["updated"],
+            "url": canonical,
+            "inLanguage": "zh-TW",
+            "articleSection": cat_label,
+            "author": {
+                "@type": "Person",
+                "name": "孫柏青 SunPoChin (Pachinko)",
+                "url": f"{SITE_BASE}/",
+            },
+        },
+        ensure_ascii=False,
+    )
+
+    yt_script = (
+        '<script src="../../dance/knowledge/yt-lite.js" defer></script>'
+        if has_yt
+        else ""
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title_esc} | Flamenco 佛拉明哥典藏 | SunPoChin</title>
+  <meta name="description" content="{desc_esc}">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{html.escape(canonical, quote=True)}">
+  <meta property="og:title" content="{title_esc}">
+  <meta property="og:description" content="{desc_esc}">
+  <link rel="canonical" href="{html.escape(canonical, quote=True)}">
+  <script type="application/ld+json">{ld_json}</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="文章導覽">
+        <a href="../../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../dance/" class="nav-link">💃 Dance 雙人舞</a>
+          <a href="../" class="nav-link active" style="color: var(--flamenco-accent); font-weight: 700;">🌹 Flamenco 典藏</a>
+          <a href="../../salsa/" class="nav-link">📖 Salsa 字彙表</a>
+          <a href="../../work/" class="nav-btn">工程履歷 (/work/)</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container article-container">
+      <nav class="breadcrumb" aria-label="麵包屑導覽" style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        <a href="../../" style="color: inherit; text-decoration: none;">首頁</a> /
+        <a href="../../dance/" style="color: inherit; text-decoration: none;">Dance 雙人舞</a> /
+        <a href="../" style="color: var(--flamenco-accent); text-decoration: none; font-weight: 600;">Flamenco 佛拉明哥典藏</a>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <div class="flamenco-card-meta" style="margin-bottom: 0.75rem;">
+            <span class="flamenco-cat-badge" data-cat="{html.escape(post['category'])}">{cat_label}</span>
+            <time datetime="{date_esc}">{date_esc}</time>
+          </div>
+          <h1 class="article-title">{title_esc}</h1>
+          {tags_block}
+        </header>
+
+        {videos_html}
+
+        <div class="article-body flamenco-article-body">
+          {post["content_html"]}
+        </div>
+
+        <aside class="flamenco-origin-box">
+          <span>📚 收錄自 2005–2024 舊部落格完整備份（flamenco-pachinko.blogspot.com）</span>
+          {orig_link}
+        </aside>
+
+        <nav class="article-nav" aria-label="上下篇文章導覽" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+          {nav_prev}
+          {nav_next}
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2026 孫柏青 SunPoChin (Pachinko) &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+        <p class="footer-subtext"><a href="../">返回 Flamenco 典藏總覽</a> &bull; <a href="../../dance/">Dance 雙人舞門牌</a></p>
+      </div>
+    </div>
+  </footer>
+  {yt_script}
+</body>
+</html>
+"""
+
+
+def build_index_page(posts: list[dict]) -> str:
+    cat_counts = Counter(p["category"] for p in posts)
+    years = sorted({p["year"] for p in posts if p["year"].isdigit()}, reverse=True)
+    year_options = "\n".join(
+        f'<option value="{y}">{y} 年</option>' for y in years
+    )
+
+    # 預先靜態渲染最新 30 篇卡片供首屏快速顯示與零 JS 瀏覽
+    initial_cards = []
+    for p in posts[:30]:
+        cat_label = CAT_LABELS.get(p["category"], p["category"])
+        yt_count = len(p.get("youtube_ids") or [])
+        yt_badge = (
+            f'<span class="flamenco-yt-badge">▶ {yt_count} 支影片</span>'
+            if yt_count > 0
+            else ""
+        )
+        tags_html = "".join(
+            f'<span class="flamenco-tag">#{html.escape(t)}</span>'
+            for t in (p.get("tags") or [])[:5]
+        )
+        tags_block = (
+            f'<div class="flamenco-card-tags">{tags_html}</div>' if tags_html else ""
+        )
+        excerpt_html = (
+            f'<p class="flamenco-card-excerpt">{html.escape(p["excerpt"])}</p>'
+            if p.get("excerpt")
+            else ""
+        )
+        initial_cards.append(
+            f'<a href="./posts/{html.escape(p["slug"])}.html" class="flamenco-card">'
+            f'<div class="flamenco-card-meta">'
+            f'<span class="flamenco-cat-badge" data-cat="{html.escape(p["category"])}">{cat_label}</span>'
+            f'<time datetime="{html.escape(p["date"])}">{html.escape(p["date"])}</time>'
+            f"{yt_badge}</div>"
+            f'<h2 class="flamenco-card-title">{html.escape(p["title"])}</h2>'
+            f"{excerpt_html}{tags_block}</a>"
+        )
+
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "Flamenco 佛拉明哥與舊部落格典藏 | SunPoChin",
+            "description": f"完整備份自 flamenco-pachinko.blogspot.com（2005–2024），收錄 {len(posts)} 篇佛拉明哥曲式、歌詞翻譯、吉他與吟唱賞析、世界音樂及生活隨筆。",
+            "url": f"{SITE_BASE}/flamenco/",
+            "inLanguage": "zh-TW",
+            "author": {
+                "@type": "Person",
+                "name": "孫柏青 SunPoChin (Pachinko)",
+                "url": f"{SITE_BASE}/",
+            },
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!--
+  檔案用途：Flamenco 佛拉明哥與舊部落格典藏總覽頁 (/flamenco/index.html)
+  為何由 scripts/build-flamenco.py 生成：
+  1. 完整備份 flamenco-pachinko.blogspot.com 共 {len(posts)} 篇文章至站內靜態維護，避免外部 Blogger 連結失效。
+  2. 首屏靜態渲染最新 30 篇卡片，並透過 posts-index.json 與懶載入 search-index.json 支援全量 616 篇分頁、年份與全文搜尋。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flamenco 佛拉明哥與舊部落格典藏 ({len(posts)} 篇) | SunPoChin</title>
+  <meta name="description" content="完整典藏孫柏青 Pachinko 自 2005 至 2024 年的 {len(posts)} 篇部落格文章，涵蓋 Flamenco 佛拉明哥歌詞翻譯、Cante 吟唱與吉他賞析、Fado / Sevdah 世界音樂與拉丁舞筆記。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{SITE_BASE}/flamenco/">
+  <meta property="og:title" content="Flamenco 佛拉明哥與舊部落格典藏 ({len(posts)} 篇) | SunPoChin">
+  <meta property="og:description" content="2005–2024 完整備份！收錄 {cat_counts['flamenco']} 篇佛拉明哥筆記與歌詞翻譯、世界音樂與舊部落格全文檢索。">
+  <link rel="canonical" href="{SITE_BASE}/flamenco/">
+  <script type="application/ld+json">{ld_json}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header life-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="全站導覽" style="margin-bottom: 1.5rem;">
+        <a href="../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../" class="nav-link">首頁</a>
+          <a href="../dance/" class="nav-link">💃 Dance 雙人舞</a>
+          <a href="./" class="nav-link active" style="color: var(--flamenco-accent); font-weight: 700;">🌹 Flamenco 典藏</a>
+          <a href="../salsa/" class="nav-link">📖 Salsa 字彙表</a>
+          <a href="../work/" class="nav-btn">工程履歷 (/work/)</a>
+        </div>
+      </nav>
+
+      <div class="section-meta">
+        <span class="meta-label">FLAMENCO &amp; ARCHIVE</span>
+        <span class="meta-badge-warm flamenco-badge">2005–2024 完整備份</span>
+      </div>
+      <h1 class="site-title life-title" style="font-size: 2.2rem; font-weight: 800; margin-top: 0.5rem; color: var(--text-main);">Flamenco 佛拉明哥與舊部落格典藏</h1>
+      <p class="site-subtitle" style="font-size: 1.05rem; color: var(--text-muted); margin-top: 0.35rem;">
+        完整抓取自 <a href="https://flamenco-pachinko.blogspot.com/" target="_blank" rel="noopener noreferrer" style="color: var(--flamenco-accent);">flamenco-pachinko.blogspot.com</a>，共收錄 <strong>{len(posts)}</strong> 篇文章（含 {cat_counts['flamenco']} 篇佛拉明哥歌詞翻譯、曲式、吉他與吟唱筆記）。
+      </p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container article-container">
+      <section class="blog-controls" aria-label="篩選與搜尋">
+        <div class="blog-filter-row" role="tablist" aria-label="主題分類">
+          <button type="button" class="blog-pill is-active" data-group="all">全部典藏 <span class="blog-pill-count">{len(posts)}</span></button>
+          <button type="button" class="blog-pill" data-group="flamenco">💃 佛拉明哥 Flamenco <span class="blog-pill-count">{cat_counts['flamenco']}</span></button>
+          <button type="button" class="blog-pill" data-group="world">🌍 世界音樂 <span class="blog-pill-count">{cat_counts['world']}</span></button>
+          <button type="button" class="blog-pill" data-group="latin">🎵 Salsa / 拉丁 <span class="blog-pill-count">{cat_counts['latin']}</span></button>
+          <button type="button" class="blog-pill" data-group="life">📝 隨筆與其他 <span class="blog-pill-count">{cat_counts['life']}</span></button>
+        </div>
+
+        <div id="flamenco-sub-row" class="blog-series-row" hidden>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">細分主題：</span>
+          <button type="button" class="blog-sub-pill is-active" data-sub="all">全部佛拉明哥</button>
+          <button type="button" class="blog-sub-pill" data-sub="lyrics">✍️ 歌詞翻譯 Letras</button>
+          <button type="button" class="blog-sub-pill" data-sub="cante-guitar">🎸 曲式 / 吉他 / 吟唱</button>
+          <button type="button" class="blog-sub-pill" data-sub="events">🎬 電影與演出紀錄</button>
+        </div>
+
+        <div class="flamenco-controls-row">
+          <div class="blog-search-wrap">
+            <input type="search" id="flamenco-search-input" class="blog-search-input" placeholder="搜尋曲名、歌者（如 Morente, Camarón）、Palo 或內文關鍵字…" aria-label="搜尋文章">
+            <button type="button" id="flamenco-search-clear" class="blog-search-clear" aria-label="清除搜尋" hidden>&times;</button>
+          </div>
+          <select id="flamenco-year-select" class="flamenco-select" aria-label="依年份篩選">
+            <option value="all">全部年份 (2005–2024)</option>
+            {year_options}
+          </select>
+          <select id="flamenco-sort-select" class="flamenco-select" aria-label="排序方式">
+            <option value="newest">最新發布</option>
+            <option value="oldest">最早發布</option>
+          </select>
+        </div>
+
+        <div id="flamenco-result-status" style="font-size: 0.85rem; color: var(--text-muted);">
+          共 {len(posts)} 篇典藏文章（目前顯示第 1–{min(30, len(posts))} 篇）
+        </div>
+      </section>
+
+      <div id="flamenco-list" class="flamenco-grid">
+        {"".join(initial_cards)}
+      </div>
+
+      <div id="flamenco-empty-state" class="blog-empty-state" hidden style="text-align: center; padding: 3rem 1rem;">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">找不到符合條件的文章。</p>
+        <button type="button" id="flamenco-reset-btn" class="flamenco-page-btn">重設所有篩選條件</button>
+      </div>
+
+      <nav id="flamenco-pagination" class="flamenco-pagination" aria-label="分頁導覽">
+        <button type="button" id="flamenco-prev-btn" class="flamenco-page-btn" disabled>← 上一頁</button>
+        <span id="flamenco-page-info" class="flamenco-page-info">第 1 / {(len(posts) + 29) // 30} 頁</span>
+        <button type="button" id="flamenco-next-btn" class="flamenco-page-btn">下一頁 →</button>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2026 孫柏青 SunPoChin (Pachinko) &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+        <p class="footer-subtext"><a href="../dance/">Dance 雙人舞門牌</a> &bull; <a href="../dance/blog/">雙人舞新部落格</a> &bull; <a href="../work/">完整工程履歷 (/work/)</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./flamenco.js" defer></script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    posts = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    POSTS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. 生成 616 篇靜態 HTML
+    for i, post in enumerate(posts):
+        prev_p = posts[i - 1] if i > 0 else None
+        next_p = posts[i + 1] if i + 1 < len(posts) else None
+        out_html = build_post_page(post, prev_p, next_p)
+        (POSTS_OUT_DIR / f"{post['slug']}.html").write_text(out_html, encoding="utf-8")
+
+    # 2. 生成輕量 posts-index.json（不含 content_html 與 plain_text，供前端瞬間篩選與分頁）
+    posts_index = [
+        {
+            "slug": p["slug"],
+            "title": p["title"],
+            "date": p["date"],
+            "year": p["year"],
+            "category": p["category"],
+            "sub_type": p["sub_type"],
+            "tags": p["tags"],
+            "excerpt": p["excerpt"],
+            "ytCount": len(p.get("youtube_ids") or []),
+        }
+        for p in posts
+    ]
+    (FLAMENCO_ROOT / "posts-index.json").write_text(
+        json.dumps(posts_index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+    # 3. 生成懶載入全文檢索索引 search-index.json
+    search_index = {p["slug"]: p["plain_text"] for p in posts}
+    (FLAMENCO_ROOT / "search-index.json").write_text(
+        json.dumps(search_index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+    # 4. 生成總覽頁 index.html
+    (FLAMENCO_ROOT / "index.html").write_text(build_index_page(posts), encoding="utf-8")
+
+    print(f"✅ 已生成 {len(posts)} 篇 Flamenco 典藏頁面、posts-index.json、search-index.json 與 index.html")
+
+
+if __name__ == "__main__":
+    main()

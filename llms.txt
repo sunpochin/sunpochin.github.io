@@ -18,6 +18,7 @@
 ## 生活與社交舞連結 (Life & Music)
 - [雙人舞與音樂生活筆記入口](https://sunpochin.github.io/dance/): 收納知識分享、站內部落格、現場播歌歌單與 Podcast 翻譯。
 - [Salsa, BrZouk, Bachata 歌詞翻譯與雙人舞部落格](https://sunpochin.github.io/dance/blog/): 完整收錄原 GitBook（social-dancing-notes）與後續新增共 61 篇文章，包含 12 篇 Salsa / Zouk / Lambada 歌詞繁中翻譯（含 Papucho y Manana Club《Pa' Que Venga el Iré》）、19 篇國外舞者 Podcast 訪談翻譯（Behind the Shine、ZoukNerds、Salsa Language）與 30 篇拉丁藝人新發行樂評，支援分類篩選與搜尋。
+- [Flamenco 佛拉明哥與舊部落格典藏](https://sunpochin.github.io/flamenco/): 完整備份自 flamenco-pachinko.blogspot.com（2005–2024），共收錄 616 篇文章（含 440 篇佛拉明哥歌詞翻譯、Cante 吟唱與吉他賞析，以及 Fado / Sevdah 世界音樂、Salsa/Bachata 與生活隨筆），支援分類、年份與全文搜尋。
 - [Svetlana Ray 的 Salsa 開外掛](https://sunpochin.github.io/svetlana/): 經 Svetlana Ray 老師授權翻譯之《Salsa Cheat Codes》Podcast 繁體中文專區。
 - [Salsa Cheat Codes Episode 1: Find your Teacher（找到適合你的老師）](https://sunpochin.github.io/svetlana/cheatcodes/ep1-find-your-teacher.html): 完整繁體中文翻譯與 Salsa 專有名詞註解，解析三種老師類型與 10 個判斷好老師的跡象。
 - [Salsa Cheat Codes Episode 2: How To Copy Movements（如何複製動作）](https://sunpochin.github.io/svetlana/cheatcodes/ep2-how-to-copy-movements.html): 完整繁體中文翻譯，拆解分析、協調、同步與細節化四階段練舞心法。
