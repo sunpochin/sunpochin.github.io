@@ -12,7 +12,7 @@ order: 62
 
 ## 快速導讀：這首歌在唱什麼？
 
-**《Pa' Que Venga el Iré》**（又見於部分串流平台標記為《Sal de Ahí》，收錄於 **Papucho y Manana Club** 2020 年作品）是一首融合古巴 **Timba／Salsa** 與非洲**約魯巴（Yoruba）／Santería** 宗教文化的經典舞曲。歌名直譯為「讓福氣降臨」或「願好運到來」。全曲以祈求健康、愛情與財富為主軸，並罕見地將開壇禱詞 **Moyugba** 與 **Odù Ifá** 占卜命卦融入舞池合唱中。
+**《Pa' Que Venga el Iré》**（收錄於 **Papucho y Manana Club** 2020 年作品）是一首融合古巴 **Timba／Salsa** 與非洲**約魯巴（Yoruba）／Santería** 宗教文化的經典舞曲。歌名直譯為「讓福氣降臨」或「願好運到來」。全曲以祈求健康、愛情與財富為主軸，並罕見地將開壇禱詞 **Moyugba** 與 **Odù Ifá** 占卜命卦融入舞池合唱中。
 
 | 核心術語 | 原文／信仰脈絡 | 中文含義與文化解釋 |
 | :--- | :--- | :--- |
@@ -463,8 +463,6 @@ Si tú estás osogbo, dale bori pa' allá
 ---
 
 ## 深度宗教註解與文獻查證
-
-本曲收錄／見於 2020 年 Papucho y Manana Club 相關發行資料，可參見 [Shazam 歌曲資料頁](https://www.shazam.com/en-gb/song/1512102858/sal-de-ah%C3%AD)。
 
 ### A. 第一至第四段：神靈形象、術語陷阱與雙關
 
