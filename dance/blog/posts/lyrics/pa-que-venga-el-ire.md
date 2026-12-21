@@ -343,7 +343,7 @@ Iyó emí omó Yemayá, awó Orúnmila Okúndá Bede
 
 Ya yo me consulté, que estoy otará
 
-> 我已經去占卜請示神諭了，我現在穩固無比（otará）。
+> 我已經去占卜請示神諭了，我現在 otará（原詞待考，推測可能為占卜術語 otán「圓滿解決」或快唱連音誤差）。
 
 Y tú tirándome popó a la cara
 
@@ -367,7 +367,7 @@ Si tú estás osogbo, dale bori pa' allá
 
 **Coro:** Yo estoy otará, ¿y tú?
 
-> **合音：** 我正穩固無比（otará），那你呢？
+> **合音：** 我現在 otará（原詞待考，推測可能為 otán「圓滿解決」），那你呢？
 
 **Coro:** Dale pa' casa de tu padrino
 
@@ -395,7 +395,7 @@ Si tú estás osogbo, dale bori pa' allá
 
 **Coro:** Yo estoy otará, ¿y tú?
 
-> **合音：** 我正穩固無比，那你呢？
+> **合音：** 我現在 otará，那你呢？
 
 **Coro:** Dale pa' casa de tu padrino
 
@@ -415,7 +415,7 @@ Si tú estás osogbo, dale bori pa' allá
 
 **Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
 
-> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+> **合音：** 我已經在福氣之中了，我現在 otará，那你呢？
 
 **Coro:** Dale pa' casa de tu padrino, pásate un pollo por la cara
 
@@ -427,7 +427,7 @@ Si tú estás osogbo, dale bori pa' allá
 
 **Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
 
-> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+> **合音：** 我已經在福氣之中了，我現在 otará，那你呢？
 
 **Voz:** ¡Que te cogió la peligrosa!
 
@@ -451,7 +451,7 @@ Si tú estás osogbo, dale bori pa' allá
 
 **Coro:** Yo estoy iré, yo estoy otará, ¿y tú?
 
-> **合音：** 我已經在福氣之中了，我正穩固無比，那你呢？
+> **合音：** 我已經在福氣之中了，我現在 otará，那你呢？
 
 **Coro:** Dale pa' casa de tu padrino, pásate un pollo por la cara
 
@@ -499,7 +499,7 @@ Si tú estás osogbo, dale bori pa' allá
 17. **Wachutú, wachutité**：並非宗教禱詞，屬於古巴 Timba／Rumba 常見的節奏襯詞（vocables），用來配合鼓點炒熱舞池合唱。
 18. **sal（estar salado／salao）**：與華人文化「撒鹽驅邪」相反，在古巴與加勒比海西班牙語裡，*estar salado* 指「帶衰、倒楣、霉運纏身」，所以「把鹽除掉」即淨化去晦氣。
 19. **ritú**：在 *yo e'tá ritú tirándome popo a la cara* 中較不像是標準神名，推測為西語 *espíritu*（擾人靈體）快唱吃掉字首的口語變音，或 *rito*（儀式）誤寫。
-20. **ortara**：標準 Yoruba／Lucumí 辭典中無此定型單詞，高機率為聽寫誤差；依「我已經在 *iré*，我已經在 *ortara*」的肯定語境，候選原詞包括 *otan*（占卜術語：「結束、圓滿完成」）、*Oturá*（Ifá 十六主卦之一）或快唱略讀的神名。
+20. **otará（部分轉錄作 ortara）**：標準 Yoruba／Lucumí 辭典與古巴西語中並無此定型單詞，高機率為聽寫失真或快唱連音誤差；依「我已經在 *iré*，我現在 *otará*」的肯定語境，最可能的候選原詞包括 *otán*（Ifá 與 Dilogún 貝殼占卜術語：「解決了、圓滿結束」；*otá* 則為聖石）、*Oturá*（Ifá 十六主卦之一），或西語快唱連音誤差（如 *to' claro*／*al tanto*）。
 21. **Pásate un pollo por la cara（sarayeye）**：在古巴宗教實務中，以雞等活禽或草藥擦拭臉部與全身來吸走 *osogbo*（厄運）的驅邪淨化儀式，專有名詞稱為 **sarayeye**（或 *limpieza con pollo*，見 [Scribd 相關儀軌整理](https://es.scribd.com/document/400903587/Para-Limpiar-y-Cantos) 與 [Culto Ancestral 說明](https://cultoancestral.blogspot.com/2014/07/como-hacer-el-sarayeye.html)）。
 22. **la peligrosa**：字面為「那位危險的（陰性）」，在古巴口語與宗教脈絡裡除了指失控的麻煩，也常暗喻厄運或死亡（Ikú）。
 23. **Yo ya no estoy en cara**：依上下文難以解為直譯「在臉上」，推測可能是西語快唱（例如 *en candela*「處於火坑／困境」）的轉錄誤差，或純粹押韻呼應前句 *a la cara*。
