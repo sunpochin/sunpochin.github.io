@@ -599,6 +599,15 @@ life/
 | **純客戶端 `fetch('moves.json')` 動態渲染詞條** | 部分輕量爬蟲與 AI 檢索器不會等待非同步 JS 渲染，將導致 100 招舞步名稱無法被穩定收錄。 |
 | **在頁面初始靜態放置 100 個 YouTube `<iframe>`** | 會觸發數十 MB 的播放器腳本與追蹤請求，嚴重拖慢手機首屏載入。 |
 
+### 22.3 動作家族專頁升級 (`/salsa/families/*` — Issue #114)
+1. **雙軌並存架構**：完整保留既有的百式總表（`/salsa/on2/footwork/` 100 招等），並由同一份 `salsa/moves.json` 與 `scripts/build-glossary.py` 自動額外生成 13 個動作家族專頁（10 Footwork + 3 Partnerwork）與總覽頁 `/salsa/families/`。
+2. **UI/UX 與內容厚度**：
+   - 於 `moves.json` 家族定義中新增 `focus`、`music`、`practiceTip` 三項導讀欄位，避免空殼頁。
+   - 若該家族同時具備 On2 與 On1 詞條（如 Suzy Q、Pachanga、Flare），同頁分區並列方便跨拍點對照。
+   - 補齊 `.glossary-card` 的 `scroll-margin-top`，並於 `salsa/glossary.js` 將篩選狀態寫回 URL（`?family=&q=`），避免從家族專頁返回時遺失狀態。
+   - 每頁 `og:image` 指向代表動作影片縮圖（`i.ytimg.com/vi/<id>/hqdefault.jpg`），提升 LINE / IG 社群分享預覽品質。
+3. **排除將 149 招直接全數拆成獨立單招頁**：目前單招層級僅有影片與 Step 編號、尚未撰寫逐招文字拆解，直接拆成 149 頁對活人 UX 反而造成頻繁跳頁，且易被判定為 Thin Content；改以 13 個高厚度家族頁（Topic Hubs）兼顧主題練習、On2/On1 對照與 SEO/GEO 權重集中。
+
 ---
 
 ## 23. 雙人舞部落格站內遷移架構 (`/dance/blog/` + `scripts/build-blog.py`)
