@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Salsa Footwork & Partnerworks 字彙表（On2 / On1）",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-23",
     "constitution": "docs/ai/salsa-glossary.md",
     "creators": [
       {
@@ -1165,7 +1165,10 @@
       "youtubeId": "MqshwGbOLAI",
       "playlistIndex": 1,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Basic Step, Step 1/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Basic Step, Step 1/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position"
+      ]
     },
     {
       "step": 2,
@@ -1175,7 +1178,10 @@
       "youtubeId": "bCT3rk-2d4w",
       "playlistIndex": 2,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Marching Right Turn, Step 2/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Marching Right Turn, Step 2/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin"
+      ]
     },
     {
       "step": 3,
@@ -1185,7 +1191,10 @@
       "youtubeId": "R1O3AKdqEy8",
       "playlistIndex": 3,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Marching Left Turn, Step 3/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Marching Left Turn, Step 3/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin"
+      ]
     },
     {
       "step": 4,
@@ -1195,7 +1204,10 @@
       "youtubeId": "WZcWR1C4F_o",
       "playlistIndex": 4,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Side Step, Step 4/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Side Step, Step 4/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position"
+      ]
     },
     {
       "step": 5,
@@ -1205,7 +1217,11 @@
       "youtubeId": "QvvhFkvAtbk",
       "playlistIndex": 5,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Crossbody Lead, Step 5/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Crossbody Lead, Step 5/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "position"
+      ]
     },
     {
       "step": 6,
@@ -1215,7 +1231,10 @@
       "youtubeId": "gySfeSFJt0M",
       "playlistIndex": 6,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Diagonal Back, Step 6/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Diagonal Back, Step 6/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position"
+      ]
     },
     {
       "step": 7,
@@ -1225,7 +1244,11 @@
       "youtubeId": "-gLHibOX2As",
       "playlistIndex": 7,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Right Turn, Step 7/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Right Turn, Step 7/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "hand-height"
+      ]
     },
     {
       "step": 8,
@@ -1235,7 +1258,11 @@
       "youtubeId": "Y6-FzXGJqcE",
       "playlistIndex": 8,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Left Turn, Step 8/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Left Turn, Step 8/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "hand-height"
+      ]
     },
     {
       "step": 9,
@@ -1245,7 +1272,12 @@
       "youtubeId": "tZUSQGK1JWA",
       "playlistIndex": 9,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Open Break, Step 9/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Open Break, Step 9/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "check",
+        "counter-balance"
+      ]
     },
     {
       "step": 10,
@@ -1255,7 +1287,11 @@
       "youtubeId": "00xuaRzNwA4",
       "playlistIndex": 10,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Half Turn, Step 10/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Half Turn, Step 10/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "position"
+      ]
     },
     {
       "step": 11,
@@ -1265,7 +1301,12 @@
       "youtubeId": "L8NrVtcxyYM",
       "playlistIndex": 11,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Crossbody Lead Inside Turn, Step 11/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Crossbody Lead Inside Turn, Step 11/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "turn-spin",
+        "hand-height"
+      ]
     },
     {
       "step": 12,
@@ -1275,7 +1316,12 @@
       "youtubeId": "qQH8qXzxGDQ",
       "playlistIndex": 12,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "360, Step 12/100, Salsa On2 Partnerwork"
+      "sourceTitle": "360, Step 12/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "turn-spin",
+        "leader-turn"
+      ]
     },
     {
       "step": 13,
@@ -1285,7 +1331,12 @@
       "youtubeId": "xdPEG-kQiVk",
       "playlistIndex": 13,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Outside Turn, Step 13/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Outside Turn, Step 13/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "turn-spin",
+        "hand-height"
+      ]
     },
     {
       "step": 14,
@@ -1295,7 +1346,11 @@
       "youtubeId": "B8b47oZ3KgY",
       "playlistIndex": 14,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Elastic, Step 14/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Elastic, Step 14/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "counter-balance"
+      ]
     },
     {
       "step": 15,
@@ -1305,7 +1360,12 @@
       "youtubeId": "UsaVciIystc",
       "playlistIndex": 15,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Continuous Loop, Step 15/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Continuous Loop, Step 15/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "hand-change",
+        "leader-turn"
+      ]
     },
     {
       "step": 16,
@@ -1315,7 +1375,13 @@
       "youtubeId": "TWxYXbsGgi4",
       "playlistIndex": 16,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Loop 360, Step 16/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Loop 360, Step 16/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "turn-spin",
+        "hand-change",
+        "leader-turn"
+      ]
     },
     {
       "step": 17,
@@ -1325,7 +1391,13 @@
       "youtubeId": "aqBqh3FWth4",
       "playlistIndex": 17,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Extended Titanic, Step 17/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Extended Titanic, Step 17/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "turn-spin",
+        "hand-change",
+        "hand-height"
+      ]
     },
     {
       "step": 18,
@@ -1335,7 +1407,12 @@
       "youtubeId": "zYUvm9-0grQ",
       "playlistIndex": 21,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Elastic with Turn, Step 18/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Elastic with Turn, Step 18/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "counter-balance",
+        "turn-spin"
+      ]
     },
     {
       "step": 19,
@@ -1345,7 +1422,12 @@
       "youtubeId": "6ezpPk6Uwgw",
       "playlistIndex": 22,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Lasso, Step 19/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Lasso, Step 19/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "hand-change",
+        "hand-height"
+      ]
     },
     {
       "step": 20,
@@ -1355,7 +1437,11 @@
       "youtubeId": "w5qI2p2Sfsc",
       "playlistIndex": 23,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Mambo Jazz, Step 20/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Mambo Jazz, Step 20/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "hand-height"
+      ]
     },
     {
       "step": 21,
@@ -1365,7 +1451,11 @@
       "youtubeId": "JemL313APy4",
       "playlistIndex": 24,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Touch and Go, Step 21/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Touch and Go, Step 21/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "hand-change"
+      ]
     },
     {
       "step": 22,
@@ -1375,7 +1465,11 @@
       "youtubeId": "Cn2dcnSYnGc",
       "playlistIndex": 25,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "NY Walk, Step 22/100, Salsa On2 Partnerwork"
+      "sourceTitle": "NY Walk, Step 22/100, Salsa On2 Partnerwork",
+      "tags": [
+        "cbl",
+        "position"
+      ]
     },
     {
       "step": 23,
@@ -1385,7 +1479,13 @@
       "youtubeId": "gWRjmV_HfsY",
       "playlistIndex": 26,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Behind the Back, Step 23/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Behind the Back, Step 23/100, Salsa On2 Partnerwork",
+      "tags": [
+        "turn-spin",
+        "hand-change",
+        "hand-height",
+        "leader-turn"
+      ]
     },
     {
       "step": 24,
@@ -1395,7 +1495,12 @@
       "youtubeId": "oL5lt0sJohA",
       "playlistIndex": 27,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Copa Inside Turn, Step 24/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Copa Inside Turn, Step 24/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "turn-spin",
+        "counter-balance"
+      ]
     },
     {
       "step": 25,
@@ -1405,7 +1510,12 @@
       "youtubeId": "sHsUcaZqmY8",
       "playlistIndex": 28,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Copa Right Turn, Step 25/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Copa Right Turn, Step 25/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "turn-spin",
+        "counter-balance"
+      ]
     },
     {
       "step": 26,
@@ -1415,7 +1525,13 @@
       "youtubeId": "12UEv_aw1mk",
       "playlistIndex": 29,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Shadow Titanic, Step 26/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Shadow Titanic, Step 26/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "turn-spin",
+        "hand-change",
+        "hand-height"
+      ]
     },
     {
       "step": 27,
@@ -1425,7 +1541,13 @@
       "youtubeId": "EiuX2OD5lJc",
       "playlistIndex": 30,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Inside Turn Titanic, Step 27/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Inside Turn Titanic, Step 27/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "turn-spin",
+        "hand-change",
+        "hand-height"
+      ]
     },
     {
       "step": 28,
@@ -1435,7 +1557,12 @@
       "youtubeId": "1Q98T1GkrMs",
       "playlistIndex": 31,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Back to Back, Step 28/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Back to Back, Step 28/100, Salsa On2 Partnerwork",
+      "tags": [
+        "position",
+        "hand-change",
+        "leader-turn"
+      ]
     },
     {
       "step": 29,
@@ -1445,7 +1572,12 @@
       "youtubeId": "2u8R0A-lrHk",
       "playlistIndex": 32,
       "playlistId": "PLZx5Ru_U4Md8",
-      "sourceTitle": "Toss and Go, Step 29/100, Salsa On2 Partnerwork"
+      "sourceTitle": "Toss and Go, Step 29/100, Salsa On2 Partnerwork",
+      "tags": [
+        "check",
+        "counter-balance",
+        "hand-change"
+      ]
     }
   ],
   "on1FootworkMoves": [
@@ -1670,5 +1802,71 @@
       "credit": "Diego Rivera y Yaritza"
     }
   ],
-  "on1PartnerworkMoves": []
+  "on1PartnerworkMoves": [],
+  "partnerworkTags": [
+    {
+      "id": "position",
+      "label": "#1 Position 站位",
+      "shortLabel": "Position 站位",
+      "desc": "Close / Open / Shadow 等架型切換與雙人基礎站位空間。",
+      "leaderFocus": "判斷當下適合接 Close、Open 或 Shadow Position，維持清楚的架型空間。",
+      "followerFocus": "透過 Connection 感知 Leader 意圖進入對應 Position，轉完後穩定回到 Close 或 Open。"
+    },
+    {
+      "id": "turn-spin",
+      "label": "#2 左/右轉與 Spin",
+      "shortLabel": "左/右轉與 Spin",
+      "desc": "單圈或多圈旋轉（Spin）、不同手位轉圈與轉向引帶時機。",
+      "leaderFocus": "掌握給轉時間點、維持手部 Connection 與引導方向／圈數。",
+      "followerFocus": "感受旋轉訊號與方向、借用力量穩定軸心，不影響對方做自由 Style。"
+    },
+    {
+      "id": "cbl",
+      "label": "#3 Cross Body Lead",
+      "shortLabel": "Cross Body Lead",
+      "desc": "Open & Close Position 換位（含 0.5 / 1.5 / 2.5 圈與讓道線條）。",
+      "leaderFocus": "確認是否已讓開 Slot 線條、抓準引導方向與 Follower 旋轉圈數。",
+      "followerFocus": "判斷是要純換位或接續旋轉（0.5 / 1.5 / 2.5 圈）並穩定走直線。"
+    },
+    {
+      "id": "hand-change",
+      "label": "#4 換手",
+      "shortLabel": "換手",
+      "desc": "左右轉或 CBL 過程中的換手時機、給手與接手默契。",
+      "leaderFocus": "在正確拍點順暢換手，不強扯也不打斷旋轉動能。",
+      "followerFocus": "判斷對方是否換手／要哪一隻手，並安排空著的手做自然延伸。"
+    },
+    {
+      "id": "hand-height",
+      "label": "#5 手位高/中/低",
+      "shortLabel": "手位高/中/低",
+      "desc": "高／中／低手位空間引導，以及短暫放手時的身體 Connection 延續。",
+      "leaderFocus": "安排 CBL 與旋轉時手的高／中／低位置，維持無牽手時的空間連結。",
+      "followerFocus": "感知手部高度指示並保持身體張力，避免手臂過度僵硬或掉線。"
+    },
+    {
+      "id": "check",
+      "label": "#6 Check 煞車變向",
+      "shortLabel": "Check 煞車變向",
+      "desc": "Check on 1（Copa）、on 2（Enchufa / CBL Block）、on 3、on 6（Inside Turn Check）等煞車反轉。",
+      "leaderFocus": "抓準拍點建立清楚的阻擋與減速訊號，讓 Follower 感受到 Check。",
+      "followerFocus": "即時辨識 Check 並踩穩重心、透過核心回饋讓 Leader 知道已收到煞車訊號。"
+    },
+    {
+      "id": "counter-balance",
+      "label": "#7 Counter Balance",
+      "shortLabel": "Counter Balance",
+      "desc": "Pull / Push 拉推抗衡重心與張力回饋（如 Elastic、Open Break、Toss & Go）。",
+      "leaderFocus": "視動作需求給予 Pull 或 Push 的對等抗衡張力，穩定共軸。",
+      "followerFocus": "感受拉或推的張力比例，用身體重量對等回應而不前傾跌倒。"
+    },
+    {
+      "id": "leader-turn",
+      "label": "#8 Leader 自轉",
+      "shortLabel": "Leader 自轉",
+      "desc": "Walking Turn on 123 / 567 與 Spot Turn 等 Leader 主動轉換身位。",
+      "leaderFocus": "拿捏自轉拍點、腳步重心轉換，同時在轉身過程中保持雙人 Connection。",
+      "followerFocus": "察覺手部 Connection 是否維持或鬆開，穩定自己節奏等候下一個引導。"
+    }
+  ]
 }

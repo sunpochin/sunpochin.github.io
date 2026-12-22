@@ -33,18 +33,35 @@
 
 ---
 
-## 3. Partnerwork 100 招分類規範（Rivera y Yaritza 的 Partnerworks 百式）
+## 3. Partnerwork 100 招分類規範（主家族 + 八大雙人互動機制標籤）
 
 參考來源歌單：[Rivera y Yaritza — Salsa On2 Partnerwork 100 Steps](https://www.youtube.com/playlist?list=PLZx5Ru_U4Md8)（目前已收錄 Step 1–29/100，持續隨歌單更新）。
-採用以「**旋轉方向與引帶核心**」為主軸的分類法，確立三大分類（兩大轉向核心 + 基礎換位）：
+採用 **「主家族（Single Family）＋ 互動機制標籤（Multi-Tag）」雙軌分類法**：
+
+### 3.1 主家族（單選，維持 `/salsa/families/` 穩定網址）
 
 | Family ID | 群組名稱 | 分類核心定義 |
 | :--- | :--- | :--- |
 | `right-turn` | **Right Turn 類（右轉系）** | 以順時針右轉（Right Turn / Outside Turn / Copa Right Turn / Shadow）為核心軸線的雙人組合。 |
 | `left-turn` | **Left Turn 類（左轉系）** | 以逆時針左轉（Left Turn / CBL Inside Turn / 360 / Loop）為核心軸線的雙人組合。 |
-| `foundation-cbl` | **Foundation & CBL 基礎換位類** | Basic、Open Break、Crossbody Lead、Walk 與方向切換等雙人基礎框架語彙。 |
+| `foundation-cbl` | **Foundation & CBL 基礎換位類** | Basic、Open Break、Crossbody Lead、Walk 與基礎 Check/張力框架語彙。 |
 
-> **擴充原則**：未來若需細分基礎架型或過門（如 `cross-body-lead`、`copa-check`），須先更新本檔案表格與 `moves.json` 的 `partnerworkFamilies`，再執行生成腳本同步前端篩選器。
+### 3.2 八大雙人互動機制標籤（`partnerworkTags`，可複選交集篩選）
+
+參照 Salsa 雙人互動八大核心維度（Leader 與 Follower 各自檢核之時機、Connection 與重心機制），為每招 Partnerwork 標註一至多個能力標籤，解決單一分類無法呈現「如 Copa 既是右轉又是 Check」的跨維度需求：
+
+| Tag ID | 標籤名稱 | Leader / Follower 互動核心 |
+| :--- | :--- | :--- |
+| `position` | **#1 Position 站位** | Close / Open / Shadow 等架型切換與基礎站位空間。 |
+| `turn-spin` | **#2 左/右轉與 Spin** | 單圈或多圈旋轉（Spin）、轉向時機與手部軸心維持。 |
+| `cbl` | **#3 Cross Body Lead** | Open / Close Position 換位（含 0.5 / 1.5 / 2.5 圈與讓道線條）。 |
+| `hand-change` | **#4 換手** | 左右轉或 CBL 過程中的換手時機、給手與接手默契。 |
+| `hand-height` | **#5 手位高/中/低** | 高／中／低手位空間引導，以及無手牽時的 Connection 延續。 |
+| `check` | **#6 Check 煞車變向** | Check on 1（Copa）、on 2（Enchufa / CBL Block）、on 3、on 6（Inside Turn Check）等煞車反轉。 |
+| `counter-balance` | **#7 Counter Balance** | Pull / Push 拉推抗衡重心與張力回饋（如 Elastic、Open Break、Toss & Go）。 |
+| `leader-turn` | **#8 Leader 自轉** | Walking Turn on 123 / 567 與 Spot Turn 等 Leader 主動轉換身位（如 360、Loop、Back to Back）。 |
+
+> **擴充原則**：未來新增或調整 Partnerwork 詞條時，須同時檢查 `family`（單選）與 `tags`（可複選陣列），並執行 `python3 scripts/build-glossary.py` 同步靜態卡片與 JSON-LD。
 
 ---
 

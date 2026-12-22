@@ -60,32 +60,80 @@ def build_filters_html(families: list, moves: list, aria_label: str) -> str:
     )
 
 
+def build_tag_filters_html(tags: list, moves: list, aria_label: str) -> str:
+    """產生雙人互動 8 大機制標籤篩選列，支援與主群組交集篩選。"""
+    counts = {t["id"]: 0 for t in tags}
+    for m in moves:
+        for tid in m.get("tags", []):
+            counts[tid] = counts.get(tid, 0) + 1
+
+    buttons = [
+        '<button type="button" class="tag-pill is-active" data-tag="all" aria-pressed="true">全部機制</button>'
+    ]
+    for t in tags:
+        cnt = counts.get(t["id"], 0)
+        if cnt == 0:
+            continue
+        buttons.append(
+            f'<button type="button" class="tag-pill" data-tag="{html.escape(t["id"])}" '
+            f'data-tag-label="{html.escape(t["label"])}" '
+            f'data-desc="{html.escape(t["desc"])}" '
+            f'data-leader-focus="{html.escape(t.get("leaderFocus", ""))}" '
+            f'data-follower-focus="{html.escape(t.get("followerFocus", ""))}" '
+            f'aria-pressed="false">'
+            f'{html.escape(t["label"])} <span class="filter-pill-count">({cnt})</span></button>'
+        )
+    return (
+        '          <div class="glossary-tag-row">\n'
+        '            <div class="tag-filter-header">互動機制標籤（可複選，搭配上方主群組交集篩選）：</div>\n'
+        f'            <div class="glossary-tag-pills" role="group" aria-label="{html.escape(aria_label)}">\n              '
+        + "\n              ".join(buttons)
+        + "\n            </div>\n"
+        "          </div>"
+    )
+
+
 def build_cards_html(
     moves: list,
     family_map: dict,
     grid_id: str,
     list_back_url: str = "",
     series_badge: str = "",
+    tag_map: dict | None = None,
 ) -> str:
     """為列表頁與家族專頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
     cards = []
+    tag_map = tag_map or {}
     for m in moves:
         fam = family_map[m["family"]]
         step_str = f"Step {m['step']:02d}/100"
-        search_tokens = f"{m['step']} {m['name']} {fam['label']} {fam['en']}".lower()
+        move_tags = m.get("tags", [])
+        tag_labels = [tag_map[t]["shortLabel"] for t in move_tags if t in tag_map]
+        # 僅在有標籤時才串接，避免替無標籤的 Footwork 卡片引入多餘尾端空白 diff
+        search_tokens = " ".join(
+            [str(m["step"]), m["name"], fam["label"], fam["en"], *tag_labels]
+        ).lower()
         yt_url = f"https://www.youtube.com/watch?v={m['youtubeId']}&list={m['playlistId']}&index={m['playlistIndex']}"
         tag_html = (
             f'<span class="family-tag">{html.escape(series_badge)}</span>'
             if series_badge
             else f'<span class="family-tag">{html.escape(fam["label"])}</span>'
         )
+        card_tags_html = (
+            '\n              <div class="card-tags">'
+            + "".join(f'<span class="card-tag-pill">#{html.escape(lbl)}</span>' for lbl in tag_labels)
+            + "</div>"
+            if tag_labels
+            else ""
+        )
         back_link_html = (
             f'<a class="family-step-meta" href="{html.escape(list_back_url)}#{html.escape(m["id"])}">總表 ↗</a>'
             if list_back_url
             else ""
         )
+        data_tags_attr = f' data-tags="{html.escape(",".join(move_tags))}"' if move_tags else ""
         cards.append(
-            f"""          <article class="glossary-card" id="{html.escape(m['id'])}" data-family="{html.escape(m['family'])}" data-search="{html.escape(search_tokens)}">
+            f"""          <article class="glossary-card" id="{html.escape(m['id'])}" data-family="{html.escape(m['family'])}"{data_tags_attr} data-search="{html.escape(search_tokens)}">
             <div>
               <div class="glossary-card-top">
                 <span class="step-badge">{step_str}</span>
@@ -93,7 +141,7 @@ def build_cards_html(
               </div>
               <h3 class="glossary-card-title">
                 <a href="#{html.escape(m['id'])}">{html.escape(m['name'])}</a>
-              </h3>
+              </h3>{card_tags_html}
             </div>
             <div class="glossary-card-actions">
               <button type="button" class="yt-toggle-btn" data-yt-id="{html.escape(m['youtubeId'])}" data-list-id="{html.escape(m['playlistId'])}" data-title="{html.escape(m['name'])}" aria-expanded="false">▶ 觀看示範</button>
@@ -107,17 +155,20 @@ def build_cards_html(
     return f'        <div class="glossary-grid" id="{html.escape(grid_id)}">\n' + "\n".join(cards) + "\n        </div>"
 
 
-def build_jsonld_html(title: str, description: str, page_url: str, series_label: str, moves: list, family_map: dict) -> str:
+def build_jsonld_html(title: str, description: str, page_url: str, series_label: str, moves: list, family_map: dict, tag_map: dict | None = None) -> str:
     """為獨立頁面產生專屬的 Schema.org DefinedTermSet JSON-LD。"""
     defined_terms = []
+    tag_map = tag_map or {}
     for m in moves:
         fam = family_map[m["family"]]
+        move_tags = [tag_map[t]["shortLabel"] for t in m.get("tags", []) if t in tag_map]
+        tag_suffix = f" 互動機制：{', '.join(move_tags)}。" if move_tags else ""
         defined_terms.append(
             {
                 "@type": "DefinedTerm",
                 "name": m["name"],
                 "termCode": f"Step {m['step']}/100",
-                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步，示範來源：Diego Rivera y Yaritza。",
+                "description": f"{series_label}（{fam['label']} / {fam['en']}），第 {m['step']} 步，示範來源：Diego Rivera y Yaritza。{tag_suffix}",
                 "url": f"{page_url}#{m['id']}",
                 "inDefinedTermSet": page_url,
             }
@@ -139,12 +190,15 @@ def build_jsonld_html(title: str, description: str, page_url: str, series_label:
     )
 
 
-def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url: str, series_label: str, families: list, moves: list, grid_id: str) -> None:
+def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url: str, series_label: str, families: list, moves: list, grid_id: str, tags: list | None = None) -> None:
     family_map = {f["id"]: f for f in families}
+    tag_map = {t["id"]: t for t in (tags or [])}
     content = target_html.read_text(encoding="utf-8")
-    content = replace_block(content, f"{prefix}_JSONLD", build_jsonld_html(title, desc, page_url, series_label, moves, family_map))
+    content = replace_block(content, f"{prefix}_JSONLD", build_jsonld_html(title, desc, page_url, series_label, moves, family_map, tag_map))
     content = replace_block(content, f"{prefix}_FILTERS", build_filters_html(families, moves, f"{series_label} 群組篩選"))
-    content = replace_block(content, f"{prefix}_CARDS", build_cards_html(moves, family_map, grid_id))
+    if tags:
+        content = replace_block(content, f"{prefix}_TAG_FILTERS", build_tag_filters_html(tags, moves, f"{series_label} 互動機制標籤篩選"))
+    content = replace_block(content, f"{prefix}_CARDS", build_cards_html(moves, family_map, grid_id, tag_map=tag_map))
     target_html.write_text(content, encoding="utf-8")
 
 
@@ -155,6 +209,7 @@ def build_family_page(
     all_families: list,
     prev_fam: dict | None,
     next_fam: dict | None,
+    tag_map: dict | None = None,
 ) -> None:
     """生成單一動作家族專頁 /salsa/families/<family-id>/index.html（保留總表，額外提供專攻練習視圖）。"""
     fam_id = fam["id"]
@@ -269,6 +324,7 @@ def build_family_page(
             s["grid_id"],
             list_back_url=s["list_url"],
             series_badge=s["short_label"],
+            tag_map=tag_map,
         )
         sections_html_parts.append(
             f"""      <section id="{html.escape(s['anchor'])}" aria-label="{html.escape(s['series_label'])}">
@@ -582,12 +638,13 @@ def main() -> None:
         REPO_ROOT / "salsa" / "on2" / "partnerwork" / "index.html",
         "ON2_PARTNERWORK",
         "Salsa On2 Partnerworks 百式｜Diego Rivera y Yaritza",
-        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn 與 Foundation 分類。",
+        "整理自 Diego Rivera y Yaritza 的 Salsa On2 Partnerwork 100 Steps 教學歌單，依 Right Turn、Left Turn、Foundation & CBL 主群組與八大雙人互動機制標籤分類。",
         f"{BASE_URL}/salsa/on2/partnerwork/",
         "Salsa On2 Partnerworks 百式",
         data["partnerworkFamilies"],
         data["partnerworkMoves"],
         "on2-partnerwork-grid",
+        tags=data.get("partnerworkTags", []),
     )
 
     render_page(
@@ -657,6 +714,7 @@ def main() -> None:
                 }
             )
 
+    pw_tag_map = {t["id"]: t for t in data.get("partnerworkTags", [])}
     all_entries = fw_entries + pw_entries
     all_families = [e["fam"] for e in all_entries]
     for i, entry in enumerate(all_entries):
@@ -669,6 +727,7 @@ def main() -> None:
             all_families,
             prev_fam,
             next_fam,
+            tag_map=pw_tag_map if entry["kind"] == "partnerwork" else None,
         )
 
     build_families_index_page(fw_entries, pw_entries)
