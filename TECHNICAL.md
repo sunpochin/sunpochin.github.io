@@ -680,3 +680,23 @@ life/
 | :--- | :--- |
 | **只抓有 `flamenco` 標籤的文章、捨棄其餘文章** | 許多早年佛拉明哥文章未打 `flamenco` 標籤（僅標記曲式或歌者名），且使用者希望完整備份舊站；採全量 616 篇抓取並提供分類與子篩選才不遺漏任何紀錄。 |
 | **將 616 張卡片與全文直接塞入 `flamenco/index.html`** | 會讓單一 HTML 超過 1.5 MB 且初始 DOM 過肥；拆分為靜態首頁 30 篇 + `posts-index.json` + 懶載入 `search-index.json` 兼顧首屏速度與完整檢索。 |
+
+---
+
+## 26. `/dance/` 頂部 2026 年度 Salsa 音樂獎票選焦點入口
+
+### 26.1 背景與目標
+為即將展開的「2026 年度 Salsa 音樂獎票選」（`https://salsa-awards-2026.pages.dev/`，期間 `2026.12.22 – 12.31`）在 `/dance/` 入口頁提供最明顯且直覺的首屏導流，確保桌面與手機訪客進站第一眼即能掌握票選亮點並點擊投票。
+
+### 26.2 設計決策
+1. **雙重曝光入口（非 Sticky 頂端快訊條 ＋ `<main>` 最上方高對比焦點大卡）**：
+   - 於 `<body>` 最頂端、sticky `.site-header` 之外放置 `.awards-top-ribbon`，讓訪客在頁首（y=0）立即看到投票時間與 CTA，同時避免捲動時長期佔用手機固定導覽列的可視高度。
+   - 於 `<main class="main-content life-main">` 最上方放置深墨底金邊的 `.awards-spotlight-card`（整卡單一 `<a>` 連結），清楚呈現 50 首精選、選出 Top 3、免登入邊聽邊投、IG 限動黑膠圖卡與 2027.01.03 揭曉時間。
+2. **樣式隔離（僅修改 `dance/styles.css`）**：
+   - 新增樣式與 `.life-main` 微調全部限定於 `dance/styles.css`，不更動全站共用 `styles.css`，並支援 `@media (max-width: 720px)` RWD 與 `@media (prefers-reduced-motion: reduce)` 無障礙降噪。
+
+### 26.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **將活動快訊條放進 sticky `.site-header` 內** | `styles.css` 將 `.site-header` 設為 `position: sticky; top: 0;`，塞入快訊條會在手機捲動瀏覽下方清單時長期遮擋過多螢幕高度。 |
+| **僅做成一般 `.life-link-item` 列表項** | 與下方常駐連結視覺同質化，在活動期間缺乏足夠的辨識度與倒數／獎勵提示。 |
