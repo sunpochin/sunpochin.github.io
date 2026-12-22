@@ -700,3 +700,22 @@ life/
 | :--- | :--- |
 | **將活動快訊條放進 sticky `.site-header` 內** | `styles.css` 將 `.site-header` 設為 `position: sticky; top: 0;`，塞入快訊條會在手機捲動瀏覽下方清單時長期遮擋過多螢幕高度。 |
 | **僅做成一般 `.life-link-item` 列表項** | 與下方常駐連結視覺同質化，在活動期間缺乏足夠的辨識度與倒數／獎勵提示。 |
+
+---
+
+## 27. Partnerwork 雙軌分類架構：主家族 + 八大互動機制標籤 (`salsa/moves.json` + `docs/ai/salsa-glossary.md`)
+
+### 27.1 設計決策
+1. **為何採用「主家族（Single Family）＋ 八大互動標籤（Multi-Tag）」雙軌制**：
+   - 雙人動作往往跨越多種力學機制（例如 `Copa Right Turn` 既是 Right Turn 又是 `#6 Check` 與 `#7 Counter Balance`；`Shadow Titanic` 同時涉及 `#1 Position`、`#2 旋轉`、`#4 換手` 與 `#5 手位高度`）。
+   - 保留現有 3 大主家族（`right-turn`、`left-turn`、`foundation-cbl`）確保已建立的 `/salsa/families/<id>/` SEO 專頁網址完全不變（Zero Breaking URLs），同時在 `salsa/moves.json` 新增 `partnerworkTags`（參照 Martin Hong《Salsa 雙人的基本規則－框架》八大互動維度：`position`、`turn-spin`、`cbl`、`hand-change`、`hand-height`、`check`、`counter-balance`、`leader-turn`）。
+2. **多維交集篩選與角色提示**：
+   - `salsa/glossary.js` 支援主群組 × 互動標籤（可複選 AND 交集）× 關鍵字搜尋，並同步至網址 `?family=...&tags=...&q=...`。
+   - 選取單一互動標籤時，`.tag-banner` 會動態顯示對應的 **Leader 練習重點** 與 **Follower 練習重點**。
+   - `scripts/build-glossary.py` 亦將標籤寫入卡片 `.card-tags` 與 Schema.org `DefinedTerm` 描述，提升 AI 與搜尋引擎索引完整度。
+
+### 27.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接拆掉 `foundation-cbl`、改為 6 個單選主群組** | 會讓 `/salsa/families/foundation-cbl/` 網址失效，且像 `Copa Right Turn` 仍無法同時出現在「右轉」與「Check」篩選結果中。 |
+| **僅在 `docs/ai/salsa-glossary.md` 紀錄原則、不實作前端篩選** | 使用者無法直接在 `/salsa/on2/partnerwork/` 快速找出所有含 Check、Counter Balance 或 Leader 自轉的雙人招式。 |
