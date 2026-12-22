@@ -3,7 +3,7 @@
   所在層：sunpochin.github.io/dance/index.html；收納社交雙人舞、知識分享、Spotify 歌單、podcast 翻譯與歌詞部落格等生活連結
   設計說明：
   1. 整合 Hallmark 出版物風格 (Editorial Warm)，以簡潔高效的連結入口為主體。
-  2. 依使用者需求置頂 /dance/playlist.html 播放清單與匿名回饋專頁，並依憲法保持謙遜，不使用 DJ 稱謂，提升視覺直覺度。
+  2. 依使用者需求於頁面最上方置頂 2026 年度 Salsa 音樂獎票選頂端快訊條與焦點入口卡，並保留 /dance/playlist.html 播放清單與匿名回饋專頁（依憲法保持謙遜，不使用 DJ 稱謂）。
   3. 依序完整保留 /dance/knowledge/ 知識分享專區入口、722 血壓量測計時器，以及 Dan & Sherry 與 Leo & Latiifah 舞班推薦。
 -->
 <!DOCTYPE html>
@@ -13,13 +13,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <title>SunPoChin | 雙人舞與生活筆記 (Life & Leisure)</title>
-  <meta name="description" content="SunPoChin 的生活與娛樂筆記入口。包含現場播歌 (Pachinko)、雙人舞知識分享、Salsa, BrZouk, Bachata 舞班課程、Podcast 全文翻譯、Spotify 歌單與歌詞翻譯部落格。">
+  <meta name="description" content="SunPoChin 的生活與娛樂筆記入口。包含 2026 年度 Salsa 音樂獎票選、現場播歌 (Pachinko)、雙人舞知識分享、Salsa, BrZouk, Bachata 舞班課程、Podcast 全文翻譯、Spotify 歌單與歌詞翻譯部落格。">
   <meta name="keywords" content="SunPoChin, Pachinko, Life, 雙人舞, 現場播歌, Bachata Footwork, Mambo, BrZouk, Spotify 歌單, 歌詞翻譯, Podcast 翻譯">
   <meta name="author" content="SunPoChin">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sunpochin.github.io/dance/">
   <meta property="og:title" content="SunPoChin | 雙人舞與生活筆記 (Life & Leisure)">
-  <meta property="og:description" content="SunPoChin 的生活與娛樂筆記入口。包含現場播歌 (Pachinko)、雙人舞知識分享、Salsa, BrZouk, Bachata 舞班課程、Podcast 全文翻譯、Spotify 歌單與歌詞翻譯部落格。">
+  <meta property="og:description" content="SunPoChin 的生活與娛樂筆記入口。包含 2026 年度 Salsa 音樂獎票選、現場播歌 (Pachinko)、雙人舞知識分享、Salsa, BrZouk, Bachata 舞班課程、Podcast 全文翻譯、Spotify 歌單與歌詞翻譯部落格。">
   <link rel="canonical" href="https://sunpochin.github.io/dance/">
   <!-- SEO／AIEO 結構化資料：雙人舞與拉丁音樂門牌總覽與麵包屑 -->
   <script type="application/ld+json">
@@ -52,6 +52,21 @@
 </head>
 <body>
 
+  <!--
+    最頂端活動快訊條：2026 年度 Salsa 音樂獎票選入口
+    刻意置於 sticky .site-header 之外，確保一進頁就在最頂端吸睛，同時捲動頁面時不會佔用固定導覽列高度。
+  -->
+  <a href="https://salsa-awards-2026.pages.dev/" target="_blank" rel="noopener noreferrer" class="awards-top-ribbon" aria-label="前往 2026 年度 Salsa 音樂獎票選投票（另開新分頁）">
+    <div class="container awards-top-ribbon-inner">
+      <span class="awards-ribbon-badge">
+        <span class="awards-pulse-dot" aria-hidden="true"></span>
+        投票開跑 · 12/22–12/31
+      </span>
+      <span class="awards-ribbon-text">🏆 <strong>2026 年度 Salsa 音樂獎票選</strong>：50 首精選新曲邊聽邊投 Top 3，送專屬 IG 限動圖卡</span>
+      <span class="awards-ribbon-cta">立即投票 ↗</span>
+    </div>
+  </a>
+
   <!-- 門牌標頭區塊 Header -->
   <header class="site-header life-header">
     <div class="container">
@@ -81,8 +96,38 @@
   </header>
 
   <!-- 主要內容區域 Main Content -->
-  <main class="main-content">
+  <main class="main-content life-main">
     <div class="container">
+
+      <!--
+        主內容區最上方焦點大卡：2026 年度 Salsa 音樂獎票選
+        使用深墨金邊高對比視覺與整卡可點擊設計，與下方一般白底清單明確區隔，讓手機與桌面訪客都能一眼看到投票期間與亮點。
+      -->
+      <section class="awards-spotlight-section" aria-label="2026 年度 Salsa 音樂獎票選焦點入口">
+        <a href="https://salsa-awards-2026.pages.dev/" target="_blank" rel="noopener noreferrer" class="awards-spotlight-card" aria-label="前往 2026 年度 Salsa 音樂獎票選選出年度 Top 3（另開新分頁）">
+          <div class="awards-spotlight-body">
+            <div class="awards-spotlight-eyebrow">
+              <span class="awards-spotlight-pill">
+                <span class="awards-pulse-dot" aria-hidden="true"></span>
+                期間限定投票 · 2026.12.22 – 12.31
+              </span>
+              <span class="awards-spotlight-meta-tag">免登入 · 邊聽邊投</span>
+            </div>
+            <h2 class="awards-spotlight-title">🏆 2026 年度 Salsa 音樂獎票選｜選出你的年度 Top 3</h2>
+            <p class="awards-spotlight-desc">整合今年（2026）現場播歌清單、新曲樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎作，精選 50 首 Salsa、Timba、Son、Charanga 代表曲目。邊聽邊選 3 首最愛，投完立即產生專屬 9:16 IG 限動黑膠圖卡！</p>
+            <div class="awards-spotlight-chips">
+              <span class="awards-chip">🎧 50 首年度精選</span>
+              <span class="awards-chip">🗳️ 選出最愛 3 首</span>
+              <span class="awards-chip">🎨 領取 IG 限動圖卡</span>
+              <span class="awards-chip">📣 2027.01.03 揭曉 Top 10</span>
+            </div>
+          </div>
+          <div class="awards-spotlight-action">
+            <span class="awards-spotlight-btn">立即前往投票 ↗</span>
+            <span class="awards-spotlight-url">salsa-awards-2026.pages.dev</span>
+          </div>
+        </a>
+      </section>
 
       <!-- 
         雙人舞與生活筆記卡片區塊
