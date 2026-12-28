@@ -260,7 +260,31 @@
   </url>
   <url>
     <loc>https://sunpochin.github.io/work/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sunpochin.github.io/work/deep-dives/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
