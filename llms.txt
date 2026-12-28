@@ -4,6 +4,7 @@
 
 ## 雙人舞與拉丁音樂知識專區 (Knowledge Sharing)
 - [Salsa Footwork & Partnerworks 字彙表（On2 / On1）](https://sunpochin.github.io/salsa/): 彙整 Salsa On2 與 On1 雙人舞字彙表總覽，目前整理自 Diego Rivera y Yaritza (@dysalsaacademy) 並持續納入其他來源。
+- [Salsa 練舞抽卡 & 組合生成器](https://sunpochin.github.io/salsa/practice/): 依系列、動作家族或 8 大互動機制標籤抽出 3～4 招練習組合，支援 Skill Path 遞進排序、單招重抽與本機 localStorage 進度／收藏同步。
 - [Salsa On2 Footworks 百式](https://sunpochin.github.io/salsa/on2/footwork/): 收錄 100 招 On2 Solo Shines 詞條、十大動作群組分類（Suzy Q、Flare、Pachanga、Swing、Turns 等）與 DefinedTermSet 結構化資料。
 - [Salsa On2 Partnerworks 百式](https://sunpochin.github.io/salsa/on2/partnerwork/): 收錄 On2 雙人百式（目前 Step 1–29/100），採「Right Turn / Left Turn / Foundation 主家族 × 8 大雙人互動機制標籤（Position、轉圈、CBL、換手、手位高低、Check、Counter Balance、Leader 自轉）」雙軌分類，含 Leader/Follower 練習重點與 DefinedTermSet 結構化資料。
 - [Salsa On1 Footworks 百式](https://sunpochin.github.io/salsa/on1/footwork/): 收錄 On1 單人百式（目前 Step 1–20/100），沿用十大核心家族分類與 DefinedTermSet 結構化資料。

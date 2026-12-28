@@ -719,3 +719,25 @@ life/
 | :--- | :--- |
 | **直接拆掉 `foundation-cbl`、改為 6 個單選主群組** | 會讓 `/salsa/families/foundation-cbl/` 網址失效，且像 `Copa Right Turn` 仍無法同時出現在「右轉」與「Check」篩選結果中。 |
 | **僅在 `docs/ai/salsa-glossary.md` 紀錄原則、不實作前端篩選** | 使用者無法直接在 `/salsa/on2/partnerwork/` 快速找出所有含 Check、Counter Balance 或 Leader 自轉的雙人招式。 |
+
+---
+
+## 28. Salsa Skill Path 學習路徑與練舞抽卡專頁 (`/salsa/practice/` + `salsa/practice-store.js`)
+
+### 28.1 設計決策
+1. **Single Source of Truth + 建置期 DAG 驗證**：
+   - `salsa/moves.json` 僅儲存正向 `prerequisites`（限定同系列）與跨系列鏡像對應 `relatedMoves`（避免將 `partner-mirror` 鏡像練習誤標為硬性前置條件）。
+   - `scripts/build-glossary.py` 自動反向算出 `nextMoves`，並驗證所有 ID 存在、無自我引用且透過 DFS 確保為有向無環圖（DAG），再以 `posixpath.relpath` 產生跨頁相對連結渲染至總表卡片與 13 個 `/salsa/families/*` 學習路徑地圖。
+   - 遵循「寧缺勿濫」原則：`classic-style` 多數造型步法與待確認的 Partnerwork `#19 Lasso`、`#23 Behind the Back`、`#28 Back to Back` 暫時留空；使用者明確拍板保留 `#17 Extended Titanic` 與 `#29 Toss and Go` 前置關係。
+2. **獨立 `/salsa/practice/` 專頁與共用 `localStorage` 儲存層**：
+   - 依使用者需求額外開立獨立頁面 `/salsa/practice/`，直接 `fetch('../moves.json')` 保持與資料單一來源同步，並透過共用 `salsa/practice-store.js` 與所有字彙表頁同步「已練過 / 收藏 / 最近 8 組紀錄」。
+   - 「照學習路徑遞進」模式會依據 DAG 拓撲深度優先從篩選池抽出具有直接前後關係的動作鏈；若範圍內尚無串聯邊（如 `classic-style`），誠實顯示提示並退回隨機搭配。
+   - 全程恪遵 Lite YouTube Embed（點擊播放才載入 `youtube-nocookie.com`）與 SEO/AIEO 公開索引規範（完整 `canonical`、`Open Graph`、`WebApplication` + `BreadcrumbList` JSON-LD，同步 `sitemap.xml` 與 `llms.txt`）。
+
+### 28.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **在 `moves.json` 同時手寫 `prerequisites` 與 `nextMoves`** | 雙向手寫極易出現單邊漏改或不同步，改由 `build-glossary.py` 與 `practice.js` 反向計算更可靠。 |
+| **強行幫 100 + 29 招全部填滿前後順序** | 造型風格步法本無強制先後順序，硬猜會誤導練習者。 |
+| **把抽卡器只塞進各列表頁上方折疊區** | 依使用者選擇，獨立專頁 `/salsa/practice/` 更適合在教室手機直開使用、支援 URL 深連結與進度總覽卡片。 |
+| **依賴後端資料庫儲存練舞進度** | 本站為 GitHub Pages 純靜態架構；免登入 `localStorage` 零維護成本且保有完全隱私。 |

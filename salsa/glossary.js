@@ -1,13 +1,47 @@
 /*
-檔案用途：Salsa 字彙表共用互動腳本（搜尋、主群組篩選、互動標籤交集篩選、Lite YouTube Embed）
+檔案用途：Salsa 字彙表共用互動腳本（搜尋、主群組篩選、互動標籤交集篩選、已練/收藏同步、Lite YouTube Embed）
 所在層：sunpochin.github.io/salsa/glossary.js
 為何抽成共用檔案：讓 /salsa/on2/footwork/、/salsa/on2/partnerwork/、/salsa/on1/footwork/ 與家族專頁共用同一份輕量原生 JS，避免重複程式碼。
 */
 (function () {
+  const store = window.SalsaPracticeStore || null;
+
+  function syncCardToggleUI(card, practicedSet, savedSet) {
+    const moveId = card.id;
+    if (!moveId) return;
+    const practiced = practicedSet.has(moveId);
+    const saved = savedSet.has(moveId);
+    card.classList.toggle('is-practiced', practiced);
+    card.classList.toggle('is-saved', saved);
+
+    const pBtn = card.querySelector('.practice-toggle-btn[data-toggle="practiced"]');
+    if (pBtn) {
+      pBtn.classList.toggle('is-active', practiced);
+      pBtn.setAttribute('aria-pressed', practiced ? 'true' : 'false');
+      pBtn.textContent = practiced ? '✓ 已練' : '○ 已練';
+    }
+    const sBtn = card.querySelector('.practice-toggle-btn[data-toggle="saved"]');
+    if (sBtn) {
+      sBtn.classList.toggle('is-active', saved);
+      sBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      sBtn.textContent = saved ? '★ 已藏' : '☆ 收藏';
+    }
+  }
+
+  function syncAllCards() {
+    if (!store) return;
+    const practicedSet = store.getPracticed();
+    const savedSet = store.getSaved();
+    document.querySelectorAll('.glossary-card').forEach((card) => {
+      syncCardToggleUI(card, practicedSet, savedSet);
+    });
+  }
+
   document.querySelectorAll('[data-glossary-section]').forEach((section) => {
     const searchInput = section.querySelector('[data-search-input]');
     const filterContainer = section.querySelector('.glossary-filter-pills');
     const tagContainer = section.querySelector('.glossary-tag-pills');
+    const controlsBar = section.querySelector('.glossary-controls');
     const cards = Array.from(section.querySelectorAll('.glossary-card'));
     const countLabel = section.querySelector('[data-visible-count]');
     const emptyState = section.querySelector('[data-empty-state]');
@@ -16,6 +50,18 @@
 
     let activeFamily = 'all';
     const activeTags = new Set();
+    let activeProgressFilter = 'all'; // 'all' | 'unpracticed' | 'saved'
+    let progressStatsEl = null;
+    let progressButtons = [];
+
+    function updateProgressSummary() {
+      if (!store || !progressStatsEl) return;
+      const practicedSet = store.getPracticed();
+      const savedSet = store.getSaved();
+      const pCount = cards.filter((c) => practicedSet.has(c.id)).length;
+      const sCount = cards.filter((c) => savedSet.has(c.id)).length;
+      progressStatsEl.textContent = `已練 ${pCount} / ${cards.length}・收藏 ${sCount}`;
+    }
 
     function syncUrlState(query) {
       // 將篩選群組、標籤與搜尋字詞寫回網址查詢參數，從家族專頁按「返回」時才不會遺失原本篩選狀態
@@ -62,7 +108,7 @@
         const link = document.createElement('a');
         link.className = 'family-banner-link';
         link.href = familyUrl;
-        link.textContent = `前往 ${familyName || '家族'} 專頁（練習要訣 / 對照） →`;
+        link.textContent = `前往 ${familyName || '家族'} 專頁（練習要訣 / 學習路徑） →`;
         familyBanner.appendChild(link);
       }
       familyBanner.hidden = false;
@@ -145,6 +191,8 @@
 
     function applyFilters(shouldSyncUrl) {
       const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      const practicedSet = store ? store.getPracticed() : new Set();
+      const savedSet = store ? store.getSaved() : new Set();
       let visibleCount = 0;
 
       cards.forEach((card) => {
@@ -156,8 +204,12 @@
           activeTags.size === 0 ||
           Array.from(activeTags).every((tagId) => cardTags.includes(tagId));
         const matchQuery = !query || searchText.includes(query);
+        const matchProgress =
+          activeProgressFilter === 'all' ||
+          (activeProgressFilter === 'saved' && savedSet.has(card.id)) ||
+          (activeProgressFilter === 'unpracticed' && !practicedSet.has(card.id));
 
-        if (matchFamily && matchTags && matchQuery) {
+        if (matchFamily && matchTags && matchQuery && matchProgress) {
           card.classList.remove('is-hidden');
           visibleCount += 1;
         } else {
@@ -168,6 +220,62 @@
       if (countLabel) countLabel.textContent = `顯示 ${visibleCount} / ${cards.length} 招`;
       if (emptyState) emptyState.hidden = visibleCount > 0;
       if (shouldSyncUrl) syncUrlState(query);
+    }
+
+    // 動態插入個人練習進度篩選列，避免污染靜態 SEO HTML 模板且能與 /salsa/practice/ 即時同步
+    if (store && controlsBar) {
+      const progressRow = document.createElement('div');
+      progressRow.className = 'glossary-progress-row';
+
+      progressStatsEl = document.createElement('span');
+      progressStatsEl.className = 'glossary-progress-stats';
+      progressRow.appendChild(progressStatsEl);
+
+      const filterGroup = document.createElement('div');
+      filterGroup.className = 'glossary-progress-filters';
+      filterGroup.setAttribute('role', 'group');
+      filterGroup.setAttribute('aria-label', '練習進度篩選');
+
+      [
+        { key: 'all', label: '全部狀態' },
+        { key: 'unpracticed', label: '尚未練過' },
+        { key: 'saved', label: '★ 只看收藏' },
+      ].forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `progress-filter-pill${opt.key === 'all' ? ' is-active' : ''}`;
+        btn.dataset.progressFilter = opt.key;
+        btn.setAttribute('aria-pressed', opt.key === 'all' ? 'true' : 'false');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+          activeProgressFilter = opt.key;
+          progressButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('is-active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          applyFilters(false);
+        });
+        progressButtons.push(btn);
+        filterGroup.appendChild(btn);
+      });
+
+      progressRow.appendChild(filterGroup);
+
+      const practiceLink = document.createElement('a');
+      practiceLink.className = 'progress-practice-link';
+      const path = window.location.pathname;
+      const seriesParam = path.includes('/on2/partnerwork')
+        ? 'on2-pw'
+        : path.includes('/on1/footwork')
+          ? 'on1-fw'
+          : 'on2-fw';
+      practiceLink.href = `../../practice/?series=${seriesParam}`;
+      practiceLink.textContent = '🎲 抽卡練習這系列 →';
+      progressRow.appendChild(practiceLink);
+
+      controlsBar.appendChild(progressRow);
+      updateProgressSummary();
     }
 
     if (filterContainer) {
@@ -210,6 +318,14 @@
       searchInput.addEventListener('input', () => applyFilters(true));
     }
 
+    // 供外部卡片勾選或跨分頁 storage 變化時刷新統計與篩選結果
+    section._refreshProgress = () => {
+      updateProgressSummary();
+      if (activeProgressFilter !== 'all') {
+        applyFilters(false);
+      }
+    };
+
     // 載入頁面時還原網址中的 ?family=、?tags= 與 ?q= 狀態，支援分享篩選結果與返回保留狀態
     const initParams = new URLSearchParams(window.location.search);
     const initQuery = initParams.get('q') || '';
@@ -245,8 +361,35 @@
     }
   });
 
-  // Lite YouTube Embed：點擊播放按鈕才動態建立 iframe，避免初始載入過多播放器拖垮手機效能
+  // 初始化卡片上的已練／收藏狀態（包含無 data-glossary-section 的 13 個家族專頁）
+  syncAllCards();
+
   document.addEventListener('click', (event) => {
+    const toggleBtn = event.target.closest('.practice-toggle-btn');
+    if (toggleBtn && store) {
+      const card = toggleBtn.closest('.glossary-card');
+      const moveId = toggleBtn.dataset.moveId || (card ? card.id : '');
+      const kind = toggleBtn.dataset.toggle;
+      if (!moveId) return;
+
+      if (kind === 'practiced') {
+        store.togglePracticed(moveId);
+      } else if (kind === 'saved') {
+        store.toggleSaved(moveId);
+      }
+
+      const practicedSet = store.getPracticed();
+      const savedSet = store.getSaved();
+      document.querySelectorAll(`.glossary-card[id="${CSS.escape(moveId)}"]`).forEach((el) => {
+        syncCardToggleUI(el, practicedSet, savedSet);
+      });
+      document.querySelectorAll('[data-glossary-section]').forEach((section) => {
+        if (typeof section._refreshProgress === 'function') section._refreshProgress();
+      });
+      return;
+    }
+
+    // Lite YouTube Embed：點擊播放按鈕才動態建立 iframe，避免初始載入過多播放器拖垮手機效能
     const btn = event.target.closest('.yt-toggle-btn');
     if (!btn) return;
 
@@ -280,5 +423,12 @@
     card.appendChild(slot);
     btn.textContent = '✕ 收起影片';
     btn.setAttribute('aria-expanded', 'true');
+  });
+
+  window.addEventListener('storage', () => {
+    syncAllCards();
+    document.querySelectorAll('[data-glossary-section]').forEach((section) => {
+      if (typeof section._refreshProgress === 'function') section._refreshProgress();
+    });
   });
 })();
