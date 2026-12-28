@@ -803,3 +803,22 @@ life/
 | **在 `sameAs` 臆測尚未提供的 Instagram / YouTube 個人頻道網址** | 錯誤或 404 的 `sameAs` 會污染實體圖譜可信度；現階段僅放入經 GitHub Profile 與站內實證的 5 個真實官方檔案，日後補齊新帳號時只需編輯 `scripts/person_entity.py` 單檔即可同步。 |
 | **於 repo 根目錄直接新增 616 份 `/YYYY/MM/*.html` 舊 Blogger 路徑跳轉檔** | 會大幅污染主站根目錄結構且維護成本高；先採零侵入的單行 `blogger-bridge.js` 即可完成 Canonical 與導流，並於 `docs/blogger-migration-guide.md` 保留進階靜態 XML 升級方案供日後按需評估。 |
 | **在 `.github/workflows/indexnow.yml` 內用純 Bash/jq 手拼 JSON 與路徑過濾** | Bash 處理含空白／特殊字元檔名、HTML 內容 `meta refresh` 檢查與本機 `--dry-run` 測試均較脆弱；改以零依賴 `scripts/submit-indexnow.py` 更易測試與維護。 |
+
+---
+
+## 31. Agent Harness Reference Architecture (`work/agent-harness/`)
+
+### 設計決策
+1. **五件式生產級可靠性閉環與權屬透明化**：
+   - 新增 `work/agent-harness/index.html`、`work/agent-harness/styles.css`、`work/agent-harness/harness-loop.workflow.json` 與 `work/agent-harness/diagram.html`，完整串聯 5 階段：`Compaction Guard` &rarr; `Antigravity Session Radar` &rarr; `Agent Verification Skills` &rarr; `ReviewLatch` &rarr; `Archify`。
+   - 頁面與實證指標皆明確區分 **3 套自建倉庫**（`sunpochin/antigravity-session-radar`、`sunpochin/agent-verification-skills`、`sunpochin/reviewlatch`）與 **2 套整合使用並維護 Fork 之第三方開源專案**（`Riho-He/antigravity-compaction-guard`、`tt-a1i/archify`），並保留離線合成基準、反事實日誌重播與 GitHub 基準稽核的誠實界線。
+2. **Archify Trace-Motion Workflow v2 與 Showcase 門禁**：
+   - 採用 `schema_version: 2`（`readable-v2`）、`quality_profile: "showcase"` 與 `animation: "trace"`，將 5 階段主軸置於中央泳道 `pipeline`、本地儲存與 Fail-Closed 護欄置於下方相鄰泳道 `guards`，確保所有垂直／跨段邊線零交叉、零模糊共線走廊，通過 9/9 Showcase 檢查與 `visual-check`（1440&times;900、1600&times;1000、1920&times;1080、2048&times;1320 雙主題零溢位）。
+   - 為避免與 `work/styles.css` 及進行中的 `work/deep-dives/` PR (#125) 互相干擾，新增頁面樣式完全隔離於 `work/agent-harness/styles.css`（支援深淺色手動與系統偏好切換），`work/index.html` 入口插於 `.projects-grid` 起點、`sitemap-main.xml` 獨立標記 `AGENT_HARNESS_SITEMAP`（原 `sitemap.xml` 已於 #120 改為 `<sitemapindex>`）、`llms.txt` 附於檔尾。
+
+### 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接將新入口插在 `work/index.html` 的 `.hero-links` 或修改共用 `work/styles.css`** | `.hero-links` 與 `sitemap.xml` `/work/` 區段正由 PR #125 修改，改動同區段會製造無謂合併衝突；隔離樣式與獨立區段可維持零衝突整合。 |
+| **在 `archify` 規格中使用 `meta.locale: "zh-CN"`** | Archify 固定 Viewer UI 僅支援 `en` 與 `zh-CN`，設為 `zh-CN` 會讓繁體中文站點出現簡體控制按鈕；改採英文圖表標籤搭配 `meta.locale: "en"` 並於圖說註明。 |
+| **將 `.visual-check.*` 截圖與 JSON sidecar 一併提交至 Git** | 4 張截圖與聯絡表單次會產生數 MB 臨時二進位檔，保留可重現的 `harness-loop.workflow.json` 與 `deliver` 產出之 `diagram.html` 即可。 |

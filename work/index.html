@@ -139,6 +139,47 @@
         </h2>
         <div class="projects-grid">
 
+          <!--
+            旗艦參考架構：Five-Piece Production Agent Harness
+            說明「為什麼這樣做」：將五件式 AI Agent 可靠性閉環集中導流至 /work/agent-harness/，並置於 projects-grid 起點以避開 PR #125 對 .hero-links 的修改。
+          -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Five-Piece Production Agent Harness ｜ AI Agent 生產級可靠性參考架構</h3>
+              <span class="project-type-badge">Reference Architecture</span>
+            </div>
+            <p class="project-desc">
+              串聯 3 套自建確定性工具（<code>agy-session-radar</code>、<code>agent-verification-skills</code>、<code>reviewlatch</code>）與 2 套開源整合／Fork 工具（<code>antigravity-compaction-guard</code>、<code>archify</code>），形成「上下文接力 &rarr; 亞秒級復原 &rarr; 證據鏈紀律 &rarr; Fail-Closed 合併門禁 &rarr; 可追溯架構圖」閉環。
+            </p>
+            <div class="tech-stack-details">
+              <ul class="project-highlights">
+                <li><strong>Compaction Guard &amp; Session Radar：</strong>200k+ 冷快取 TTFT P90 由 <code>196.8 s &rarr; 8.8 s</code>（3,034 回合反事實節省 16.4%）；中斷復原由 ~13.5 分鐘 / ~5.12M tokens 壓至 <code>102–295 ms / 0 探索 tokens</code>。</li>
+                <li><strong>Verification Skills &amp; ReviewLatch：</strong>離線合成基準 <code>23/23</code> 攔截（0% 誤報）；5 輪紅藍對抗 <code>374/374</code> 通過（526 tests），並實證稽核 <strong>149 組織 2,980 筆已合併 PR</strong>（57.7% 含人類審查／討論缺口）。</li>
+                <li><strong>Archify 互動架構圖：</strong>9/9 Showcase 驗證通過、支援 Trace Motion 與 4 視口 &times; 2 主題無頭瀏覽器 containment 驗證。</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="./agent-harness/" class="project-link">
+                  <span>閱讀五件式參考架構與實證數據 (/work/agent-harness/)</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <a href="./agent-harness/diagram.html" target="_blank" rel="noopener noreferrer" class="project-link" style="color: var(--text-muted);">
+                  <span>Trace Motion 互動架構圖</span>
+                </a>
+              </div>
+              <div class="tag-cloud">
+                <span class="tag">Compaction Guard</span>
+                <span class="tag">Session Radar</span>
+                <span class="tag">Verification Skills</span>
+                <span class="tag">ReviewLatch</span>
+                <span class="tag">Archify</span>
+              </div>
+            </div>
+          </article>
+
           <!-- 
             作品 1: 家健錄 JiaJian Log (家庭健康與照護紀錄系統)
             說明「為什麼這樣做」：提供求職面試官極度詳細的全棧技術細節、軟體工程原則 (SSOT, Defense in Depth, FSM) 與 CI/CD 機制展演。

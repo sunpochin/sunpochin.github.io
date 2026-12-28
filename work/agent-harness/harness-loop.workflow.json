@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Five-Piece Production Agent Harness Loop",
+    "locale": "en",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "reliability-loop",
+        "label": "5-Stage Reliability Loop",
+        "focus": [
+          "long_session",
+          "compaction_guard",
+          "session_radar",
+          "verification_skills",
+          "reviewlatch",
+          "archify_viz",
+          "pr_shipped"
+        ],
+        "note": "End-to-end 5-stage reliability loop from 260k context pressure to fail-closed merge and traceable architecture."
+      },
+      {
+        "id": "continuity-recovery",
+        "label": "Context & Session Recovery",
+        "focus": [
+          "long_session",
+          "compaction_guard",
+          "anchor_store",
+          "session_radar",
+          "archive_hook"
+        ],
+        "note": "Revision-pinned /handoff relays avoid 196.8s cold TTFT cliffs; Session Radar resumes leaves in 102-295 ms."
+      },
+      {
+        "id": "evidence-gate",
+        "label": "Evidence & Fail-Closed Gate",
+        "focus": [
+          "verification_skills",
+          "reviewlatch",
+          "fail_halt",
+          "archify_viz",
+          "visual_check",
+          "pr_shipped"
+        ],
+        "note": "Five awm-* playbooks, 374/374 adversarial PR latch, and 9/9 showcase architecture verification."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "runtime", "label": "Session Input & Outcome" },
+    { "id": "pipeline", "label": "5-Stage Agent Harness Spine" },
+    { "id": "guards", "label": "Local Stores & Fail-Closed Guards", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "phase_continuity", "label": "1-2. Context & Recovery", "fromCol": 0, "toCol": 1 },
+    { "id": "phase_execution", "label": "3-4. Evidence & Merge Gate", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "phase_visual", "label": "5. Architecture & Ship", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "grp_handoff", "label": "Cross-session state", "lane": "guards", "fromCol": 0, "toCol": 1, "variant": "dashed" },
+    { "id": "grp_gate", "label": "Deterministic checks", "lane": "guards", "fromCol": 3, "toCol": 4, "variant": "security" }
+  ],
+  "mainPath": [
+    "long_session",
+    "compaction_guard",
+    "session_radar",
+    "verification_skills",
+    "reviewlatch",
+    "archify_viz",
+    "pr_shipped"
+  ],
+  "nodes": [
+    {
+      "id": "long_session",
+      "lane": "runtime",
+      "col": 0,
+      "type": "frontend",
+      "label": "Long Coding Session",
+      "sublabel": "260k+ tok / 30m idle",
+      "width": 156
+    },
+    {
+      "id": "pr_shipped",
+      "lane": "runtime",
+      "col": 5,
+      "type": "external",
+      "brand": "github",
+      "label": "Verified PR & Map",
+      "sublabel": "SHA-locked merge",
+      "width": 148
+    },
+    {
+      "id": "compaction_guard",
+      "lane": "pipeline",
+      "col": 0,
+      "type": "security",
+      "brand": "python",
+      "label": "1. Compaction Guard",
+      "sublabel": "Durable /handoff relay",
+      "tag": "196.8s -> 8.8s TTFT",
+      "width": 156
+    },
+    {
+      "id": "session_radar",
+      "lane": "pipeline",
+      "col": 1,
+      "type": "backend",
+      "brand": "python",
+      "label": "2. Session Radar",
+      "sublabel": "6-state resume scanner",
+      "tag": "102-295 ms / 0 tok",
+      "width": 156
+    },
+    {
+      "id": "verification_skills",
+      "lane": "pipeline",
+      "col": 2,
+      "type": "frontend",
+      "label": "3. Verification Skills",
+      "sublabel": "5 awm-* playbooks",
+      "tag": "23/23 catch / 0% FP",
+      "width": 156
+    },
+    {
+      "id": "reviewlatch",
+      "lane": "pipeline",
+      "col": 3,
+      "type": "security",
+      "brand": "github",
+      "label": "4. ReviewLatch",
+      "sublabel": "HEAD + thread gate",
+      "tag": "374/374 adversarial",
+      "width": 156
+    },
+    {
+      "id": "archify_viz",
+      "lane": "pipeline",
+      "col": 4,
+      "type": "backend",
+      "brand": "node-js",
+      "label": "5. Archify",
+      "sublabel": "JSON IR + trace + delta",
+      "tag": "9/9 showcase gate",
+      "width": 156
+    },
+    {
+      "id": "anchor_store",
+      "lane": "guards",
+      "col": 0,
+      "type": "database",
+      "label": "Pinned Anchor Store",
+      "sublabel": "0600 SHA-256 notes",
+      "width": 156
+    },
+    {
+      "id": "archive_hook",
+      "lane": "guards",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Auto-Archive Hook",
+      "sublabel": "O(1) <1ms Stop hook",
+      "width": 156
+    },
+    {
+      "id": "fail_halt",
+      "lane": "guards",
+      "col": 3,
+      "type": "security",
+      "label": "Fail-Closed Halt",
+      "sublabel": "stale SHA / threads",
+      "width": 156
+    },
+    {
+      "id": "visual_check",
+      "lane": "guards",
+      "col": 4,
+      "type": "cloud",
+      "label": "Visual & Delta Check",
+      "sublabel": "4 viewports x 2 themes",
+      "width": 156
+    }
+  ],
+  "edges": [
+    {
+      "id": "session-to-guard",
+      "from": "long_session",
+      "to": "compaction_guard",
+      "label": "watermark",
+      "variant": "default"
+    },
+    {
+      "id": "relay-to-radar",
+      "from": "compaction_guard",
+      "to": "session_radar",
+      "label": "relay",
+      "variant": "emphasis"
+    },
+    {
+      "id": "radar-to-avs",
+      "from": "session_radar",
+      "to": "verification_skills",
+      "label": "resume task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "avs-to-latch",
+      "from": "verification_skills",
+      "to": "reviewlatch",
+      "label": "PR + checks",
+      "variant": "emphasis"
+    },
+    {
+      "id": "latch-to-archify",
+      "from": "reviewlatch",
+      "to": "archify_viz",
+      "label": "gate pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "archify-to-ship",
+      "from": "archify_viz",
+      "to": "pr_shipped",
+      "label": "ship",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guard-pin-anchor",
+      "from": "compaction_guard",
+      "to": "anchor_store",
+      "label": "write SHA",
+      "variant": "dashed"
+    },
+    {
+      "id": "anchor-to-radar",
+      "from": "anchor_store",
+      "to": "session_radar",
+      "label": "lineage",
+      "variant": "dashed"
+    },
+    {
+      "id": "radar-auto-archive",
+      "from": "session_radar",
+      "to": "archive_hook",
+      "label": "archive old",
+      "variant": "dashed"
+    },
+    {
+      "id": "latch-fail-closed",
+      "from": "reviewlatch",
+      "to": "fail_halt",
+      "label": "block merge",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "halt-reverify",
+      "from": "fail_halt",
+      "to": "verification_skills",
+      "label": "fix + re-verify",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "archify-visual-check",
+      "from": "archify_viz",
+      "to": "visual_check",
+      "label": "browser check",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Continuity & Recovery Proof",
+      "items": [
+        "Compaction Guard: 196.8s cold TTFT -> 8.8s P50 (-16.4% wait across 3,034 turns)",
+        "Session Radar: 13.5m / 5.12M tok -> 102-295 ms / 0 discovery tokens (~8,000x faster)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Verification & Merge Gate Proof",
+      "items": [
+        "AVS Synthetic Harness: 23/23 landmines caught, 0/13 FP (vs 2/23 bare heuristics)",
+        "ReviewLatch: 374/374 adversarial cases (0% FP); 57.7% human-gate gaps in 2,980 OSS PRs"
+      ]
+    }
+  ]
+}
