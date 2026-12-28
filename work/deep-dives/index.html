@@ -1,0 +1,180 @@
+<!--
+檔案用途：2026 技術深度長文專區總覽頁 (/work/deep-dives/)
+所在層：sunpochin.github.io/work/deep-dives/index.html
+主要關聯：串連家健錄隔離安全、ReviewLatch 實證稽核、三件式自建 Harness 三篇長文與互動式 Archify 架構圖，並由 /work/、sitemap.xml、llms.txt 索引。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 技術深度長文與互動架構圖 | 孫柏青 SunPoChin</title>
+  <meta name="description" content="基於實際原始碼與實測數據撰寫的三篇 2026 工程深度解析：家健錄多租戶醫療隔離與 RLS/Edge 安全、ReviewLatch 25-repo / 500-PR 開源實證稽核、以及三件式自建 AI Agent Harness 協作架構。內含可互動 Archify 架構圖。">
+  <meta name="author" content="孫柏青 SunPoChin">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunpochin.github.io/work/deep-dives/">
+  <meta property="og:title" content="2026 技術深度長文與互動架構圖 | 孫柏青 SunPoChin">
+  <meta property="og:description" content="三篇以實際程式碼與可驗證數據支撐的系統工程長文，搭配三張互動式 Archify 架構圖。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/deep-dives/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "2026 技術深度長文與互動架構圖",
+        "url": "https://sunpochin.github.io/work/deep-dives/",
+        "inLanguage": "zh-TW",
+        "author": { "@type": "Person", "name": "孫柏青 SunPoChin", "url": "https://sunpochin.github.io/" },
+        "hasPart": [
+          { "@type": "TechArticle", "name": "家健錄多租戶醫療隔離與 RLS / Edge 安全實戰", "url": "https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html" },
+          { "@type": "TechArticle", "name": "ReviewLatch 開源 PR 合併門禁實證稽核（25 Repo / 500 PR）", "url": "https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html" },
+          { "@type": "TechArticle", "name": "三件式自建 AI Agent Harness：跨數天自主衝刺實戰", "url": "https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷與作品集", "item": "https://sunpochin.github.io/work/" },
+          { "@type": "ListItem", "position": 3, "name": "2026 技術深度長文", "item": "https://sunpochin.github.io/work/deep-dives/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dd-header">
+    <div class="container">
+      <nav class="dd-nav" aria-label="技術長文專區導覽">
+        <div class="dd-nav-group">
+          <a href="../" class="dd-pill-link">← 返回工程履歷 (/work/)</a>
+          <a href="../../" class="dd-pill-link">首頁</a>
+        </div>
+        <div class="dd-nav-group">
+          <a href="./" class="dd-nav-series is-active">總覽</a>
+          <a href="family-health-note-rls-edge-security.html" class="dd-nav-series">01 醫療隔離</a>
+          <a href="reviewlatch-empirical-oss-audit.html" class="dd-nav-series">02 實證稽核</a>
+          <a href="three-piece-agent-harness.html" class="dd-nav-series">03 三件式 Harness</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="dd-hero">
+      <div class="container">
+        <div class="dd-badge-row">
+          <span class="dd-badge dd-badge--blue">2026 Engineering Deep Dives</span>
+          <span class="dd-badge dd-badge--emerald">Grounded in Source Code</span>
+          <span class="dd-badge dd-badge--indigo">Archify Interactive Diagrams</span>
+        </div>
+        <h1 class="dd-title">2026 技術深度長文與互動架構圖</h1>
+        <p class="dd-subtitle">
+          這裡收錄今年（2026 年）四個實際開發專案的核心設計解析：每一項數字皆直接核對自原始碼、資料庫 schema 與實測報告，並明確區分「已驗證基準」與「尚未完成的實驗範圍」。每篇文章皆附一張以 <code>archify</code> 產製、通過 Showcase 9/9 與無頭瀏覽器尺寸驗證的互動式架構圖。
+        </p>
+        <div class="metrics-grid" aria-label="核心實測摘要">
+          <div class="metric-card">
+            <div class="metric-value metric-value--emerald">94 / 153</div>
+            <div class="metric-label">家健錄 RLS 表與 Policy</div>
+            <div class="metric-note">267 支 migration · 59 savepoint</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--accent">25 / 500</div>
+            <div class="metric-label">ReviewLatch 實證開源 PR</div>
+            <div class="metric-note">150-repo 擴充待 [KH-2] 補入</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--rose">326 / 326</div>
+            <div class="metric-label">對抗基準測試通過</div>
+            <div class="metric-note">0% 誤報 · 404 total tests</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--indigo">0.1s / 0</div>
+            <div class="metric-label">Session Radar 探索耗時</div>
+            <div class="metric-note">原 ~13.5 分 / 5.12M tokens</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="hub-grid">
+        <article class="hub-card hub-card--emerald">
+          <div class="dd-badge-row">
+            <span class="dd-badge dd-badge--emerald">01 · Architecture Diagram</span>
+            <span class="dd-badge">family-health-note</span>
+          </div>
+          <h2>家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰</h2>
+          <p>
+            拆解一個真實服務台灣長輩、家屬與外籍看護的雙語醫療照護系統：如何將 101 條下游 policy 從 email 快照改綁不可變的 <code>auth.uid()</code>、用 <code>forbid_patient_id_change()</code> 擋下連 RLS <code>WITH CHECK</code> 都防不了的跨病人搬列、將舊通知架構收斂至 caller-scoped Edge + outbox，以及為何一處缺少 <code>.js</code> 副檔名的 import 曾讓整個代理端點回傳 500。
+          </p>
+          <div class="hub-card-stats">
+            <span class="hub-stat-chip">94 RLS tables</span>
+            <span class="hub-stat-chip">153 policies</span>
+            <span class="hub-stat-chip">22 Edge Functions</span>
+            <span class="hub-stat-chip">10,629 行 SQL 測試</span>
+            <span class="hub-stat-chip">483 unit test files</span>
+          </div>
+          <div class="hub-actions">
+            <a href="family-health-note-rls-edge-security.html" class="btn-primary">閱讀深度文章 →</a>
+            <a href="diagrams/fhn-isolation-security.html" class="btn-secondary">開啟全螢幕互動架構圖</a>
+          </div>
+        </article>
+
+        <article class="hub-card">
+          <div class="dd-badge-row">
+            <span class="dd-badge dd-badge--blue">02 · Data-Flow Diagram</span>
+            <span class="dd-badge">reviewlatch</span>
+            <span class="dd-badge dd-badge--amber">[KH-2] 150-repo 佔位區已預留</span>
+          </div>
+          <h2>ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo、500 PR 看到了什麼</h2>
+          <p>
+            對 25 個跨生態系公開開源倉庫（AI tooling、TypeScript/JS、Python、DevOps/CLI）的 500 筆已合併 PR 執行唯讀 <code>audit-history</code>。數據顯示即使排除所有 CI check 雜訊，仍有 <strong>43.0%</strong> 帶著至少一項人類審查缺口合併；57 筆未解 Thread 中有 <strong>77.2%</strong> 早就在當前 HEAD 拿到 <code>APPROVED</code>。本文同時完整記錄掃描當場抓到的 GitHub REST <code>commit_id: null</code> 邊界缺陷與 4 輪紅藍對抗強化。
+          </p>
+          <div class="hub-card-stats">
+            <span class="hub-stat-chip">71/500 clean (14.2%)</span>
+            <span class="hub-stat-chip">44/57 approved w/ unresolved threads</span>
+            <span class="hub-stat-chip">20/28 staleReview in AI tooling</span>
+            <span class="hub-stat-chip">90.3s median / 20-PR repo</span>
+          </div>
+          <div class="hub-actions">
+            <a href="reviewlatch-empirical-oss-audit.html" class="btn-primary">閱讀深度文章 →</a>
+            <a href="diagrams/reviewlatch-audit-gate.html" class="btn-secondary">開啟全螢幕資料流圖</a>
+          </div>
+        </article>
+
+        <article class="hub-card hub-card--indigo">
+          <div class="dd-badge-row">
+            <span class="dd-badge dd-badge--indigo">03 · Workflow Diagram</span>
+            <span class="dd-badge">agent-verification-skills + agy-session-radar + reviewlatch</span>
+          </div>
+          <h2>三件式自建 Harness 實戰：讓 AI 代理跨數天自主衝刺但不越界</h2>
+          <p>
+            為什麼我不把所有規則塞進一份超大 prompt，而是拆成三個互不耦合、各自擁有單一真相來源的輕量元件？透過 <code>agent-verification-skills</code> 規範行為、<code>agy-session-radar</code> 把多視窗探索從 13.5 分鐘 / 5.12M tokens 壓到 0.1 秒 / 0 探索 tokens、再由 <code>reviewlatch</code> 以 GitHub 收據與雙讀鎖守住最後一哩。文末附上 23 地雷 + 13 對照的離線合成基準與誠實範圍限制。
+          </p>
+          <div class="hub-card-stats">
+            <span class="hub-stat-chip">5 awm-* zero-dep skills</span>
+            <span class="hub-stat-chip">~8,000× faster discovery</span>
+            <span class="hub-stat-chip">23/23 catch · 0/13 FP</span>
+            <span class="hub-stat-chip">F1 13.8% → 100.0%</span>
+          </div>
+          <div class="hub-actions">
+            <a href="three-piece-agent-harness.html" class="btn-primary">閱讀深度文章 →</a>
+            <a href="diagrams/three-piece-harness.html" class="btn-secondary">開啟全螢幕工作流圖</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dd-footer">
+    <div class="container">
+      &copy; 2026 孫柏青 SunPoChin &middot; 所有數據皆核對自實際原始碼與報告，互動架構圖以 Archify 產製（Standalone Viewer 固定介面按鈕因 zh-TW 語系契約回退為英文）。
+    </div>
+  </footer>
+</body>
+</html>

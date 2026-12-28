@@ -1,0 +1,448 @@
+<!--
+檔案用途：深度技術文章 02 — ReviewLatch 開源 PR 合併門禁實證稽核（含 25-repo / 500-PR 已驗證基準與 [KH-2] 150-repo 佔位區）
+所在層：sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html
+主要關聯：嵌入互動式資料流圖 diagrams/reviewlatch-audit-gate.html，所有數據核對自 reviewlatch/docs/empirical-oss-audit.md 與 docs/adversarial-benchmark.md。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR 實測 | 孫柏青</title>
+  <meta name="description" content="以唯讀 ReviewLatch audit-history 稽核 25 個公開開源倉庫共 500 筆已合併 PR：即使排除 CI check 雜訊，仍有 43.0% 帶有人類審查缺口；57 筆未解 Thread 中有 77.2% 已在 HEAD 取得 APPROVED。內含 [KH-2] 150-repo / 3,000-PR 擴充佔位區。">
+  <meta name="author" content="孫柏青 SunPoChin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html">
+  <meta property="og:title" content="ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR">
+  <meta property="og:description" content="從真實世界抓到 commit_id: null 邊界缺陷、解析 AI 工具族群 71.4% staleReview 集中現象，以及 4 輪紅藍對抗 326/326 強化紀錄。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR 實測",
+        "description": "對 25 個匿名化公開開源倉庫 500 筆已合併 PR 執行唯讀 audit-history 實證稽核，並預留 [KH-2] 150-repo 擴充區塊。",
+        "url": "https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html",
+        "inLanguage": "zh-TW",
+        "datePublished": "2026-12-29",
+        "author": { "@type": "Person", "name": "孫柏青 SunPoChin", "url": "https://sunpochin.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷", "item": "https://sunpochin.github.io/work/" },
+          { "@type": "ListItem", "position": 3, "name": "技術深度長文", "item": "https://sunpochin.github.io/work/deep-dives/" },
+          { "@type": "ListItem", "position": 4, "name": "ReviewLatch 實證稽核", "item": "https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dd-header">
+    <div class="container">
+      <nav class="dd-nav" aria-label="文章導覽">
+        <div class="dd-nav-group">
+          <a href="./" class="dd-pill-link">← 深度長文總覽</a>
+          <a href="../" class="dd-pill-link">工程履歷</a>
+        </div>
+        <div class="dd-nav-group">
+          <a href="family-health-note-rls-edge-security.html" class="dd-nav-series">01 醫療隔離</a>
+          <a href="reviewlatch-empirical-oss-audit.html" class="dd-nav-series is-active">02 實證稽核</a>
+          <a href="three-piece-agent-harness.html" class="dd-nav-series">03 三件式 Harness</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="dd-hero">
+      <div class="article-container">
+        <div class="dd-badge-row">
+          <span class="dd-badge dd-badge--blue">Deep Dive 02</span>
+          <span class="dd-badge">reviewlatch v0.3.0</span>
+          <span class="dd-badge dd-badge--amber">含 [KH-2] 150-repo 佔位區</span>
+        </div>
+        <h1 class="dd-title">ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo、500 PR 看到了什麼</h1>
+        <p class="dd-subtitle">
+          大家常假設「有開 GitHub Approval 與 CI 綠燈就夠安全」。2026-12-26，我用零依賴、純唯讀的 <code>reviewlatch audit-history</code> 掃描 25 個跨生態系公開開源倉庫的 500 筆真實已合併 PR，結果不但揭露 <code>APPROVED</code> 之後仍被合併出去的未解討論與過期審查，還在現場抓到一個 GitHub REST API 的真實邊界缺陷。
+        </p>
+        <div class="dd-meta">
+          <span><strong>作者</strong>：孫柏青 SunPoChin</span>
+          <span><strong>取樣日期</strong>：2026-12-26（25-repo 基準）</span>
+          <span><strong>資料來源</strong>：<code>docs/empirical-oss-audit.md</code>、<code>docs/adversarial-benchmark.md</code></span>
+        </div>
+
+        <div class="metrics-grid" aria-label="25-repo / 500-PR 核心數據">
+          <div class="metric-card">
+            <div class="metric-value metric-value--accent">71 / 500</div>
+            <div class="metric-label">Baseline 零缺口 (14.2%)</div>
+            <div class="metric-note">9 repo 有 clean；16 repo 為 0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--rose">215 / 500</div>
+            <div class="metric-label">人類審查缺口 (43.0%)</div>
+            <div class="metric-note">已完全排除所有 CI check 雜訊</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--indigo">44 / 57</div>
+            <div class="metric-label">未解 Thread 卻已核准 (77.2%)</div>
+            <div class="metric-note">當前 HEAD 有 fresh APPROVED</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">20 / 28</div>
+            <div class="metric-label">Stale Review 集中在 AI (71.4%)</div>
+            <div class="metric-note">AI tooling 佔比 14.3%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--emerald">25 / 25</div>
+            <div class="metric-label">修正後掃描零錯誤</div>
+            <div class="metric-note">90.3s median / 20-PR repo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagram-section" aria-label="ReviewLatch 互動式資料流圖">
+      <div class="diagram-shell">
+        <div class="diagram-toolbar">
+          <span class="diagram-toolbar-title">互動資料流圖：ReviewLatch 唯讀歷史稽核與 Fail-Closed 合併門禁（Archify Showcase 9/9）</span>
+          <div class="diagram-toolbar-links">
+            <a href="diagrams/reviewlatch-audit-gate.html" target="_blank" rel="noopener noreferrer" class="dd-pill-link">↗ 全螢幕開啟（支援 Present / Export）</a>
+          </div>
+        </div>
+        <iframe
+          class="diagram-frame"
+          src="diagrams/reviewlatch-audit-gate.html"
+          title="ReviewLatch 唯讀歷史稽核與 Fail-Closed 合併門禁資料流圖"
+          loading="lazy"
+        ></iframe>
+        <div class="diagram-caption">
+          可點選「Guided Views」檢視唯讀 X-Ray 稽核鏈、非信任評論防偽層、以及 <code>--expect-head</code> 雙讀鎖寫入邊界。註：因 Archify 固定 Viewer UI 僅內建 <code>en</code> 與 <code>zh-CN</code>，本圖省略 <code>meta.locale</code>，圖框固定按鈕文字回退為英文。
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-container">
+        <nav class="toc-box" aria-label="本文目錄">
+          <div class="toc-box-title">本文目錄</div>
+          <ul class="toc-list">
+            <li><a href="#methodology">1. 取樣設計與時間點回溯（Point-in-Time）</a></li>
+            <li><a href="#findings">2. 500 筆已合併 PR 聚合結果</a></li>
+            <li><a href="#cohorts">3. 四大生態系對比：為何 AI tooling 過期審查最多</a></li>
+            <li><a href="#null-commit">4. 現場抓到的真實 Bug：commit_id: null</a></li>
+            <li><a href="#kh2-placeholder">5. [KH-2] 150-Repo / 3,000-PR 擴充研究（待補）</a></li>
+            <li><a href="#hardening">6. 4 輪紅藍對抗強化（326/326，0% 誤報）</a></li>
+            <li><a href="#takeaways">7. 效能實測與架構啟示</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="methodology">1. 取樣設計與時間點回溯（Point-in-Time）</h2>
+        <p>
+          此次實證研究使用 ReviewLatch 的 Node.js ESM 建置版（<code>node dist/cli.mjs audit-history --repo &lt;OWNER/REPO&gt; --limit 20 --json</code>），對 25 個不同組織／維護者的公開開源倉庫各取最近合併的 20 筆 PR（共 <strong>500 筆</strong>），採匿名化、純唯讀、零寫入的 baseline 模式（不帶 <code>--config</code>）：
+        </p>
+        <ul>
+          <li><strong>族群分布</strong>：AI tooling（7 repo / 140 PR）、TypeScript/JS（6 repo / 120 PR）、Python（6 repo / 120 PR）、DevOps/CLI（6 repo / 120 PR）。</li>
+          <li><strong>Baseline Fail-Closed 預設</strong>：至少需一筆非作者在最終 <code>head</code> commit（且晚於最近一次 <code>BaseRefChangedEvent</code>）上的正式 <code>APPROVED</code> 審查；忽略未經允許清單驗證的 <code>COMMENTED</code> 機器人標記；任何非 <code>SUCCESS</code> check（含 <code>SKIPPED</code>、<code>NEUTRAL</code>、<code>PENDING</code>）視為 <code>checkFailed</code>，缺乏任何非 <code>reviewlatch/</code> check 視為 <code>checkMissing</code>；classic status（<code>appId === null</code>）僅作來源遙測（<code>unpinnedChecks</code>），不單獨判定高風險。</li>
+          <li><strong>避免事後洗白</strong>：checks、statuses、reviews 與新開 thread 皆以 <code>mergedAt</code> 時刻回溯評估，防止合併後的重跑綠燈或補核准掩蓋合併當下的缺口。</li>
+          <li><strong>誠實揭露量測限制</strong>：GitHub GraphQL <code>PullRequestReviewThread</code> 不提供 <code>resolvedAt</code>，因此討論是否解決反映的是「目前狀態」；baseline 模式也尚未解析原始 check conclusion（會把選用性 path-filtered <code>SKIPPED</code> 混算進去），且無法區分團隊刻意允許的 maintainer 直推合併。</li>
+        </ul>
+
+        <h2 id="findings">2. 500 筆已合併 PR 聚合結果</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>指標（Baseline 模式）</th>
+                <th class="num">PR 數</th>
+                <th class="num">佔 500 筆比例</th>
+                <th class="num">受影響 Repo（/25）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clean merged（零基準缺口）</td>
+                <td class="num">71</td>
+                <td class="num">14.2%</td>
+                <td class="num">9（16 repo 為 0）</td>
+              </tr>
+              <tr>
+                <td>Flagged merged（≥1 項缺口）</td>
+                <td class="num">429</td>
+                <td class="num">85.8%</td>
+                <td class="num">25</td>
+              </tr>
+              <tr>
+                <td>無審查或審查過期（合計）</td>
+                <td class="num">171</td>
+                <td class="num">34.2%</td>
+                <td class="num">21</td>
+              </tr>
+              <tr>
+                <td>— <code>unreviewedHead</code>（無非作者 APPROVED）</td>
+                <td class="num">143</td>
+                <td class="num">28.6%</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>— <code>staleReview</code>（舊 commit / 被 GC / retarget 前）</td>
+                <td class="num">28</td>
+                <td class="num">5.6%</td>
+                <td class="num">10</td>
+              </tr>
+              <tr>
+                <td>未解除的 <code>CHANGES_REQUESTED</code></td>
+                <td class="num">1</td>
+                <td class="num">0.2%</td>
+                <td class="num">1</td>
+              </tr>
+              <tr>
+                <td>未解決 Review Threads（共 131 則，單 PR 最多 20）</td>
+                <td class="num">57</td>
+                <td class="num">11.4%</td>
+                <td class="num">17</td>
+              </tr>
+              <tr>
+                <td>Check 缺口（<code>checkMissing</code> 38 / <code>checkFailed</code> 340）</td>
+                <td class="num">378</td>
+                <td class="num">75.6%</td>
+                <td class="num">25（13 repo 達 20/20）</td>
+              </tr>
+              <tr>
+                <td>Unpinned classic checks（<code>appId === null</code>，僅遙測）</td>
+                <td class="num">179</td>
+                <td class="num">35.8%</td>
+                <td class="num">12（7 repo 達 20/20）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          若把基準模式裡的 CI check 雜訊（214 筆僅有 check 缺口，佔 42.8%）<strong>完全排除</strong>，只看人類審查與討論狀態，結果仍然相當醒目：<strong>285 / 500（57.0%）</strong>零缺口，但仍有 <strong>215 / 500（43.0%）</strong>帶著至少一項審查缺口合併。更關鍵的是，在 <strong>57</strong> 筆仍有未解決討論的 PR 中，竟有 <strong>44 筆（77.2%）</strong>在合併的最終 <code>head</code> commit 上已擁有新鮮的正式 <code>APPROVED</code>——這直接證明「只要求 Approval」擋不住未處理的審查對話流入主線。
+        </p>
+
+        <div class="bar-list" aria-label="429 筆 Flagged PR 缺口組合比例">
+          <div class="bar-row">
+            <span>僅 Check 缺口 (214)</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--amber" style="width: 42.8%;"></div></div>
+            <span class="num">42.8%</span>
+          </div>
+          <div class="bar-row">
+            <span>多類缺口並存 (169)</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--rose" style="width: 33.8%;"></div></div>
+            <span class="num">33.8%</span>
+          </div>
+          <div class="bar-row">
+            <span>僅審查覆蓋缺口 (29)</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--indigo" style="width: 5.8%;"></div></div>
+            <span class="num">5.8%</span>
+          </div>
+          <div class="bar-row">
+            <span>僅未解 Thread (17)</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--emerald" style="width: 3.4%;"></div></div>
+            <span class="num">3.4%</span>
+          </div>
+        </div>
+
+        <p>
+          另外，在 340 筆 <code>checkFailed</code> PR 裡共出現 <strong>1,563</strong> 個非 <code>SUCCESS</code> check 實例（單 PR 最高 33 個），粗略依名稱關鍵字分桶為：660 個 CI/test/build/matrix、144 個 docs/preview/deploy、127 個 lint/format/type/security、92 個 label/triage/stale/bot 與 11 個 coverage（另有 529 個 repo 專屬項目）。這說明團隊導入 ReviewLatch 時必須明確在 <code>reviewlatch.json</code> 釘選 <code>requiredChecks</code> 與 GitHub App ID，否則選用性 matrix job 會淹沒真正嚴重的 stale review 訊號。
+        </p>
+
+        <h2 id="cohorts">3. 四大生態系對比：為何 AI tooling 過期審查最多</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>族群（Repo / PR）</th>
+                <th class="num">Clean</th>
+                <th class="num">Unreviewed</th>
+                <th class="num">Stale Review</th>
+                <th class="num">CR</th>
+                <th class="num">未解 Threads</th>
+                <th class="num">Check Gaps</th>
+                <th class="num">Unpinned</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AI tooling (7 / 140)</td>
+                <td class="num">15 (10.7%)</td>
+                <td class="num">14 (10.0%)</td>
+                <td class="num"><strong>20 (14.3%)</strong></td>
+                <td class="num">0</td>
+                <td class="num">17 (12.1%)</td>
+                <td class="num">114 (0 / 114)</td>
+                <td class="num">60 (42.9%)</td>
+              </tr>
+              <tr>
+                <td>TypeScript/JS (6 / 120)</td>
+                <td class="num">0 (0.0%)</td>
+                <td class="num">54 (45.0%)</td>
+                <td class="num">1 (0.8%)</td>
+                <td class="num">1</td>
+                <td class="num">9 (7.5%)</td>
+                <td class="num">109 (9 / 100)</td>
+                <td class="num">55 (45.8%)</td>
+              </tr>
+              <tr>
+                <td>Python (6 / 120)</td>
+                <td class="num">35 (29.2%)</td>
+                <td class="num">65 (54.2%)</td>
+                <td class="num">2 (1.7%)</td>
+                <td class="num">0</td>
+                <td class="num">10 (8.3%)</td>
+                <td class="num">71 (28 / 43)</td>
+                <td class="num">46 (38.3%)</td>
+              </tr>
+              <tr>
+                <td>DevOps/CLI (6 / 120)</td>
+                <td class="num">21 (17.5%)</td>
+                <td class="num">10 (8.3%)</td>
+                <td class="num">5 (4.2%)</td>
+                <td class="num">0</td>
+                <td class="num">21 (17.5%)</td>
+                <td class="num">84 (1 / 83)</td>
+                <td class="num">18 (15.0%)</td>
+              </tr>
+              <tr>
+                <td><strong>合計 (25 / 500)</strong></td>
+                <td class="num"><strong>71 (14.2%)</strong></td>
+                <td class="num"><strong>143 (28.6%)</strong></td>
+                <td class="num"><strong>28 (5.6%)</strong></td>
+                <td class="num"><strong>1 (0.2%)</strong></td>
+                <td class="num"><strong>57 (11.4%)</strong></td>
+                <td class="num"><strong>378 (38 / 340)</strong></td>
+                <td class="num"><strong>179 (35.8%)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          最突出的訊號出現在 <code>staleReview</code>：全部 28 筆之中有 <strong>20 筆（71.4%）</strong>落在 AI tooling 族群，且每 20 筆就有 14.3% 是在核准之後又推新 commit 或 base branch 變動。在人與 AI 代理高頻推進分支的工作流裡，「審查曾經通過」並不代表「現在要合併的那個 SHA 被審查過」。
+        </p>
+
+        <h2 id="null-commit">4. 現場抓到的真實 Bug：commit_id: null</h2>
+        <p>
+          第一輪掃描時，有 <strong>1 個 AI tooling repo</strong> 直接以 exit code 2 fail-closed 中止（<code>invalid: review.commit</code>）。唯讀排查後發現：該倉庫最近 20 筆合併 PR 中有 <strong>3 筆</strong>出現 <code>commit_id: null</code> 的 review（含人類與 bot 的 <code>APPROVED</code> 及 <code>COMMENTED</code>）。這是 GitHub REST API 在 force-push 導致被審查 commit 遭到分離或 GC 後的真實行為。
+        </p>
+        <p>
+          這裡有一個經典的 fail-open 陷阱：如果為了不報錯而直接「過濾掉 <code>commit_id: null</code> 的 review」，就會默默把 <code>CHANGES_REQUESTED</code> 或 <code>DISMISSED</code> 也一起吃掉！最終修補在 <code>src/model.ts</code>、<code>src/github.ts</code> 與 <code>src/history.ts</code>：
+        </p>
+        <ul>
+          <li>定義明確哨兵 <code>UNKNOWN_COMMIT_SHA</code>（<code>0000000000000000000000000000000000000000</code>），<strong>嚴格僅在 <code>r.commit_id === null</code> 時映射</strong>；空字串、<code>undefined</code>、格式錯誤 SHA 與全零 <code>headRefOid</code> 仍維持拒絕。</li>
+          <li><code>APPROVED</code> 綁定哨兵永遠無法等於真實 <code>head</code>，會誠實標為 <code>staleReview</code>；同時 <code>CHANGES_REQUESTED</code> 與 <code>DISMISSED</code> 繼續保留阻斷與撤銷語意。</li>
+          <li>同步於 <code>src/history.ts</code> 防護 Codex 標記 <code>**Reviewed commit:** `0000000`</code> 偽冒比對。重掃後 <strong>25 / 25 repo（500 / 500 PR）零錯誤完成</strong>。</li>
+        </ul>
+
+        <h2 id="kh2-placeholder">5. [KH-2] 150-Repo / 3,000-PR 擴充研究（待補）</h2>
+        <div class="placeholder-card" role="note" aria-label="KH-2 150-repo 擴充資料佔位區">
+          <h3>⏳ 擴充資料佔位區：等待 <code>[KH-2]</code> 完成後補入</h3>
+          <p>
+            目前本文僅引用已完成驗證的 <strong>25-repo / 500-PR 基準數據</strong>，絕不預先推估或填入尚未產出的數字。待 ReviewLatch 的 <code>[KH-2]</code> 150-repo / 3,000-PR 擴充稽核完成後，將直接更新下表與生態系分層統計（重點檢驗 <code>staleReview</code> 在 AI tooling 的集中度、<code>commit_id: null</code> 出現率，以及不同 check conclusion 拆解後的真實 CI 失敗率）。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>指標</th>
+                  <th class="num">25-Repo 基準（已驗證）</th>
+                  <th class="num">150-Repo 擴充（[KH-2] 待補）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>總倉庫數 / 已合併 PR 數</td>
+                  <td class="num">25 / 500</td>
+                  <td class="num">TBD（目標 150 / 3,000）</td>
+                </tr>
+                <tr>
+                  <td>Clean merged（baseline）</td>
+                  <td class="num">71 (14.2%)</td>
+                  <td class="num">TBD</td>
+                </tr>
+                <tr>
+                  <td>Human-gate gap（排除 check 雜訊）</td>
+                  <td class="num">215 (43.0%)</td>
+                  <td class="num">TBD</td>
+                </tr>
+                <tr>
+                  <td>Unreviewed / Stale review</td>
+                  <td class="num">143 (28.6%) / 28 (5.6%)</td>
+                  <td class="num">TBD</td>
+                </tr>
+                <tr>
+                  <td>未解 Threads（且已核准比例）</td>
+                  <td class="num">57 (77.2%)</td>
+                  <td class="num">TBD</td>
+                </tr>
+                <tr>
+                  <td>Unpinned classic checks（遙測）</td>
+                  <td class="num">179 (35.8%)</td>
+                  <td class="num">TBD</td>
+                </tr>
+                <tr>
+                  <td><code>commit_id: null</code> 觸發倉庫數</td>
+                  <td class="num">1 / 25 repo (3/20 PR)</td>
+                  <td class="num">TBD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.82rem; color: #92400e; margin: 0;">
+            更新契約：填入前須確認原始匿名聚合報告已提交至 <code>reviewlatch</code> 倉庫並通過 CI；保留 25-repo 欄位作為對照基準不覆寫。
+          </p>
+        </div>
+
+        <h2 id="hardening">6. 4 輪紅藍對抗強化（326/326，0% 誤報）</h2>
+        <p>
+          實證稽核回答了「外面發生了什麼」，紅藍對抗基準則檢驗「ReviewLatch 自己會不會被繞過」。在獨立 worktree 執行的 4 階段演化迴圈中（全部使用虛構身分與合成 fixture，零真實 PR 合併）：
+        </p>
+        <ul>
+          <li><strong>Wave 2（未修補 R1，249 案例）</strong>：僅 <code>99 / 224（44.2%）</code> 攻擊召回，確認 31 組繞過叢集（良性控制 25/25 通過）。</li>
+          <li><strong>Wave 3（未修補 R2，306 案例）</strong>：加入 57 組多向量連鎖攻擊後，召回率降至 <code>100 / 278（36.0%）</code>——最脆弱的是 Markdown/Unicode 混淆（Cat 4：7/40 = 17.5%）與嚴重度洗白 / <code>@codex</code> 指令注入（Cat 5：9/40 = 22.5%）。</li>
+          <li><strong>Wave 4（藍隊根因修補 14 檔 + 3 輪獨立 PR 審查）</strong>：在維持純決策／GitHub 讀取／顯式寫入分離與 <code>en/zh/id</code> 三語一致的前提下，補齊 CommonMark 圍欄與 HTML 註解同步解析、不可見字元與 NFKC 混淆字摺疊、嚴格 <code>parseStrictJson</code> 防重複鍵與 <code>__proto__</code>、<code>--expect-head</code> 雙讀漂移檢查與 <code>src/delivery.ts</code> 固定 <code>purpose: 'merge'</code>，再增補 20 筆審查回歸測試。最終結果：<strong>326 / 326（100.0% 召回，0.0% 誤報）</strong>，全套 <code>bun run test</code> <strong>404 pass / 0 fail</strong>。</li>
+        </ul>
+
+        <h2 id="takeaways">7. 效能實測與架構啟示</h2>
+        <p>
+          在 25 repo 掃描中，每個 20-PR 倉庫的中位數耗時為 <strong>90.3 秒</strong>（最小 82.7s、平均 90.5s 約 4.5s/PR、p95 101.4s、最大 106.6s；總累計 2,262.5 秒，concurrency 3 實際牆鐘 <strong>13 分 35 秒</strong>且未觸發任何次級 rate limit）。瓶頸在於每筆 PR 約 7 次序列 <code>gh api</code> 子程序呼叫，而非 GraphQL 配額（全程遠低於每小時 5,000 點）。此外，<code>UPDATED_AT DESC</code> 搭配 <code>pageMinUpdatedAt + 60s &lt; kthMergedAt</code> 數學早停護欄（上限 20 頁 / 2,000 筆）在高活動 monorepo 上零遊標迴圈、零截斷完成。
+        </p>
+        <div class="callout">
+          <div class="callout-title">四條可直接落地的結論</div>
+          <ol style="margin-bottom: 0;">
+            <li><strong>Approval 擋不住未解討論</strong>：44/57（77.2%）已核准仍帶未解 Thread 流入主線，確定性的 thread 檢查不可或缺。</li>
+            <li><strong>高流速 AI 分支最需鎖 SHA</strong>：<code>staleReview</code> 影響 40%（10/25）倉庫且 71.4% 集中 AI tooling，每次推送必須重驗 exact head。</li>
+            <li><strong>明確釘選 <code>requiredChecks</code> 與 App ID</strong>：35.8% PR 含 unpinned classic status；同時 42.8% PR 在無設定基準下僅因選用 check 被標記。</li>
+            <li><strong>Fail-Closed 適應真實 API</strong>：寧可用明確哨兵保留阻斷語意（如 <code>UNKNOWN_COMMIT_SHA</code>），也不靠靜默丟棄資料換取綠燈。</li>
+          </ol>
+        </div>
+
+        <nav class="article-pager" aria-label="上下篇導覽">
+          <a href="family-health-note-rls-edge-security.html" class="pager-link">
+            <span class="pager-dir">← 上一篇 01</span>
+            <span class="pager-title">家健錄多租戶醫療隔離與 RLS / Edge 安全實戰</span>
+          </a>
+          <a href="three-piece-agent-harness.html" class="pager-link">
+            <span class="pager-dir">下一篇 03 →</span>
+            <span class="pager-title">三件式自建 Harness 實戰：跨數天自主衝刺但不越界</span>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="dd-footer">
+    <div class="container">
+      &copy; 2026 孫柏青 SunPoChin &middot; 所有倉庫結果皆已匿名化，且未對任何第三方開源倉庫執行留言、變更或合併操作。
+    </div>
+  </footer>
+</body>
+</html>

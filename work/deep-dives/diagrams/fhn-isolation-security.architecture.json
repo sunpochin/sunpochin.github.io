@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "家健錄：多租戶醫療隔離與 Fail-Closed 安全邊界",
+    "quality_profile": "showcase",
+    "viewBox": [1150, 565],
+    "views": [
+      {
+        "id": "primary-isolation",
+        "label": "核心授權隔離路徑",
+        "focus": ["browser", "auth", "edge_user", "pg_rls"],
+        "note": "所有讀寫皆經 Supabase Auth 驗證 auth.uid()，再由 PostgreSQL RLS 與 care_access 強制分區。"
+      },
+      {
+        "id": "public-share",
+        "label": "唯讀分享連結邊界",
+        "focus": ["share_viewer", "edge_share", "pg_rls"],
+        "note": "無帳號接收者以 SHA-256 換發 15 分鐘 HMAC session，每次讀取重新驗證同意現況。"
+      },
+      {
+        "id": "edge-isolation",
+        "label": "Edge Proxy 與非同步通知",
+        "focus": ["browser", "tfda_proxy", "edge_ai_admin", "outbox_cron", "storage"],
+        "note": "圖片代理隱藏裝置 IP；AI 藥單不落 Storage；通知走 Outbox 與常數時間 Cron Secret。"
+      }
+    ]
+  },
+  "components": [
+    { "id": "share_viewer", "type": "external", "label": "唯讀分享頁 /share", "sublabel": "無帳號接收者", "tag": "no-store · noindex", "pos": [40, 88], "size": [168, 64] },
+    { "id": "ios", "type": "frontend", "label": "Capacitor iOS 殼", "sublabel": "系統瀏覽器 OAuth", "tag": "PKCE code", "pos": [40, 224], "size": [168, 64] },
+    { "id": "browser", "type": "frontend", "label": "React 18 + Vite PWA", "sublabel": "Mobile-first 雙語介面", "tag": "Google GIS + Nonce", "brand": "react", "pos": [40, 360], "size": [168, 64] },
+
+    { "id": "auth", "type": "security", "label": "Supabase Auth", "sublabel": "JWT / Nonce 驗證", "tag": "auth.uid() 唯一鍵", "brand": "supabase", "pos": [300, 224], "size": [176, 64] },
+    { "id": "tfda_proxy", "type": "cloud", "label": "Vercel Edge Proxy", "sublabel": "tfda-appearance-image", "tag": "精確路徑 · 5MB 上限", "brand": "vercel", "pos": [300, 360], "size": [176, 64] },
+
+    { "id": "edge_share", "type": "security", "label": "Public Share Edge", "sublabel": "exchange · summary", "tag": "雙層限流 + HMAC 15m", "brand": "supabase", "pos": [570, 88], "size": [176, 64] },
+    { "id": "edge_user", "type": "backend", "label": "Caller-Scoped Edge", "sublabel": "bp-notifier · agenda", "tag": "verify_jwt=true", "brand": "supabase", "pos": [570, 224], "size": [176, 64] },
+    { "id": "edge_ai_admin", "type": "backend", "label": "AI 與 Admin Edge", "sublabel": "med-ai-draft · admin-*", "tag": "姓名脫敏 · 403 先行", "brand": "google-gemini", "pos": [570, 360], "size": [176, 64] },
+
+    { "id": "pg_rls", "type": "database", "label": "PostgreSQL + RLS", "sublabel": "94 表啟用 · 153 policy", "tag": "patient_id 不可變", "brand": "postgresql", "pos": [840, 88], "size": [184, 64] },
+    { "id": "outbox_cron", "type": "messagebus", "label": "Outbox + 5 支 Cron", "sublabel": "drain · sweeper · retention", "tag": "常數時間 Secret", "brand": "telegram", "pos": [840, 224], "size": [184, 64] },
+    { "id": "storage", "type": "database", "label": "Private Storage", "sublabel": "care-event-photos", "tag": "Signed URL + 前綴檢查", "pos": [840, 360], "size": [184, 64] }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Supabase Edge 信任邊界（22 支 Function）", "wraps": ["edge_share", "edge_user", "edge_ai_admin"], "pad": 18 },
+    { "kind": "region", "label": "資料持久層（267 Migration · 59 Savepoint）", "wraps": ["pg_rls", "outbox_cron", "storage"], "pad": 18 }
+  ],
+  "connections": [
+    { "id": "share-to-edge", "from": "share_viewer", "to": "edge_share", "label": "raw token", "variant": "security" },
+    { "id": "edge-share-to-db", "from": "edge_share", "to": "pg_rls", "label": "RPC 重驗現況", "variant": "security" },
+    { "id": "ios-to-auth", "from": "ios", "to": "auth", "label": "PKCE", "variant": "security" },
+    { "id": "pwa-to-auth", "from": "browser", "to": "auth", "label": "ID token", "variant": "emphasis", "fromSide": "right", "toSide": "bottom", "via": [[246, 392], [246, 326], [388, 326]], "labelAt": [290, 318] },
+    { "id": "pwa-to-tfda", "from": "browser", "to": "tfda_proxy", "label": "官方藥圖", "variant": "dashed", "fromSide": "right", "toSide": "left", "labelAt": [254, 412] },
+    { "id": "auth-to-edge-user", "from": "auth", "to": "edge_user", "label": "caller JWT", "variant": "emphasis" },
+    { "id": "auth-to-ai-admin", "from": "auth", "to": "edge_ai_admin", "label": "JWT + 白名單", "variant": "security" },
+    { "id": "edge-user-to-db", "from": "edge_user", "to": "pg_rls", "label": "RLS 查詢", "variant": "emphasis", "fromSide": "top", "toSide": "bottom", "via": [[658, 184], [932, 184]] },
+    { "id": "edge-user-to-outbox", "from": "edge_user", "to": "outbox_cron", "label": "排入 outbox", "variant": "dashed" },
+    { "id": "outbox-to-db", "from": "outbox_cron", "to": "pg_rls", "label": "五值狀態寫回", "variant": "default", "fromSide": "right", "toSide": "right", "via": [[1054, 256], [1054, 120]], "labelAt": [1054, 188] },
+    { "id": "edge-ai-to-db", "from": "edge_ai_admin", "to": "pg_rls", "label": "原子 RPC", "variant": "security", "fromSide": "bottom", "toSide": "right", "via": [[658, 474], [1108, 474], [1108, 120]], "labelAt": [896, 466] },
+    { "id": "outbox-to-storage", "from": "outbox_cron", "to": "storage", "label": "retention 清理", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelAt": [958, 326] }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "身分與多租戶隔離",
+      "items": [
+        "101 條下游 policy 改綁 auth.uid()；29 張表鎖死 patient_id",
+        "血壓與日曆 Edge Function 只持 caller JWT，零 service role"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fail-Closed 邊界",
+      "items": [
+        "Admin 403 先行；分享連結雙層限流且統一錯誤訊息",
+        "Cron 入口 XOR 常數時間比對，相容 Deno 與 bun:test"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "驗證證據",
+      "items": [
+        "94 表啟用 RLS · 153 policy · 177 SECURITY DEFINER",
+        "10,629 行 rls-authorization.sql (59 savepoint) + 483 單元測試檔"
+      ]
+    }
+  ]
+}

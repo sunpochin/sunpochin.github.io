@@ -719,3 +719,23 @@ life/
 | :--- | :--- |
 | **直接拆掉 `foundation-cbl`、改為 6 個單選主群組** | 會讓 `/salsa/families/foundation-cbl/` 網址失效，且像 `Copa Right Turn` 仍無法同時出現在「右轉」與「Check」篩選結果中。 |
 | **僅在 `docs/ai/salsa-glossary.md` 紀錄原則、不實作前端篩選** | 使用者無法直接在 `/salsa/on2/partnerwork/` 快速找出所有含 Check、Counter Balance 或 Leader 自轉的雙人招式。 |
+
+---
+
+## 28. 2026 技術深度長文與 Archify 互動架構圖專區 (`/work/deep-dives/`，#124)
+
+### 28.1 設計決策
+1. **專區分層與零額外建置步驟**：
+   - 新增 `/work/deep-dives/` 總覽頁、共用樣式表 `styles.css` 與三篇深度長文（`family-health-note-rls-edge-security.html`、`reviewlatch-empirical-oss-audit.html`、`three-piece-agent-harness.html`），延續全站純靜態 HTML 與 Clean Editorial Slate 設計系統，不引入額外前端框架或建置相依。
+   - 三張互動式架構圖以 `archify` 產製並同時保留typed JSON 原始規格與 standalone `.html` 產出於 `/work/deep-dives/diagrams/`，皆通過 `--quality showcase` 9/9 驗證與無頭瀏覽器 `visual-check`；文章頁採同源 `loading="lazy"` `<iframe>` 嵌入並附全螢幕連結（不受限於僅針對 YouTube 的 Lite Embed 規範，初次載入零外部網路請求）。
+2. **語系與證據誠實原則**：
+   - Archify 內建 Viewer UI 僅支援 `en` 與 `zh-CN`，故省略 `meta.locale` 並在文章圖說與頁尾明確揭露固定按鈕文字回退為英文，以確保繁體中文內容與精確技術識別碼不被誤標或混雜。
+   - ReviewLatch 實證文章嚴格僅引用已完成驗證的 25-repo / 500-PR 數據，並以獨立虛線佔位區塊（`[KH-2]`）預留未來 150-repo / 3,000-PR 擴充表格，避免提前填入推估值；三件式 Harness 文章亦明列離線合成基準之驗證界線。
+   - 依全站 SEO／AIEO 規範維持公開可索引，同步更新 `work/index.html` 入口連結、`sitemap.xml` 與 `llms.txt`（各文章皆含 canonical、Open Graph 與 Schema.org `TechArticle` / `BreadcrumbList` JSON-LD）。
+
+### 28.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **一併提交 `.visual-check.*` 截圖與 JSON sidecar** | 單次驗證會產生 18 個、逾 3 MB 的臨時 PNG/JSON 產物，會無謂膨脹靜態站 repo；僅保留可重現的 JSON 規格與正式交付 HTML。 |
+| **直接複製 `work/index.html` 中已過期的 Cloudflare Worker 舊敘事** | 查證 `family-health-note/TECHNICAL.md` 與 `blood-pressure-notifier/index.ts` 後確認舊 Worker 已於 2026-09-07 停用、共用 Telegram 群組於 2026-10-09 退場；新長文必須以實際原始碼為準。 |
+| **將 `archify` `meta.locale` 設為 `zh-CN`** | 會讓繁體中文架構圖混入簡體 Viewer UI 按鈕與錯置 `<html lang="zh-CN">`，不如省略並誠實揭露英文固定 UI 回退。 |

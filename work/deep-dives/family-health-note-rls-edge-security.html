@@ -1,0 +1,283 @@
+<!--
+檔案用途：深度技術文章 01 — 家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰
+所在層：sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html
+主要關聯：嵌入互動式架構圖 diagrams/fhn-isolation-security.html，所有數據核對自 family-health-note 實際原始碼與 supabase/schema.sql。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰 | 孫柏青</title>
+  <meta name="description" content="深入解析家健錄 (Family Health Note) 如何以 94 張啟用 RLS 的資料表、153 條 policy、101 條改綁 auth.uid() 的下游規則、forbid_patient_id_change() trigger 與 22 支 fail-closed Edge Functions 建立真實家庭照護的醫療隔離邊界。">
+  <meta name="author" content="孫柏青 SunPoChin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html">
+  <meta property="og:title" content="家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰">
+  <meta property="og:description" content="從 email 快照退場到 auth.uid() 唯一鍵、跨病人搬列防禦、caller-scoped Edge 與 Deno/Bun 常數時間比對的完整實戰解析。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰",
+        "description": "基於 family-health-note 實際原始碼解析 PostgreSQL RLS、auth.uid() 身分綁定、patient_id 不可變 trigger 與 Edge Functions fail-closed 防護。",
+        "url": "https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html",
+        "inLanguage": "zh-TW",
+        "datePublished": "2026-12-29",
+        "author": { "@type": "Person", "name": "孫柏青 SunPoChin", "url": "https://sunpochin.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷", "item": "https://sunpochin.github.io/work/" },
+          { "@type": "ListItem", "position": 3, "name": "技術深度長文", "item": "https://sunpochin.github.io/work/deep-dives/" },
+          { "@type": "ListItem", "position": 4, "name": "家健錄醫療隔離與 RLS / Edge 安全", "item": "https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dd-header">
+    <div class="container">
+      <nav class="dd-nav" aria-label="文章導覽">
+        <div class="dd-nav-group">
+          <a href="./" class="dd-pill-link">← 深度長文總覽</a>
+          <a href="../" class="dd-pill-link">工程履歷</a>
+        </div>
+        <div class="dd-nav-group">
+          <a href="family-health-note-rls-edge-security.html" class="dd-nav-series is-active">01 醫療隔離</a>
+          <a href="reviewlatch-empirical-oss-audit.html" class="dd-nav-series">02 實證稽核</a>
+          <a href="three-piece-agent-harness.html" class="dd-nav-series">03 三件式 Harness</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="dd-hero">
+      <div class="article-container">
+        <div class="dd-badge-row">
+          <span class="dd-badge dd-badge--emerald">Deep Dive 01</span>
+          <span class="dd-badge">family-health-note</span>
+          <span class="dd-badge">PostgreSQL RLS · Edge Security</span>
+        </div>
+        <h1 class="dd-title">家健錄多租戶醫療隔離與 RLS / Edge Fail-Closed 安全實戰</h1>
+        <p class="dd-subtitle">
+          在一個讓家屬、外籍看護與被照顧長輩共用同個系統的 Web 應用裡，「把按鈕藏起來」不等於權限控管。這篇文章拆解今年（2026 年）研發的家健錄如何把每一道授權、跨病人防搬列、唯讀分享與 Edge 通知收斂成資料庫層與伺服器端可驗證的不變量。
+        </p>
+        <div class="dd-meta">
+          <span><strong>作者</strong>：孫柏青 SunPoChin</span>
+          <span><strong>年份</strong>：2026 年</span>
+          <span><strong>資料來源</strong>：<code>supabase/schema.sql</code>、<code>supabase/functions/</code>、<code>docs/architecture/auth-and-rls.md</code></span>
+        </div>
+
+        <div class="metrics-grid" aria-label="家健錄安全與測試規模">
+          <div class="metric-card">
+            <div class="metric-value metric-value--emerald">94</div>
+            <div class="metric-label">啟用 RLS 的資料表</div>
+            <div class="metric-note">直接盤點自 supabase/schema.sql</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--accent">153</div>
+            <div class="metric-label">CREATE POLICY 規則</div>
+            <div class="metric-note">含 101 條已改綁 auth.uid() 規則</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">267</div>
+            <div class="metric-label">SQL Migration 數量</div>
+            <div class="metric-note">19,390 行完整 schema.sql</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--indigo">22</div>
+            <div class="metric-label">Supabase Edge Functions</div>
+            <div class="metric-note">共用 _shared/ 安全純模組</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--rose">59</div>
+            <div class="metric-label">RLS Savepoint 測試</div>
+            <div class="metric-note">10,629 行 rls-authorization.sql</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagram-section" aria-label="家健錄互動式架構圖">
+      <div class="diagram-shell">
+        <div class="diagram-toolbar">
+          <span class="diagram-toolbar-title">互動架構圖：家健錄多租戶醫療隔離與 Fail-Closed 安全邊界（Archify Showcase 9/9）</span>
+          <div class="diagram-toolbar-links">
+            <a href="diagrams/fhn-isolation-security.html" target="_blank" rel="noopener noreferrer" class="dd-pill-link">↗ 全螢幕開啟（支援 Present / Export）</a>
+          </div>
+        </div>
+        <iframe
+          class="diagram-frame"
+          src="diagrams/fhn-isolation-security.html"
+          title="家健錄多租戶醫療隔離與 Fail-Closed 安全邊界互動架構圖"
+          loading="lazy"
+        ></iframe>
+        <div class="diagram-caption">
+          可於圖內點擊「Guided Views」切換 3 條安全視角（核心授權隔離路徑、唯讀分享連結邊界、Edge Proxy 與非同步通知），亦可切換淺／深色主題與縮放。註：因 Archify 固定 Viewer UI 僅內建 <code>en</code> 與 <code>zh-CN</code>，為維持繁體中文內容正確性，本圖省略 <code>meta.locale</code>，故圖框外圍固定按鈕文字回退為英文。
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-container">
+        <nav class="toc-box" aria-label="本文目錄">
+          <div class="toc-box-title">本文目錄</div>
+          <ul class="toc-list">
+            <li><a href="#threat-model">1. 為什麼家庭照護是多租戶問題</a></li>
+            <li><a href="#uid-binding">2. 從 Email 快照退場到 auth.uid() 唯一鍵</a></li>
+            <li><a href="#immutable-patient">3. 連 RLS 都防不住的漏洞：跨病人搬列</a></li>
+            <li><a href="#edge-boundaries">4. 四種 Edge 信任模型，拒絕濫用 Service Role</a></li>
+            <li><a href="#public-share">5. 公開唯讀分享連結與雙層 Fail-Closed 限流</a></li>
+            <li><a href="#pitfalls">6. 真實踩坑：ESM 副檔名、Deno/Bun 與舊架構退場</a></li>
+            <li><a href="#verification">7. 用 CI 棘輪取代散文檢查與已知邊界</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="threat-model">1. 為什麼家庭照護是多租戶問題</h2>
+        <p>
+          許多家庭工具把資料直接綁在「登入者帳號（<code>user_id</code>）」底下，但在真實照護場景這是錯的：一位家屬可能同時記錄母親的血壓、父親的藥單與家裡寵物的血糖；同一位母親又會由主要家屬、看護與檢視用親友共同協作，各自擁有不同能力位（<code>can_record</code>、<code>can_manage_medication</code>）。更關鍵的是，Supabase 的 publishable / anon key 會直接出現在瀏覽器 bundle 裡，因此前端 route guard 永遠只是使用體驗層，<strong>任何直接打 PostgREST API 的未授權請求都必須在 PostgreSQL RLS 與受控 RPC 層被擋下</strong>。
+        </p>
+        <p>
+          家健錄因此強制所有健康資料以明確且經 <code>care_access.patient_id</code> 授權的病人 UUID 分區——<strong>即使是登入者記錄「我自己」的血壓，也會解析為獨立的 <code>patient_id</code></strong>，絕不以 <code>user_id</code> 混充。登入流程上，Web/PWA 走 Google Identity Services 的 ID Token + 每次重新生成的 nonce（SHA-256 交給 Google、原始值交給 Supabase 防止重放）；Capacitor iOS 原生殼則透過 <code>src/lib/nativeAuth.ts</code> 薄轉接層走系統瀏覽器 PKCE，並拒絕 fragment、authority credentials 與未知 query 參數，確保不複製第二套 React UI 或 session store。
+        </p>
+
+        <h2 id="uid-binding">2. 從 Email 快照退場到 auth.uid() 唯一鍵</h2>
+        <p>
+          專案早期沿用 Google email 作為 <code>care_access</code> 的關聯線索，這埋下兩個典型問題：第一是身分語意綁在「誰現在控制這個 email 字串」，而非不可變的 <code>auth.users.id</code>；第二是即使底層已補上 <code>user_id</code>，若使用者更改 Google email，JWT 的 email 變了但 <code>profile_email</code> 快照沒同步，就會瞬間鎖死自己所有病人的讀寫權限（issue #774）。
+        </p>
+        <p>
+          這條授權鏈最後分階段完成了完整收斂：
+        </p>
+        <ul>
+          <li><strong>單位 1–3（<code>care_access</code> 本體改綁）</strong>：新增 <code>user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE</code>，將 <code>SECURITY DEFINER</code> RPC 改走身分綁定，最後移除 email 過渡軌——將 <code>user_id</code> 改為 <code>NOT NULL</code>，把 <code>(user_id, patient_id)</code> 升級為唯一約束；若 trigger 解析不到「恰好一筆」匹配帳號，直接 <code>RAISE EXCEPTION</code> fail closed。</li>
+          <li><strong>單位 4 止血（<code>sync_care_access_profile_email()</code>）</strong>：只把「本人 <code>user_id</code> 名下」的 <code>profile_email</code> 同步成本人已驗證的 JWT email，不動能力位與 <code>patient_id</code>；遇唯一鍵衝突則略過並寫 WARNING，不讓登入炸掉。</li>
+          <li><strong>單位 4 拔病根（101 條下游 policy 改寫）</strong>：以 <code>ALTER POLICY</code> 逐條將涵蓋 40 張表（含 <code>storage.objects</code> 的 5 條）的 <strong>101 條下游 policy</strong> 從比對 email 換成 <code>access.user_id = auth.uid()</code>。</li>
+        </ul>
+        <div class="callout callout--emerald">
+          <div class="callout-title">為什麼 migration 尾端要用 pg_depend 而非文字比對自我檢查？</div>
+          單純對 <code>pg_policies</code> 的反解析文字做 grep，很容易被 SQL 別名、換行或雙引號格式騙過。改查 PostgreSQL 的 <code>pg_depend</code> catalog 依賴（確認沒有任何 policy 仍依賴 <code>care_access.profile_email</code> 欄位），漏掉任何一條就會讓 <code>db push</code> 直接失敗；搭配不使用 <code>IF EXISTS</code> 的 <code>ALTER POLICY</code>，讓漂移無法靜默通過。
+        </div>
+
+        <h2 id="immutable-patient">3. 連 RLS 都防不住的漏洞：跨病人搬列</h2>
+        <p>
+          PostgreSQL RLS 有一個經常被忽略的盲點：<strong>它無法單獨表達「這筆資料一旦建立就不得更改所屬病人」</strong>。原因很直覺——<code>UPDATE</code> policy 的 <code>USING</code> 只驗證操作者對「舊病人 A」有權限，<code>WITH CHECK</code> 只驗證操作者對「新病人 B」有權限。如果同一位照顧者同時擁有長輩 A 與寵物 B 的寫入權限，RLS 會放行他把長輩的體重紀錄或警報門檻直接 <code>UPDATE</code> 成寵物的（issue #976）。
+        </p>
+        <p>
+          若採「收回 <code>patient_id</code> 欄位級 UPDATE grant」，又會打壞 PostgREST upsert（<code>ON CONFLICT DO UPDATE</code> 會把 payload 中的 <code>patient_id</code> 一併放進 SET 清單）。最終解法是在 <strong>29 張</strong>「<code>authenticated</code> 可 UPDATE <code>patient_id</code> 且存在 UPDATE/ALL policy」的資料表上，掛載同一支 <code>BEFORE UPDATE ... FOR EACH ROW</code> trigger：
+        </p>
+<pre><code>-- 僅在 patient_id 實際改變時拒絕；PostgREST upsert 的同值回寫可照常通過
+IF NEW.patient_id IS DISTINCT FROM OLD.patient_id THEN
+  RAISE EXCEPTION 'patient_id_is_immutable';
+END IF;</code></pre>
+        <p>
+          更重要的是不靠人工記得替新表加上 trigger：<code>supabase/tests/rls-authorization.sql</code> 在檔案最前面直接跑 <strong>catalog 級不變量檢查</strong>——掃描 <code>public</code> schema 內所有符合條件的表，少掛任何一支 <code>forbid_patient_id_change</code>，CI 的 migration replay 就會直接紅燈。目前該函式在 <code>supabase/schema.sql</code> 中共有 72 處定義與觸發器引用，並搭配 <code>(related_entry_id, patient_id)</code> 等複合外鍵，從資料表約束層再次阻斷跨病人引用。
+        </p>
+
+        <h2 id="edge-boundaries">4. 四種 Edge 信任模型，拒絕濫用 Service Role</h2>
+        <p>
+          家健錄共有 <strong>22 支</strong> Supabase Edge Functions，並沒有把所有端點一視同仁掛上 <code>SUPABASE_SERVICE_ROLE_KEY</code>。依據呼叫者與資料敏感度，明確劃分出四種信任模型：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Edge 類型</th>
+                <th>代表函式</th>
+                <th>verify_jwt / 憑證策略</th>
+                <th>關鍵防護</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Caller-Scoped</strong></td>
+                <td><code>blood-pressure-notifier</code>、<code>calendar-agenda</code></td>
+                <td><code>verify_jwt = true</code>，<strong>零 service role</strong></td>
+                <td>只收 <code>recordId</code>/<code>patientId</code>，不信任瀏覽器送來的數值或姓名；重驗 <code>recorded_by === callerEmail</code></td>
+              </tr>
+              <tr>
+                <td><strong>Admin / 白名單</strong></td>
+                <td><code>admin-list-households</code>、<code>admin-set-household-entitlement</code></td>
+                <td><code>verify_jwt = true</code>，工廠延遲注入 service role</td>
+                <td><code>authorizeAdminClaims()</code> 同時檢查 email 與 UUID <code>sub</code>；403 前絕不建立 service-role client；<code>private, no-store</code></td>
+              </tr>
+              <tr>
+                <td><strong>AI 草稿辨識</strong></td>
+                <td><code>medication-ai-draft</code>、<code>medication-ocr</code></td>
+                <td><code>verify_jwt = true</code>，2 MB 上限</td>
+                <td>照片不落 Storage；Gemini 呼叫前後對所有字串做病人姓名脫敏；log 只記 stage、毫秒與位元組數，絕不記藥名</td>
+              </tr>
+              <tr>
+                <td><strong>Cron / Webhook</strong></td>
+                <td><code>personal-notification-drain</code>、<code>notification-delivery-sweeper</code> 等</td>
+                <td><code>verify_jwt = false</code>，專屬 Secret Header</td>
+                <td><code>_shared/cron.ts</code> 採常數時間 XOR 比對；ADR-007 五值狀態機禁止自動重送 <code>delivery_unknown</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          特別值得一提的是管理者身分的單一來源設計：Postgres RLS policy 讀不到 Deno secret，因此管理者刪除 policy 改呼叫 <code>STABLE SECURITY DEFINER</code> 的 <code>public.is_admin_email()</code>（查詢刻意不建 policy 且 revoke API role 的 <code>app_admin_config</code> 表，由 <code>admin-sync-identity</code> 在執行期手動同步）。在我們的文件中也誠實記錄這項權衡：這只提供確認 oracle，無法直接 <code>SELECT</code> 出管理者 email，但已登入者理論上仍能逐筆猜測，這是將判斷放進 RLS <code>USING</code> 子句的必然取捨。
+        </p>
+
+        <h2 id="public-share">5. 公開唯讀分享連結與雙層 Fail-Closed 限流</h2>
+        <p>
+          診間或臨時交接情境需要讓沒有帳號的對象檢視最小化摘要（<code>/share</code>），但絕不能因此把健康資料表打開。這條路徑拆成兩支 <code>verify_jwt = false</code> 的公開函式：
+        </p>
+        <ol>
+          <li><strong><code>share-link-exchange</code></strong>：接受 raw bearer token，只取 <code>x-forwarded-for</code> 第一個 IP（避免偽造後續代理標頭），對 IP 與 token 分別計算 SHA-256 後走 <code>check_share_link_rate_limit</code>（IP 5 分鐘 20 次、token 1 小時 10 次；<strong>rate-limit RPC 出錯時 fail closed 回傳 false</strong>）。通過後換發 15 分鐘 HMAC-SHA256 session，<strong>不回傳任何健康資料</strong>，任何失敗一律回覆同一句「連結無效或已過期」。</li>
+          <li><strong><code>share-summary</code></strong>：驗證 HMAC 簽章與到期時間後，<strong>不信任 session payload 本身代表持續授權</strong>，而是每次都呼叫 RPC 重新查核連結是否撤銷、同意是否撤回，並將信封的 <code>patient_id</code>/<code>scope_version</code> 與 session 逐字比對（不符 401）。回應強制帶 <code>Cache-Control: no-store</code>、<code>Referrer-Policy: no-referrer</code> 與 <code>X-Robots-Tag: noindex, nofollow, noarchive</code>。</li>
+        </ol>
+        <p>
+          就連 <code>medication-ai-draft</code> 與 <code>blood-pressure-notifier</code> 都釘死精確的 <code>npm:@supabase/server@1.9.1</code> 版本（而非浮動的 <code>^1</code>），就是為了防止函式庫小改版在不同日期部署時默默改變 CORS 預檢行為。
+        </p>
+
+        <h2 id="pitfalls">6. 真實踩坑：ESM 副檔名、Deno/Bun 與舊架構退場</h2>
+        <ul>
+          <li><strong><code>api/tfda-appearance-image.ts</code> 全數 500 的真兇（issue #807）</strong>：這個同源 Vercel Edge Proxy 用來代抓官方 TFDA 藥品外觀圖（限制精確官方路徑、5 MB 上限、10 秒逾時、<code>redirect: 'error'</code>），避免第三方直接收到看護裝置 IP 與 Referer。先前誤以為 500 是 Node 執行器找不到 default handler，實際在 staging 黑箱測試才確認根因是 <code>package.json</code> 宣告 <code>"type": "module"</code>，部署後的原生 ESM 不會補副檔名，導致無 <code>.js</code> 的相對 import 直接拋出 <code>ERR_MODULE_NOT_FOUND</code>，handler 一行都沒跑到。補上 <code>.js</code> 後，加上 <code>tests/unit/vercelFunctionImports.test.ts</code> 機械守住遞迴依賴。</li>
+          <li><strong>為什麼手寫 XOR 累加而不呼叫 <code>crypto.subtle.timingSafeEqual</code></strong>：<code>supabase/functions/_shared/cron.ts</code> 需要同時被 Deno Edge Runtime 與 <code>bun:test</code> 載入，而 <code>timingSafeEqual</code> 是 Deno 專屬擴充。改用逐位元組走滿 <code>Math.max(a.length, b.length)</code> 的 XOR 累加，既零依賴又確保兩套環境行為一致。</li>
+          <li><strong>架構收斂（不再重複舊敘事）</strong>：早期曾使用獨立 Cloudflare Worker 轉發 Telegram 通知，該路徑與 <code>VITE_WORKER_*</code> 已於 <strong>2026-09-07 停用移除</strong>；共用 Telegram 群組也於 <strong>2026-10-09 階段 D 退場</strong>（issue #1061），改為單一 <code>personal_notification_outbox</code> + <code>personal-notification-drain</code> 送出路徑。排入失敗不再靜默吞掉，而是直接回 502 讓看護當場看見。</li>
+          <li><strong>兩階段撤回直接寫入權限（#707 → #773）</strong>：由於 CI 先跑 <code>db push</code> 再跑 <code>functions deploy</code>，修補 <code>blood_pressure_notification_deliveries</code> 偽造寫入時刻意分兩版上線：先上 RPC 並收緊 policy 保留部署視窗相容，確認 staging 與 production Function 全切換完成後，第二版才 <code>DROP POLICY</code> 並 <code>REVOKE INSERT, UPDATE</code>，同時於 migration 內以 <code>has_table_privilege</code> 自我斷言撤回生效。</li>
+        </ul>
+
+        <h2 id="verification">7. 用 CI 棘輪取代散文檢查與已知邊界</h2>
+        <p>
+          光靠文件寫「記得要加 RLS、記得登記 secret」一定會漂移。家健錄目前以自動化測試與棘輪把規則變成會變紅的檢查：
+        </p>
+        <ul>
+          <li><strong>資料庫整合驗證</strong>：<code>supabase/tests/</code> 共有 <strong>13 份 SQL 測試檔</strong>（外加競態 TS 測試），其中 <code>rls-authorization.sql</code> 達 <strong>10,629 行 / 59 個 savepoint</strong>，在 PR 的拋棄式 Local Supabase 上重播全部 267 支 migration 並實測正反授權矩陣。</li>
+          <li><strong>單元與契約護欄</strong>：<strong>483 個</strong>單元測試檔涵蓋 <code>required-secrets.json</code> 登記表對帳（缺登記即紅燈）、前端與 Edge Function 的血壓判讀規則同源（<code>bpRuleParity</code>）、<code>fileHeader</code> 與 <code>patientScopeQueryRatchet</code> 等靜態守門，加上 <code>admin-set-household-entitlement</code> 實證「非 admin 回 403 且 service-role 工廠呼叫次數為 0」。</li>
+          <li><strong>誠實範圍限制</strong>：靜態檢查、Local Supabase replay 與單元測試證明 schema 與邏輯不變量成立，但仍不能替代 staging/production 的真實環境驗收（例如未完成 Stage 0 合規簽核的唯讀分享功能，仍維持選填 secret 尚未在 production 啟用）。</li>
+        </ul>
+
+        <nav class="article-pager" aria-label="上下篇導覽">
+          <a href="./" class="pager-link">
+            <span class="pager-dir">← 返回總覽</span>
+            <span class="pager-title">2026 技術深度長文與互動架構圖</span>
+          </a>
+          <a href="reviewlatch-empirical-oss-audit.html" class="pager-link">
+            <span class="pager-dir">下一篇 02 →</span>
+            <span class="pager-title">ReviewLatch 開源 PR 合併門禁實證稽核（25 Repo / 500 PR）</span>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="dd-footer">
+    <div class="container">
+      &copy; 2026 孫柏青 SunPoChin &middot; 所有數據核對自 <code>family-health-note</code> 實際原始碼與 <code>supabase/schema.sql</code>，不含任何私有帳號、金鑰或真實個案資料。
+    </div>
+  </footer>
+</body>
+</html>
