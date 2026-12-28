@@ -41,7 +41,7 @@
 - [完整工程履歷 (/work/)](https://sunpochin.github.io/work/): 前端架構、自動化測試與產品開發經歷。
 - [2026 技術深度長文與互動架構圖 (/work/deep-dives/)](https://sunpochin.github.io/work/deep-dives/): 三篇基於實際原始碼與實測數據撰寫的工程長文與 Archify 互動架構圖總覽。
 - [家健錄多租戶醫療隔離與 RLS / Edge 安全實戰](https://sunpochin.github.io/work/deep-dives/family-health-note-rls-edge-security.html): 解析 94 張啟用 RLS 資料表、153 條 policy、101 條改綁 auth.uid() 下游規則、forbid_patient_id_change() 與 22 支 fail-closed Edge Functions。
-- [ReviewLatch 開源 PR 合併門禁實證稽核（25 Repo / 500 PR）](https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html): 唯讀 audit-history 實測 25 個匿名公開倉庫 500 筆已合併 PR，含 commit_id: null 真實邊界修補與 [KH-2] 150-repo 佔位區。
+- [ReviewLatch 開源 PR 合併門禁實證稽核（25 Repo 基準與 149/150 Repo / 2,980 PR 實測）](https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html): 唯讀 audit-history 實測 25 倉 500 PR 基準與 [KH-2] 149/150 倉 2,980 PR 跨 8 生態系實測，含 commit_id: null 與 review.user: null 真實邊界修補。
 - [三件式自建 Harness 實戰：跨數天自主衝刺但不越界](https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html): 串聯 agent-verification-skills、agy-session-radar 與 reviewlatch，附 23 地雷 + 13 對照離線合成基準。
 - [家健錄 Family Health Note](https://sunpochin.github.io/family-health-note/): 家庭健康紀錄與血壓管理應用介紹。
 - [Care Translate](https://sunpochin.github.io/care-translate/): 照護情境翻譯工具介紹。

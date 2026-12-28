@@ -730,7 +730,7 @@ life/
    - 三張互動式架構圖以 `archify` 產製並同時保留typed JSON 原始規格與 standalone `.html` 產出於 `/work/deep-dives/diagrams/`，皆通過 `--quality showcase` 9/9 驗證與無頭瀏覽器 `visual-check`；文章頁採同源 `loading="lazy"` `<iframe>` 嵌入並附全螢幕連結（不受限於僅針對 YouTube 的 Lite Embed 規範，初次載入零外部網路請求）。
 2. **語系與證據誠實原則**：
    - Archify 內建 Viewer UI 僅支援 `en` 與 `zh-CN`，故省略 `meta.locale` 並在文章圖說與頁尾明確揭露固定按鈕文字回退為英文，以確保繁體中文內容與精確技術識別碼不被誤標或混雜。
-   - ReviewLatch 實證文章嚴格僅引用已完成驗證的 25-repo / 500-PR 數據，並以獨立虛線佔位區塊（`[KH-2]`）預留未來 150-repo / 3,000-PR 擴充表格，避免提前填入推估值；三件式 Harness 文章亦明列離線合成基準之驗證界線。
+   - ReviewLatch 實證文章先以已驗證的 25-repo / 500-PR 基準上架並預留 `[KH-2]` 佔位區，隨後依 `reviewlatch` PR #35（`docs/empirical-150-audit.md` 與 `docs/data/empirical-150-summary.json`）補齊 **149 / 150 倉（2,980 筆 PR）** 實測數據、8 大生態系分層表與 `review.user: null`／`POST /graphql -i` 配額標頭發現，同時保留 25-repo 欄位作為對照基準不覆寫；三件式 Harness 文章亦明列離線合成基準之驗證界線。
    - 依全站 SEO／AIEO 規範維持公開可索引，同步更新 `work/index.html` 入口連結、`sitemap.xml` 與 `llms.txt`（各文章皆含 canonical、Open Graph 與 Schema.org `TechArticle` / `BreadcrumbList` JSON-LD）。
 
 ### 28.2 排除的替代方案 (Rejected Alternatives)

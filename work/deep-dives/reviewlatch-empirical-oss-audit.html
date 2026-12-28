@@ -1,20 +1,20 @@
 <!--
-檔案用途：深度技術文章 02 — ReviewLatch 開源 PR 合併門禁實證稽核（含 25-repo / 500-PR 已驗證基準與 [KH-2] 150-repo 佔位區）
+檔案用途：深度技術文章 02 — ReviewLatch 開源 PR 合併門禁實證稽核（25-repo / 500-PR 基準與 [KH-2] 149/150-repo / 2,980-PR 擴充實測）
 所在層：sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html
-主要關聯：嵌入互動式資料流圖 diagrams/reviewlatch-audit-gate.html，所有數據核對自 reviewlatch/docs/empirical-oss-audit.md 與 docs/adversarial-benchmark.md。
+主要關聯：嵌入互動式資料流圖 diagrams/reviewlatch-audit-gate.html，所有數據核對自 reviewlatch/docs/empirical-oss-audit.md、docs/empirical-150-audit.md、docs/data/empirical-150-summary.json 與 docs/adversarial-benchmark.md。
 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR 實測 | 孫柏青</title>
-  <meta name="description" content="以唯讀 ReviewLatch audit-history 稽核 25 個公開開源倉庫共 500 筆已合併 PR：即使排除 CI check 雜訊，仍有 43.0% 帶有人類審查缺口；57 筆未解 Thread 中有 77.2% 已在 HEAD 取得 APPROVED。內含 [KH-2] 150-repo / 3,000-PR 擴充佔位區。">
+  <title>ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo 基準與 150 Repo 擴充實測 | 孫柏青</title>
+  <meta name="description" content="以唯讀 ReviewLatch audit-history 稽核 25 倉（500 PR）基準並擴充至 150 個開源組織（完成 149 倉 / 2,980 筆已合併 PR）：排除 check 雜訊後仍有 57.7% 帶有人類審查缺口，298 筆未解 Thread 中有 42.3% 已在 HEAD 取得 APPROVED；實證亦揭露 commit_id: null 與 review.user: null 真實 API 邊界。">
   <meta name="author" content="孫柏青 SunPoChin">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html">
-  <meta property="og:title" content="ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR">
-  <meta property="og:description" content="從真實世界抓到 commit_id: null 邊界缺陷、解析 AI 工具族群 71.4% staleReview 集中現象，以及 4 輪紅藍對抗 326/326 強化紀錄。">
+  <meta property="og:title" content="ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo 基準與 150 Repo 擴充實測">
+  <meta property="og:description" content="從 25 倉 / 500 PR 基準到 149/150 倉 / 2,980 PR 跨 8 大生態系實測：抓到 commit_id: null 與 review.user: null 真實 API 邊界，並完成 4 輪紅藍對抗 326/326 強化紀錄。">
   <link rel="canonical" href="https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -24,8 +24,8 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo / 500 PR 實測",
-        "description": "對 25 個匿名化公開開源倉庫 500 筆已合併 PR 執行唯讀 audit-history 實證稽核，並預留 [KH-2] 150-repo 擴充區塊。",
+        "headline": "ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo 基準與 150 Repo 擴充實測",
+        "description": "對 25 個基準倉庫（500 PR）與 [KH-2] 150 個不同開源組織（完成 149 倉 / 2,980 PR）執行唯讀 audit-history 實證稽核與跨生態系對比。",
         "url": "https://sunpochin.github.io/work/deep-dives/reviewlatch-empirical-oss-audit.html",
         "inLanguage": "zh-TW",
         "datePublished": "2026-12-29",
@@ -67,16 +67,16 @@
         <div class="dd-badge-row">
           <span class="dd-badge dd-badge--blue">Deep Dive 02</span>
           <span class="dd-badge">reviewlatch v0.3.0</span>
-          <span class="dd-badge dd-badge--amber">含 [KH-2] 150-repo 佔位區</span>
+          <span class="dd-badge dd-badge--emerald">[KH-2] 149/150 倉 · 2,980 PR 實測已補齊</span>
         </div>
-        <h1 class="dd-title">ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo、500 PR 看到了什麼</h1>
+        <h1 class="dd-title">ReviewLatch 開源 PR 合併門禁實證稽核：25 Repo 基準與 150 Repo 擴充看到了什麼</h1>
         <p class="dd-subtitle">
-          大家常假設「有開 GitHub Approval 與 CI 綠燈就夠安全」。2026-12-26，我用零依賴、純唯讀的 <code>reviewlatch audit-history</code> 掃描 25 個跨生態系公開開源倉庫的 500 筆真實已合併 PR，結果不但揭露 <code>APPROVED</code> 之後仍被合併出去的未解討論與過期審查，還在現場抓到一個 GitHub REST API 的真實邊界缺陷。
+          大家常假設「有開 GitHub Approval 與 CI 綠燈就夠安全」。2026-12-26 我先以零依賴、純唯讀的 <code>reviewlatch audit-history</code> 掃描 25 個公開開源倉庫的 500 筆已合併 PR，並於 2026-12-28 完成 <code>[KH-2]</code> 150 個跨 8 大生態系公開組織的擴充稽核（完掃 <strong>149 / 150 倉、2,980 筆 PR</strong>），揭露 <code>APPROVED</code> 之後仍被合併的未解討論、跨生態系過期審查與兩個真實 GitHub API 邊界缺陷。
         </p>
         <div class="dd-meta">
           <span><strong>作者</strong>：孫柏青 SunPoChin</span>
-          <span><strong>取樣日期</strong>：2026-12-26（25-repo 基準）</span>
-          <span><strong>資料來源</strong>：<code>docs/empirical-oss-audit.md</code>、<code>docs/adversarial-benchmark.md</code></span>
+          <span><strong>取樣日期</strong>：2026-12-26（25-repo 基準）／ 2026-12-28（150-repo 擴充）</span>
+          <span><strong>資料來源</strong>：<code>docs/empirical-oss-audit.md</code>、<code>docs/empirical-150-audit.md</code>、<code>docs/data/empirical-150-summary.json</code></span>
         </div>
 
         <div class="metrics-grid" aria-label="25-repo / 500-PR 核心數據">
@@ -138,7 +138,7 @@
             <li><a href="#findings">2. 500 筆已合併 PR 聚合結果</a></li>
             <li><a href="#cohorts">3. 四大生態系對比：為何 AI tooling 過期審查最多</a></li>
             <li><a href="#null-commit">4. 現場抓到的真實 Bug：commit_id: null</a></li>
-            <li><a href="#kh2-placeholder">5. [KH-2] 150-Repo / 3,000-PR 擴充研究（待補）</a></li>
+            <li><a href="#kh2-placeholder">5. [KH-2] 150-Repo / 2,980-PR 擴充研究（已完成 149/150）</a></li>
             <li><a href="#hardening">6. 4 輪紅藍對抗強化（326/326，0% 誤報）</a></li>
             <li><a href="#takeaways">7. 效能實測與架構啟示</a></li>
           </ul>
@@ -342,63 +342,175 @@
           <li>同步於 <code>src/history.ts</code> 防護 Codex 標記 <code>**Reviewed commit:** `0000000`</code> 偽冒比對。重掃後 <strong>25 / 25 repo（500 / 500 PR）零錯誤完成</strong>。</li>
         </ul>
 
-        <h2 id="kh2-placeholder">5. [KH-2] 150-Repo / 3,000-PR 擴充研究（待補）</h2>
-        <div class="placeholder-card" role="note" aria-label="KH-2 150-repo 擴充資料佔位區">
-          <h3>⏳ 擴充資料佔位區：等待 <code>[KH-2]</code> 完成後補入</h3>
-          <p>
-            目前本文僅引用已完成驗證的 <strong>25-repo / 500-PR 基準數據</strong>，絕不預先推估或填入尚未產出的數字。待 ReviewLatch 的 <code>[KH-2]</code> 150-repo / 3,000-PR 擴充稽核完成後，將直接更新下表與生態系分層統計（重點檢驗 <code>staleReview</code> 在 AI tooling 的集中度、<code>commit_id: null</code> 出現率，以及不同 check conclusion 拆解後的真實 CI 失敗率）。
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>指標</th>
-                  <th class="num">25-Repo 基準（已驗證）</th>
-                  <th class="num">150-Repo 擴充（[KH-2] 待補）</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>總倉庫數 / 已合併 PR 數</td>
-                  <td class="num">25 / 500</td>
-                  <td class="num">TBD（目標 150 / 3,000）</td>
-                </tr>
-                <tr>
-                  <td>Clean merged（baseline）</td>
-                  <td class="num">71 (14.2%)</td>
-                  <td class="num">TBD</td>
-                </tr>
-                <tr>
-                  <td>Human-gate gap（排除 check 雜訊）</td>
-                  <td class="num">215 (43.0%)</td>
-                  <td class="num">TBD</td>
-                </tr>
-                <tr>
-                  <td>Unreviewed / Stale review</td>
-                  <td class="num">143 (28.6%) / 28 (5.6%)</td>
-                  <td class="num">TBD</td>
-                </tr>
-                <tr>
-                  <td>未解 Threads（且已核准比例）</td>
-                  <td class="num">57 (77.2%)</td>
-                  <td class="num">TBD</td>
-                </tr>
-                <tr>
-                  <td>Unpinned classic checks（遙測）</td>
-                  <td class="num">179 (35.8%)</td>
-                  <td class="num">TBD</td>
-                </tr>
-                <tr>
-                  <td><code>commit_id: null</code> 觸發倉庫數</td>
-                  <td class="num">1 / 25 repo (3/20 PR)</td>
-                  <td class="num">TBD</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="font-size: 0.82rem; color: #92400e; margin: 0;">
-            更新契約：填入前須確認原始匿名聚合報告已提交至 <code>reviewlatch</code> 倉庫並通過 CI；保留 25-repo 欄位作為對照基準不覆寫。
-          </p>
+        <h2 id="kh2-placeholder">5. [KH-2] 150-Repo / 2,980-PR 擴充研究（已完成 149/150）</h2>
+        <p>
+          2026-12-28 完成 <code>[KH-2]</code> 大規模擴充實證（<code>reviewlatch</code> PR #35 已合併至主線），將樣本擴大至 <strong>150 個不重複 <code>owner.login</code> 的公開開源組織</strong>、橫跨 <strong>8 大生態系</strong>（每倉取最近 20 筆已合併 PR，目標 3,000 筆、實測完成 <strong>149 / 150 倉共 2,980 筆 PR</strong>）。其中 1 個倉庫（<code>repo-092</code>，<code>devops-cloud</code>）因真實 GitHub API 邊界缺陷 <code>review.user: null</code> 以 exit code 2 fail-closed 中止，誠實保留於 150 倉分母中而未靜默替換。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>指標（Baseline 模式）</th>
+                <th class="num">25-Repo 基準（500 PR）</th>
+                <th class="num">150-Repo 擴充（149/150 倉 · 2,980 PR）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>完掃倉庫數 / 已合併 PR 數</td>
+                <td class="num">25 / 500</td>
+                <td class="num">149 / 150 倉（2,980 PR）</td>
+              </tr>
+              <tr>
+                <td>Clean merged（零基準缺口）</td>
+                <td class="num">71 (14.2%)</td>
+                <td class="num">362 (12.1%) · 51 倉 ≥1 筆</td>
+              </tr>
+              <tr>
+                <td>Human-gate gap（排除 check 雜訊）</td>
+                <td class="num">215 (43.0%)</td>
+                <td class="num">1,720 (57.7%) · Clean 1,260 (42.3%)</td>
+              </tr>
+              <tr>
+                <td>Unreviewed / Stale review</td>
+                <td class="num">143 (28.6%) / 28 (5.6%)</td>
+                <td class="num">1,465 (49.2%) / 127 (4.3%) · 41 倉</td>
+              </tr>
+              <tr>
+                <td>未解除的 <code>CHANGES_REQUESTED</code></td>
+                <td class="num">1 (0.2%)</td>
+                <td class="num">14 (0.5%) · 12 倉</td>
+              </tr>
+              <tr>
+                <td>未解 Threads（且已核准比例）</td>
+                <td class="num">57 (77.2%)</td>
+                <td class="num">298 (42.3%，126 筆有 fresh APPROVED)</td>
+              </tr>
+              <tr>
+                <td>Check gaps（<code>checkMissing</code> / <code>checkFailed</code>）</td>
+                <td class="num">378 (75.6%，38 / 340)</td>
+                <td class="num">2,136 (71.7%，403 / 1,733)</td>
+              </tr>
+              <tr>
+                <td>Unpinned classic checks（<code>appId === null</code> 遙測）</td>
+                <td class="num">179 (35.8%)</td>
+                <td class="num">1,096 (36.8%) · 67 倉（46 倉 20/20）</td>
+              </tr>
+              <tr>
+                <td>現場捕獲 API 邊界（fail-closed）</td>
+                <td class="num">1 / 25 倉 <code>commit_id: null</code></td>
+                <td class="num">1 / 150 倉 <code>review.user: null</code> (<code>repo-092</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>8 大生態系分層（Repos / PRs）</th>
+                <th class="num">Clean</th>
+                <th class="num">排除 Check 無缺口</th>
+                <th class="num">Unreviewed</th>
+                <th class="num">Stale Review</th>
+                <th class="num">未解 Threads (已核准)</th>
+                <th class="num">Unpinned</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ai-tooling</code> (20 / 400)</td>
+                <td class="num">16 (4.0%)</td>
+                <td class="num">81 (20.3%)</td>
+                <td class="num">301 (75.3%)</td>
+                <td class="num">10 (2.5%)</td>
+                <td class="num">49 (8)</td>
+                <td class="num">112 (28.0%)</td>
+              </tr>
+              <tr>
+                <td><code>data-db-infra</code> (15 / 300)</td>
+                <td class="num">18 (6.0%)</td>
+                <td class="num">181 (60.3%)</td>
+                <td class="num">62 (20.7%)</td>
+                <td class="num">27 (9.0%)</td>
+                <td class="num">50 (30)</td>
+                <td class="num">154 (51.3%)</td>
+              </tr>
+              <tr>
+                <td><code>devops-cloud</code> (19 / 380)</td>
+                <td class="num">96 (25.3%)</td>
+                <td class="num">248 (65.3%)</td>
+                <td class="num">84 (22.1%)</td>
+                <td class="num">16 (4.2%)</td>
+                <td class="num">35 (31)</td>
+                <td class="num">233 (61.3%)</td>
+              </tr>
+              <tr>
+                <td><code>jvm-dotnet-web</code> (15 / 300)</td>
+                <td class="num">30 (10.0%)</td>
+                <td class="num">67 (22.3%)</td>
+                <td class="num">213 (71.0%)</td>
+                <td class="num">13 (4.3%)</td>
+                <td class="num">18 (6)</td>
+                <td class="num">54 (18.0%)</td>
+              </tr>
+              <tr>
+                <td><code>python</code> (20 / 400)</td>
+                <td class="num">48 (12.0%)</td>
+                <td class="num">148 (37.0%)</td>
+                <td class="num">226 (56.5%)</td>
+                <td class="num">14 (3.5%)</td>
+                <td class="num">25 (12)</td>
+                <td class="num">103 (25.8%)</td>
+              </tr>
+              <tr>
+                <td><code>security-mobile-dev</code> (10 / 200)</td>
+                <td class="num">36 (18.0%)</td>
+                <td class="num">78 (39.0%)</td>
+                <td class="num">104 (52.0%)</td>
+                <td class="num">14 (7.0%)</td>
+                <td class="num">18 (4)</td>
+                <td class="num">45 (22.5%)</td>
+              </tr>
+              <tr>
+                <td><code>systems-rust-go</code> (25 / 500)</td>
+                <td class="num">41 (8.2%)</td>
+                <td class="num">167 (33.4%)</td>
+                <td class="num">307 (61.4%)</td>
+                <td class="num">13 (2.6%)</td>
+                <td class="num">68 (13)</td>
+                <td class="num">167 (33.4%)</td>
+              </tr>
+              <tr>
+                <td><code>typescript-js</code> (25 / 500)</td>
+                <td class="num">77 (15.4%)</td>
+                <td class="num">290 (58.0%)</td>
+                <td class="num">168 (33.6%)</td>
+                <td class="num">20 (4.0%)</td>
+                <td class="num">35 (22)</td>
+                <td class="num">228 (45.6%)</td>
+              </tr>
+              <tr>
+                <td><strong>合計 (149 / 2,980)</strong></td>
+                <td class="num"><strong>362 (12.1%)</strong></td>
+                <td class="num"><strong>1,260 (42.3%)</strong></td>
+                <td class="num"><strong>1,465 (49.2%)</strong></td>
+                <td class="num"><strong>127 (4.3%)</strong></td>
+                <td class="num"><strong>298 (126)</strong></td>
+                <td class="num"><strong>1,096 (36.8%)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout--emerald">
+          <div class="callout-title">[KH-2] 擴充研究的三項關鍵新發現</div>
+          <ul style="margin-bottom: 0;">
+            <li><strong><code>staleReview</code> 並不僅限 AI 倉庫</strong>：在 149 倉放大樣本中，共有 <strong>41 / 149 倉（27.5%）</strong>出現過期審查、遍及全數 8 個生態系，其中 <code>data-db-infra</code>（9.0%）與 <code>security-mobile-dev</code>（7.0%）比例最高；同時 <strong>898 / 2,980（30.1%）</strong>PR 僅因非 <code>SUCCESS</code> check（共 23,114 筆實例、單 PR 最高 198 筆）被標記。</li>
+            <li><strong><code>review.user: null</code> 幽靈帳號邊界與獨立修補</strong>：<code>repo-092</code>（<code>devops-cloud</code>）含一筆已刪除 GitHub 帳號留下的 <code>COMMENTED</code> review（<code>user: null</code>）。為避免天真將所有 <code>user: null</code> 折疊為同一個 <code>'ghost'</code> 鍵而讓不同已刪除帳號互相清除 <code>CHANGES_REQUESTED</code>，獨立 PR 改以每筆審查唯一識別（<code>deleted-user#&lt;id&gt;</code>）保留阻斷力且排除於 <code>ASCII_LOGIN_RE</code> 可信覆蓋之外。</li>
+            <li><strong>大規模批次掃描的真實配額與耗時</strong>：20-PR 倉庫中位數耗時 <strong>103.0 秒</strong>（平均 104.95 秒、總累計 15,637.9 秒、concurrency 3 含配額等待實際牆鐘 <strong>6,580 秒 / 109.7 分</strong>）。此外 <code>GET /rate_limit</code> 在第 47 倉後仍回報 <code>graphql.remaining: 4,361</code>，而實際 <code>POST /graphql</code> 已回 <code>X-Ratelimit-Remaining: 0</code>（已使用 5,000），<code>empirical-audit-runner.mjs</code> 因此改採 <code>POST /graphql -i</code> 回應標頭取 <code>min(header, rest)</code> 作為權威配額守門。</li>
+          </ul>
         </div>
 
         <h2 id="hardening">6. 4 輪紅藍對抗強化（326/326，0% 誤報）</h2>
