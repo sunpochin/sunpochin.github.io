@@ -695,21 +695,35 @@ def build_blogger_bridge_js(post_count: int) -> str:
     return !pathname || pathname === "/" || pathname === "/index.html";
   }
 
+  function isValidTarget(val) {
+    return typeof val === "string" && val.indexOf(NEW_BASE) === 0;
+  }
+
+  function lookupFromMap(map, key) {
+    if (Object.prototype.hasOwnProperty.call(map, key) && isValidTarget(map[key])) {
+      return map[key];
+    }
+    return null;
+  }
+
   function lookupTargetUrl(map, pathname) {
-    if (!map || typeof map !== "object") return NEW_BASE;
-    if (map[pathname]) return map[pathname];
+    if (!map || typeof map !== "object") return null;
+    var direct = lookupFromMap(map, pathname);
+    if (direct) return direct;
 
     // 容錯處理：去除尾端斜線或處理百分比編碼路徑
     var trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-    if (map[trimmed]) return map[trimmed];
+    var trimmedHit = lookupFromMap(map, trimmed);
+    if (trimmedHit) return trimmedHit;
 
     try {
       var decoded = decodeURIComponent(trimmed);
-      if (map[decoded]) return map[decoded];
+      var decodedHit = lookupFromMap(map, decoded);
+      if (decodedHit) return decodedHit;
     } catch (_err) {
-      // 忽略非法 URI 編碼，安全退回典藏首頁
+      // 忽略非法 URI 編碼，避免拋出例外中斷舊頁閱讀
     }
-    return NEW_BASE;
+    return null;
   }
 
   function setCanonical(targetUrl) {
@@ -806,11 +820,15 @@ def build_blogger_bridge_js(post_count: int) -> str:
     }
   }
 
-  function applyMigration(targetUrl, isMatchedPost) {
-    setCanonical(targetUrl);
-    if (AUTO_REDIRECT && !hasNoRedirectParam()) {
-      window.location.replace(targetUrl);
-      return;
+  function applyMigration(targetUrl, isMatchedPost, isHomepage) {
+    // 僅在首頁或精準對應至新站文章時才覆寫 canonical 與執行 AUTO_REDIRECT；
+    // 未命中路徑（如標籤頁、歸檔頁）或 fetch 暫時失敗時僅顯示非侵入橫幅，避免覆寫原頁 canonical 或踢離正在閱讀的文章。
+    if (isHomepage || isMatchedPost) {
+      setCanonical(targetUrl);
+      if (AUTO_REDIRECT && !hasNoRedirectParam()) {
+        window.location.replace(targetUrl);
+        return;
+      }
     }
     injectBanner(targetUrl, isMatchedPost);
   }
@@ -818,12 +836,12 @@ def build_blogger_bridge_js(post_count: int) -> str:
   function init() {
     var pathname = window.location.pathname || "/";
     if (isHomepagePath(pathname)) {
-      applyMigration(NEW_BASE, false);
+      applyMigration(NEW_BASE, false, true);
       return;
     }
 
     if (typeof window.fetch !== "function") {
-      applyMigration(NEW_BASE, false);
+      applyMigration(NEW_BASE, false, false);
       return;
     }
 
@@ -834,13 +852,16 @@ def build_blogger_bridge_js(post_count: int) -> str:
         return res.json();
       })
       .then(function (map) {
-        var targetUrl = lookupTargetUrl(map, pathname);
-        var isMatchedPost = targetUrl !== NEW_BASE;
-        applyMigration(targetUrl, isMatchedPost);
+        var matchedUrl = lookupTargetUrl(map, pathname);
+        if (matchedUrl) {
+          applyMigration(matchedUrl, true, false);
+        } else {
+          applyMigration(NEW_BASE, false, false);
+        }
       })
       .catch(function () {
-        // 網路異常或跨域受阻時安全退回新站總覽頁，絕不影響舊頁正常閱讀
-        applyMigration(NEW_BASE, false);
+        // 網路異常或跨域受阻時僅顯示總覽導流橫幅，保留原頁 canonical 與正常閱讀體驗
+        applyMigration(NEW_BASE, false, false);
       });
   }
 

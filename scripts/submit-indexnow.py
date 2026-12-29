@@ -7,7 +7,7 @@ scripts/submit-indexnow.py — IndexNow 公開頁面變更偵測與推播腳本
 2. 零外部套件依賴（僅使用 Python 標準函式庫 urllib / subprocess / json），在 GitHub Actions
    Ubuntu Runner 上啟動極快且無需安裝 pip 套件。
 3. IndexNow 協議要求將驗證金鑰公開放於網域根目錄 <key>.txt；本腳本會自動驗證該檔存在且內容吻合，
-   避免推播時因 keyLocation 失效被 Bing / Yandex 退件。
+   並在正式推播前等待 GitHub Pages 部署就緒，避免推播時因 keyLocation 或新頁面尚為 404 被退件。
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -34,6 +35,9 @@ GIT_REF_PATTERN = re.compile(r"^(?:[0-9a-fA-F]{7,40}|HEAD(?:~\d+)?)$")
 # 預設單次 push 自動推播上限：避免全站改版樣板一次更動 616 篇時瞬間洗版，同時保護推播配額
 DEFAULT_PUSH_LIMIT = 100
 MANUAL_DISPATCH_LIMIT = 1000
+# 等待 GitHub Pages 非同步部署完成的輪詢參數（落在 workflow timeout-minutes: 5 之內）
+DEFAULT_WAIT_TIMEOUT_SECONDS = 120
+DEFAULT_WAIT_INTERVAL_SECONDS = 5
 
 # 永遠排除的非公開、舊跳轉或 iframe 嵌入專用架構圖路徑前綴／檔名
 EXCLUDED_PREFIXES = (
@@ -82,10 +86,19 @@ def discover_indexnow_key(repo_root: Path) -> tuple[str, str]:
     return expected_key, f"{SITE_BASE}/{key_file.name}"
 
 
+def normalize_rel_path(rel_path: str) -> str | None:
+    """正規化專案相對路徑，保留 .github/ 等開頭點號並阻擋路徑穿越（..）。"""
+    # 不可使用 str.lstrip("./")，因其會把 .github/ 或 .agents/ 的前導點號一併剝除導致排除規則失效
+    normalized = re.sub(r"^(?:\./)+", "", rel_path.replace("\\", "/")).lstrip("/")
+    if not normalized or ".." in Path(normalized).parts:
+        return None
+    return normalized
+
+
 def is_public_html_file(rel_path: str, repo_root: Path) -> bool:
     """判斷變更的 .html 檔是否為應推播的公開索引頁（排除範本、meta refresh 跳轉與 noindex）。"""
-    normalized = rel_path.replace("\\", "/").lstrip("./")
-    if not normalized.endswith(".html"):
+    normalized = normalize_rel_path(rel_path)
+    if not normalized or not normalized.endswith(".html"):
         return False
     if any(normalized.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
         return False
@@ -96,7 +109,11 @@ def is_public_html_file(rel_path: str, repo_root: Path) -> bool:
     if not full_path.is_file():
         return False
 
-    head_chunk = full_path.read_text(encoding="utf-8", errors="ignore")[:4096].lower()
+    # 切取完整 <head> 區段而非固定 4096 字元，避免含長段 inline CSS 或 JSON-LD 的頁面漏判後方 meta 標籤
+    low = full_path.read_text(encoding="utf-8", errors="ignore").lower()
+    head_end = low.find("</head>")
+    head_chunk = low[:head_end] if head_end != -1 else low[:16384]
+
     # 排除舊路徑 meta refresh 跳轉頁與明確標記 noindex 的頁面（同時相容 name/content 任意屬性順序），避免浪費爬蟲配額
     if 'http-equiv="refresh"' in head_chunk or "http-equiv='refresh'" in head_chunk:
         return False
@@ -109,26 +126,21 @@ def is_public_html_file(rel_path: str, repo_root: Path) -> bool:
 
 
 def html_path_to_url(rel_path: str) -> str:
-    """將專案相對 HTML 路徑轉為對外標準 Canonical URL。"""
-    normalized = rel_path.replace("\\", "/").lstrip("./")
+    """將專案相對 HTML 路徑轉為符合 RFC 3986 百分比編碼的對外標準 Canonical URL。"""
+    normalized = normalize_rel_path(rel_path)
+    if not normalized:
+        raise ValueError(f"不合法的相對 HTML 路徑：{rel_path}")
     if normalized == "index.html":
         return f"{SITE_BASE}/"
     if normalized.endswith("/index.html"):
-        return f"{SITE_BASE}/{normalized[:-len('index.html')]}"
-    return f"{SITE_BASE}/{normalized}"
-
-
-def detect_changed_html_urls(before_sha: str, after_sha: str, repo_root: Path) -> list[str]:
-    """透過 git diff 偵測本次 push 新增、修改、複製或更名（A/M/C/R）後的公開 HTML 頁面。"""
-    zero_sha = "0" * 40
-    if before_sha and before_sha != zero_sha:
-        if not GIT_REF_PATTERN.match(before_sha) or not GIT_REF_PATTERN.match(after_sha):
-            print(f"::warning::略過不合法的 Git SHA 參數：{before_sha}..{after_sha}")
-            return []
-        diff_range = [f"{before_sha}..{after_sha}"]
+        rel_url_path = normalized[: -len("index.html")]
     else:
-        diff_range = ["HEAD~1..HEAD"]
+        rel_url_path = normalized
+    # 對空白、# 或非 ASCII 檔名執行 RFC 3986 編碼，防止 IndexNow 整批回傳 HTTP 422
+    return f"{SITE_BASE}/{urllib.parse.quote(rel_url_path, safe='/')}"
 
+
+def _run_git_diff(diff_range: str, repo_root: Path) -> subprocess.CompletedProcess[str]:
     # 必須納入 R（Rename）與 C（Copy），因為 Git 預設啟用重新命名偵測，只篩 AM 會漏掉純更名的頁面新路徑；
     # 搭配 -z 以 NUL 分隔避免含空白或非 ASCII 檔名被 core.quotepath 轉義，並以 "--" 阻斷參數注入。
     cmd = [
@@ -139,12 +151,38 @@ def detect_changed_html_urls(before_sha: str, after_sha: str, repo_root: Path) -
         "-z",
         "--name-only",
         "--diff-filter=AMCR",
-        *diff_range,
+        diff_range,
         "--",
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return subprocess.run(cmd, capture_output=True, text=True, check=False)
+
+
+def detect_changed_html_urls(before_sha: str, after_sha: str, repo_root: Path) -> list[str]:
+    """透過 git diff 偵測本次 push 新增、修改、複製或更名（A/M/C/R）後的公開 HTML 頁面。"""
+    zero_sha = "0" * 40
+    after_ref = after_sha or "HEAD"
+    if not GIT_REF_PATTERN.match(after_ref):
+        print(f"::warning::略過不合法的 Git after SHA 參數：{after_ref}")
+        return []
+
+    if before_sha and before_sha != zero_sha:
+        if not GIT_REF_PATTERN.match(before_sha):
+            print(f"::warning::略過不合法的 Git before SHA 參數：{before_sha}")
+            return []
+        primary_range = f"{before_sha}..{after_ref}"
+        fallback_range = f"{after_ref}~1..{after_ref}"
+    else:
+        primary_range = f"{after_ref}~1..{after_ref}"
+        fallback_range = ""
+
+    res = _run_git_diff(primary_range, repo_root)
+    if res.returncode != 0 and fallback_range:
+        # force-push 導致 before_sha 不可達時，退回比對最新一次 commit 避免完全漏推
+        print(f"::warning::git diff {primary_range} 失敗，改以 {fallback_range} 重試：{res.stderr.strip()}")
+        res = _run_git_diff(fallback_range, repo_root)
+
     if res.returncode != 0:
-        print(f"::warning::git diff 無法比對 ({' '.join(diff_range)})：{res.stderr.strip()}")
+        print(f"::warning::git diff 無法比對 ({primary_range})：{res.stderr.strip()}")
         return []
 
     urls: list[str] = []
@@ -181,7 +219,67 @@ def parse_manual_urls(raw_input: str) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
-def submit_to_indexnow(key: str, key_location: str, urls: list[str], dry_run: bool) -> int:
+def _check_live_url(url: str, expected_body: str | None = None, timeout: int = 10) -> bool:
+    """檢查遠端 GitHub Pages URL 是否已部署並回傳 HTTP 200（可選驗證純文字內容）。"""
+    method = "GET" if expected_body is not None else "HEAD"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "sunpochin-github-io-indexnow/1.0",
+            "Cache-Control": "no-cache",
+        },
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status != 200:
+                return False
+            if expected_body is not None:
+                return resp.read().decode("utf-8", errors="ignore").strip() == expected_body
+            return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def wait_for_live_deployment(
+    key: str,
+    key_location: str,
+    urls: list[str],
+    max_wait_seconds: int = DEFAULT_WAIT_TIMEOUT_SECONDS,
+    interval_seconds: int = DEFAULT_WAIT_INTERVAL_SECONDS,
+) -> bool:
+    """等待 GitHub Pages 完成發布，確保 keyLocation 與代表目標頁皆回傳 HTTP 200 後再呼叫 IndexNow。
+
+    為何必須等待部署就緒：
+    push 觸發本 workflow 與 GitHub Pages 建置是平行執行的；若未等 Pages 上線就推播，
+    新發布的驗證檔或新增 HTML 頁面會仍回傳 404，導致 IndexNow 退回 HTTP 422 或浪費爬蟲請求。
+    """
+    sample_urls = list(dict.fromkeys([urls[0], urls[-1]])) if urls else []
+    deadline = time.monotonic() + max(0, max_wait_seconds)
+    attempt = 0
+    while True:
+        attempt += 1
+        key_ok = _check_live_url(key_location, expected_body=key)
+        samples_ok = key_ok and all(_check_live_url(u) for u in sample_urls)
+        if key_ok and samples_ok:
+            print(f"✅ GitHub Pages 部署就緒（第 {attempt} 次檢查通過：{key_location} 與抽樣目標頁皆為 HTTP 200）")
+            return True
+        if time.monotonic() >= deadline:
+            print(
+                f"::warning::等待 GitHub Pages 就緒逾時（{max_wait_seconds}s；key_ok={key_ok}, "
+                f"samples_ok={samples_ok}），略過本次推播避免 HTTP 422 / 404（可於部署後改用手動 workflow_dispatch）"
+            )
+            return False
+        time.sleep(interval_seconds)
+
+
+def submit_to_indexnow(
+    key: str,
+    key_location: str,
+    urls: list[str],
+    dry_run: bool,
+    wait_timeout: int = DEFAULT_WAIT_TIMEOUT_SECONDS,
+) -> int:
     """呼叫 IndexNow API 推播網址清單；失敗僅記警告不阻擋部署。"""
     payload = {
         "host": SITE_HOST,
@@ -196,9 +294,19 @@ def submit_to_indexnow(key: str, key_location: str, urls: list[str], dry_run: bo
         print(f"   ... 以及其餘 {len(urls) - 15} 個網址")
 
     if dry_run:
-        print("🧪 Dry-run 模式：略過實際 HTTP 請求。")
+        print("🧪 Dry-run 模式：略過部署等待與實際 HTTP 請求。")
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
+
+    if wait_timeout > 0:
+        ready = wait_for_live_deployment(
+            key=key,
+            key_location=key_location,
+            urls=urls,
+            max_wait_seconds=wait_timeout,
+        )
+        if not ready:
+            return 0
 
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -235,6 +343,12 @@ def main() -> int:
     parser.add_argument("--after", default=os.environ.get("GITHUB_SHA", "HEAD"), help="Git diff 結束 SHA")
     parser.add_argument("--manual-urls", default="", help="手動指定 URL 清單或 'core'")
     parser.add_argument("--max-urls", type=int, default=0, help="覆寫單次推播上限")
+    parser.add_argument(
+        "--wait-timeout",
+        type=int,
+        default=DEFAULT_WAIT_TIMEOUT_SECONDS,
+        help="推播前等待 GitHub Pages 部署就緒的最長秒數（設為 0 可略過等待）",
+    )
     parser.add_argument("--dry-run", action="store_true", help="僅列印即將送出的 payload，不實際發送請求")
     args = parser.parse_args()
 
@@ -258,7 +372,13 @@ def main() -> int:
         )
         urls = urls[:limit]
 
-    return submit_to_indexnow(key, key_location, urls, dry_run=args.dry_run)
+    return submit_to_indexnow(
+        key,
+        key_location,
+        urls,
+        dry_run=args.dry_run,
+        wait_timeout=args.wait_timeout,
+    )
 
 
 if __name__ == "__main__":

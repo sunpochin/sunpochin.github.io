@@ -84,6 +84,17 @@ def person_compact() -> dict:
     return copy.deepcopy(COMPACT_PERSON_REF)
 
 
+def _has_person_id_node(obj: object) -> bool:
+    """遞迴檢查 JSON-LD 結構中是否存在 @id 精確等於 PERSON_ID 的節點（避免單純字串包含誤判）。"""
+    if isinstance(obj, dict):
+        if obj.get("@id") == PERSON_ID:
+            return True
+        return any(_has_person_id_node(v) for v in obj.values())
+    if isinstance(obj, list):
+        return any(_has_person_id_node(item) for item in obj)
+    return False
+
+
 def audit_site_jsonld(repo_root: Path) -> int:
     """檢查全站所有公開 HTML 的 JSON-LD 語法與 Personal Entity Graph 一致性。"""
     hub_pages = {
@@ -103,13 +114,16 @@ def audit_site_jsonld(repo_root: Path) -> int:
         if rel.startswith("work/deep-dives/diagrams/"):
             continue
         txt = html_path.read_text(encoding="utf-8")
-        # 跳過純 meta refresh 跳轉 stub 頁
-        if 'http-equiv="refresh"' in txt.lower():
+        low = txt.lower()
+        # 跳過純 meta refresh 跳轉 stub 頁（同時相容單引號與雙引號）
+        if 'http-equiv="refresh"' in low or "http-equiv='refresh'" in low:
             continue
 
         checked += 1
         blocks = re.findall(
-            r'<script\s+type="application/ld\+json">(.*?)</script>', txt, re.S
+            r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            txt,
+            re.I | re.S,
         )
         if not blocks:
             errors.append(f"{rel}: 缺少 JSON-LD 區塊")
@@ -124,8 +138,7 @@ def audit_site_jsonld(repo_root: Path) -> int:
                 errors.append(f"{rel}: JSON-LD #{i+1} 語法錯誤 ({exc})")
                 continue
 
-            raw_dump = json.dumps(obj, ensure_ascii=False)
-            if PERSON_ID in raw_dump:
+            if _has_person_id_node(obj):
                 found_person_id = True
 
             nodes = obj.get("@graph", [obj]) if isinstance(obj, dict) else []
