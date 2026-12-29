@@ -1,0 +1,221 @@
+<!--
+  檔案用途：Salsa 練舞抽卡與隨機組合生成器專頁 (/salsa/practice/)
+  所在層：sunpochin.github.io/salsa/practice/index.html
+  設計說明：讀取單一資料來源 ../moves.json，並共用 ../practice-store.js 的 localStorage 進度與收藏狀態，支援隨機抽卡與 Skill Path 遞進組合模式。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salsa 練舞抽卡 &amp; 組合生成器（On2 / On1）— SunPoChin</title>
+  <meta name="description" content="依 Salsa On2 Partnerwork、On2 Footwork 或 On1 Footwork 系列、動作家族與 8 大雙人互動機制標籤，一鍵抽出 3～4 招練習組合；支援「學習路徑遞進」排序、單張重抽、Lite YouTube 示範與 localStorage 已練過／收藏進度追蹤。">
+  <meta name="keywords" content="Salsa Practice Generator, Salsa 練舞抽卡, Salsa 隨機組合, Salsa On2, Salsa On1, Footwork Shines, Partnerwork, Skill Path">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sunpochin.github.io/salsa/practice/">
+  <meta property="og:title" content="Salsa 練舞抽卡 &amp; 組合生成器（On2 / On1）">
+  <meta property="og:description" content="選好系列、動作家族或 8 大互動機制標籤，一鍵抽出 3～4 招練習組合，支援學習路徑遞進與本地進度追蹤。">
+
+  <link rel="canonical" href="https://sunpochin.github.io/salsa/practice/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": "https://sunpochin.github.io/dance/"},
+      {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": "https://sunpochin.github.io/salsa/"},
+      {"@type": "ListItem", "position": 4, "name": "練舞抽卡與組合生成器", "item": "https://sunpochin.github.io/salsa/practice/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Salsa 練舞抽卡 & 組合生成器",
+    "url": "https://sunpochin.github.io/salsa/practice/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": ["zh-TW", "en"],
+    "author": {
+      "@type": "Person",
+      "@id": "https://sunpochin.github.io/#person",
+      "name": "孫柏青 SunPoChin (Pachinko)",
+      "url": "https://sunpochin.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://sunpochin.github.io/#person",
+      "name": "孫柏青 SunPoChin (Pachinko)",
+      "url": "https://sunpochin.github.io/"
+    },
+    "description": "免費免登入的 Salsa On2 / On1 練舞工具：支援依動作家族、8 大雙人互動機制標籤抽卡，可選擇隨機或學習路徑遞進排序，並於瀏覽器本地追蹤已練過與收藏進度。"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header life-header" style="padding-bottom: 0;">
+    <div class="container">
+      <nav class="nav-bar" aria-label="門牌頁面導覽" style="margin-bottom: 1.5rem;">
+        <a href="../../" class="brand-link">
+          <span class="brand-name">孫柏青</span>
+          <span class="brand-title">SunPoChin</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../dance/" class="nav-link">Dance 雙人舞專區</a>
+          <a href="../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="./" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🎲 練舞抽卡</a>
+          <a href="../families/" class="nav-link">🗂️ 動作家族</a>
+          <a href="../on2/footwork/" class="nav-link">🦶 On2 百式</a>
+          <a href="../on2/partnerwork/" class="nav-link">🤝 Partnerwork</a>
+        </div>
+      </nav>
+
+      <nav class="breadcrumb-nav" aria-label="路徑導覽" style="margin-bottom: 1.25rem;">
+        <a href="../../" class="breadcrumb-link">首頁</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../../dance/" class="breadcrumb-link">Dance 雙人舞筆記</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="../" class="breadcrumb-link">Salsa 字彙表</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">練舞抽卡與組合生成器</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="glossary-hero" aria-label="Salsa 練舞抽卡介紹">
+        <div class="section-meta">
+          <span class="meta-label">SALSA PRACTICE MODE · COMBO GENERATOR</span>
+          <span class="meta-badge-warm">免登入・進度存本機</span>
+        </div>
+        <h1 class="site-title life-title" style="font-size: 2.05rem; font-weight: 800; margin-top: 0.5rem;">Salsa 練舞抽卡 &amp; 組合生成器</h1>
+        <p class="site-subtitle" style="font-size: 1.02rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 780px;">
+          去教室前不知道今天要練什麼？選好系列、動作家族或 8 大雙人互動機制標籤，一鍵抽出 <strong>3～4 招</strong>練習組合。已練過與收藏狀態會存在你的瀏覽器中，並與所有字彙表總表與家族專頁即時同步。
+        </p>
+      </section>
+
+      <!-- 本機練習進度總覽 -->
+      <section id="practice-summary" class="practice-summary-grid" aria-label="本地練習進度統計">
+        <div class="practice-summary-card">
+          <div class="practice-summary-label">On2 Partnerwork</div>
+          <div class="practice-summary-value" data-stat="on2-pw">0 / 29</div>
+          <div class="practice-progress-bar"><div class="practice-progress-fill" data-bar="on2-pw" style="width: 0%;"></div></div>
+        </div>
+        <div class="practice-summary-card">
+          <div class="practice-summary-label">On2 Footwork</div>
+          <div class="practice-summary-value" data-stat="on2-fw">0 / 100</div>
+          <div class="practice-progress-bar"><div class="practice-progress-fill" data-bar="on2-fw" style="width: 0%;"></div></div>
+        </div>
+        <div class="practice-summary-card">
+          <div class="practice-summary-label">On1 Footwork</div>
+          <div class="practice-summary-value" data-stat="on1-fw">0 / 20</div>
+          <div class="practice-progress-bar"><div class="practice-progress-fill" data-bar="on1-fw" style="width: 0%;"></div></div>
+        </div>
+        <div class="practice-summary-card">
+          <div class="practice-summary-label">★ 我的收藏</div>
+          <div class="practice-summary-value" data-stat="saved">0 招</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">僅儲存於本機瀏覽器</div>
+        </div>
+      </section>
+
+      <!-- 抽卡條件面板 -->
+      <section class="practice-panel" aria-label="抽卡條件設定">
+        <div class="practice-field">
+          <span class="practice-field-label">1. 選擇練習系列</span>
+          <div class="practice-pill-group" id="series-group" role="group" aria-label="練習系列選擇">
+            <button type="button" class="filter-pill is-active" data-series="on2-pw" aria-pressed="true">🤝 On2 Partnerwork (29)</button>
+            <button type="button" class="filter-pill" data-series="on2-fw" aria-pressed="false">🦶 On2 Footwork (100)</button>
+            <button type="button" class="filter-pill" data-series="on1-fw" aria-pressed="false">🦶 On1 Footwork (20)</button>
+          </div>
+        </div>
+
+        <div class="practice-field">
+          <span class="practice-field-label">2. 篩選動作家族（單選）</span>
+          <div class="practice-pill-group" id="family-group" role="group" aria-label="動作家族篩選"></div>
+        </div>
+
+        <div class="practice-field" id="tag-field" hidden>
+          <span class="practice-field-label">3. 雙人互動機制標籤（可複選，取交集）</span>
+          <div class="practice-pill-group" id="tag-group" role="group" aria-label="互動機制標籤篩選"></div>
+        </div>
+
+        <div class="practice-options-row">
+          <div class="practice-pill-group" role="group" aria-label="抽出招數">
+            <button type="button" class="filter-pill is-active" data-count="3" aria-pressed="true">抽 3 招</button>
+            <button type="button" class="filter-pill" data-count="4" aria-pressed="false">抽 4 招</button>
+          </div>
+
+          <div class="practice-pill-group" role="group" aria-label="排列順序模式">
+            <button type="button" class="filter-pill is-active" data-mode="random" aria-pressed="true">🎲 隨機組合</button>
+            <button type="button" class="filter-pill" data-mode="path" aria-pressed="false">🧭 照學習路徑遞進</button>
+          </div>
+
+          <div class="practice-checks">
+            <label class="practice-check">
+              <input type="checkbox" id="exclude-practiced">
+              <span>排除已練過</span>
+            </label>
+            <label class="practice-check">
+              <input type="checkbox" id="only-saved">
+              <span>只從收藏抽</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="practice-action-bar">
+          <button type="button" class="practice-primary-btn" id="draw-btn">🎲 抽一組練習</button>
+          <button type="button" class="practice-secondary-btn" id="copy-btn" disabled>📋 複製組合</button>
+          <button type="button" class="practice-secondary-btn is-danger" id="reset-btn">清除本機紀錄</button>
+          <span class="practice-pool-hint" id="pool-hint">載入動作資料中...</span>
+        </div>
+      </section>
+
+      <!-- 抽出結果區 -->
+      <section aria-label="本組練習動作">
+        <div class="section-header" style="margin-bottom: 0.9rem;">
+          <h2 class="section-heading" id="result-heading">本組練習組合</h2>
+          <p class="section-subheading" id="result-subheading">按「抽一組練習」即可產生組合；抽完後可單獨重抽某一招，或直接展開示範影片</p>
+        </div>
+
+        <div class="practice-notice" id="practice-notice" role="status" aria-live="polite" hidden></div>
+        <div class="practice-combo-list" id="combo-list"></div>
+      </section>
+
+      <!-- 最近練習紀錄 -->
+      <section class="section-block" aria-label="最近抽出的組合" style="margin-top: 2.5rem;">
+        <div class="section-header" style="margin-bottom: 0.85rem;">
+          <h2 class="section-heading">最近抽出的組合</h2>
+          <p class="section-subheading">自動保留最近 8 組紀錄（僅存於本機瀏覽器），方便下次接續練習</p>
+        </div>
+        <div class="practice-history-list" id="history-list">
+          <p class="family-path-empty">目前還沒有抽卡紀錄，先試著抽一組吧！</p>
+        </div>
+      </section>
+
+      <footer class="article-footer" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+        <div>
+          <span>整理維護：<a href="../../" style="color: var(--text-main); font-weight: 600;">孫柏青 SunPoChin</a></span>
+          <span style="margin: 0 0.5rem;">·</span>
+          <span>Credit：Diego Rivera y Yaritza（<a href="https://www.instagram.com/dysalsaacademy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">IG @dysalsaacademy</a>）</span>
+        </div>
+        <div id="vercount_container_page_pv" style="display: none;">
+          瀏覽人次：<span id="vercount_value_page_pv">0</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../practice-store.js"></script>
+  <script src="practice.js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
+</body>
+</html>

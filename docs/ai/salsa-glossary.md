@@ -65,7 +65,19 @@
 
 ---
 
-## 4. AEO / GEO 與網域遷移規範 (SEO & Domain Migration)
+## 4. Skill Path 學習路徑與練舞抽卡架構 (`prerequisites` / `relatedMoves` / `/salsa/practice/`)
+
+1. **寧缺勿濫與單向資料來源**：
+   - 在 `salsa/moves.json` 中僅維護正向前置依賴 `prerequisites: string[]`（**限定同系列**）與跨系列鏡像對應 `relatedMoves: string[]`（如 `partner-mirror` #56–59 ↔ Partnerwork #05 / #11 / #13）。
+   - 未經確認或本身無強制先後順序的動作（例如 `classic-style` 造型步法，以及 Partnerwork `#19 Lasso`、`#23 Behind the Back`、`#28 Back to Back`）一律留空，嚴禁憑名稱硬編。
+   - `scripts/build-glossary.py` 於建置時自動**反向推導**「接續 →（`nextMoves`）」並執行完整性檢查（ID 存在性、禁止自我引用、禁止跨系列 `prerequisites`、DFS DAG 循環偵測）。
+2. **練舞抽卡專頁與跨頁進度同步**：
+   - 獨立入口頁 `/salsa/practice/` 直接讀取 `../moves.json`，支援依系列、家族與 Partnerwork 8 大標籤抽 3～4 招，並提供「🎲 隨機組合」與「🧭 照學習路徑遞進」兩種排序模式。
+   - 已練過（`salsa-glossary-practiced-v1`）、收藏（`salsa-glossary-saved-v1`）與最近組合（`salsa-practice-history-v1`）統一透過 `salsa/practice-store.js` 管理，於 `/salsa/practice/`、百式總表及 13 個家族專頁即時同步。
+
+---
+
+## 5. AEO / GEO 與網域遷移規範 (SEO & Domain Migration)
 
 1. **詞條 URL 與錨點穩定性**：所有詞條 `#step-XX-<slug>` 錨點一經發布不得隨意更動，確保外部引用與 AI 索引穩定。
 2. **Schema.org 結構化資料**：維持 `DefinedTermSet` + `DefinedTerm`（描述每個舞步名稱與所屬家族）、`FAQPage`（回答學習者常見問題）與 `BreadcrumbList`。

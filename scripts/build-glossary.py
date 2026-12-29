@@ -10,6 +10,7 @@ scripts/build-glossary.py — Salsa Footwork & Partnerworks 字彙表靜態生�
 
 import html
 import json
+import posixpath
 import re
 from pathlib import Path
 
@@ -19,6 +20,104 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
 BASE_URL = "https://sunpochin.github.io"
 FAMILIES_DIR = REPO_ROOT / "salsa" / "families"
+
+SERIES_META = {
+    "on2-fw": {
+        "data_key": "footworkMoves",
+        "dir": "salsa/on2/footwork",
+        "short": "On2 FW",
+        "label": "On2 Footwork",
+    },
+    "on2-pw": {
+        "data_key": "partnerworkMoves",
+        "dir": "salsa/on2/partnerwork",
+        "short": "On2 PW",
+        "label": "On2 Partnerwork",
+    },
+    "on1-fw": {
+        "data_key": "on1FootworkMoves",
+        "dir": "salsa/on1/footwork",
+        "short": "On1 FW",
+        "label": "On1 Footwork",
+    },
+}
+
+
+def build_skill_path_index(data: dict) -> tuple[dict, dict]:
+    """驗證並建立全站動作索引與反向 nextMoves（Single Source of Truth）。"""
+    move_index: dict[str, dict] = {}
+    for series_key, meta in SERIES_META.items():
+        for m in data[meta["data_key"]]:
+            mid = m["id"]
+            if mid in move_index:
+                raise ValueError(f"重複的動作 ID：{mid}")
+            move_index[mid] = {
+                "move": m,
+                "series": series_key,
+                "dir": meta["dir"],
+                "series_short": meta["short"],
+            }
+
+    # 驗證前置／跨區參照 ID 皆存在、禁止自我引用，且 prerequisites 須留在同系列以免誤混 On1/On2/PW
+    for mid, info in move_index.items():
+        m = info["move"]
+        for pid in m.get("prerequisites", []):
+            if pid not in move_index:
+                raise ValueError(f"動作 {mid} 引用了不存在的 prerequisite：{pid}")
+            if pid == mid:
+                raise ValueError(f"動作 {mid} 不可將自己設為 prerequisite")
+            if move_index[pid]["series"] != info["series"]:
+                raise ValueError(
+                    f"動作 {mid} 的 prerequisite {pid} 跨系列，請改放 relatedMoves"
+                )
+        for rid in m.get("relatedMoves", []):
+            if rid not in move_index:
+                raise ValueError(f"動作 {mid} 引用了不存在的 relatedMove：{rid}")
+            if rid == mid:
+                raise ValueError(f"動作 {mid} 不可將自己設為 relatedMove")
+
+    # DFS 循環偵測：確保學習路徑為有向無環圖（DAG），讓抽卡「照路徑遞進」排序永遠終止
+    state: dict[str, int] = {}  # 0=未訪, 1=拜訪中, 2=已完成
+
+    def dfs(node_id: str) -> None:
+        state[node_id] = 1
+        for pid in move_index[node_id]["move"].get("prerequisites", []):
+            p_state = state.get(pid, 0)
+            if p_state == 1:
+                raise ValueError(f"偵測到學習路徑循環依賴：{node_id} -> {pid}")
+            if p_state == 0:
+                dfs(pid)
+        state[node_id] = 2
+
+    for mid in move_index:
+        if state.get(mid, 0) == 0:
+            dfs(mid)
+
+    # 反向推導每個動作的 nextMoves（依步驟編號穩定排序）
+    next_map: dict[str, list[str]] = {mid: [] for mid in move_index}
+    for mid, info in move_index.items():
+        for pid in info["move"].get("prerequisites", []):
+            next_map[pid].append(mid)
+    for pid in next_map:
+        next_map[pid].sort(key=lambda x: move_index[x]["move"]["step"])
+
+    return move_index, next_map
+
+
+def resolve_move_href(
+    target_id: str,
+    move_index: dict,
+    current_page_dir: str,
+    local_ids: set[str],
+) -> str:
+    """若目標動作就在本頁直接用錨點；否則以 posixpath.relpath 算出跨頁相對網址。"""
+    if target_id in local_ids:
+        return f"#{target_id}"
+    target_dir = move_index[target_id]["dir"]
+    rel = posixpath.relpath(target_dir, current_page_dir)
+    if rel == ".":
+        return f"#{target_id}"
+    return f"{rel}/#{target_id}"
 
 
 def replace_block(content: str, marker: str, replacement: str) -> str:
@@ -95,6 +194,51 @@ def build_tag_filters_html(tags: list, moves: list, aria_label: str) -> str:
     )
 
 
+def build_path_html(
+    move: dict,
+    move_index: dict | None,
+    next_map: dict | None,
+    current_page_dir: str,
+    local_ids: set[str],
+) -> str:
+    """為單張卡片渲染精簡的「先學 ← / 接續 → / 對應 ↔」連結列，無資料則不輸出。"""
+    if not move_index or not next_map:
+        return ""
+    mid = move["id"]
+    prereqs = move.get("prerequisites", [])
+    nexts = next_map.get(mid, [])
+    related = move.get("relatedMoves", [])
+    if not prereqs and not nexts and not related:
+        return ""
+
+    def render_row(row_label: str, ids: list[str], chip_cls: str, show_series: bool = False) -> str:
+        if not ids:
+            return ""
+        chips = []
+        for tid in ids:
+            info = move_index[tid]
+            tm = info["move"]
+            href = resolve_move_href(tid, move_index, current_page_dir, local_ids)
+            prefix = f"{info['series_short']} " if show_series else ""
+            chip_text = f"{prefix}#{tm['step']:02d} {tm['name']}"
+            chips.append(
+                f'<a class="path-chip {chip_cls}" href="{html.escape(href)}">{html.escape(chip_text)}</a>'
+            )
+        return (
+            f'\n                <div class="card-path-row">'
+            f'<span class="card-path-label">{html.escape(row_label)}</span>'
+            f'<div class="card-path-chips">{"".join(chips)}</div>'
+            f"</div>"
+        )
+
+    rows = (
+        render_row("先學 ←", prereqs, "path-chip--prereq")
+        + render_row("接續 →", nexts, "path-chip--next")
+        + render_row("對應 ↔", related, "path-chip--related", show_series=True)
+    )
+    return f'\n              <div class="card-path-section">{rows}\n              </div>'
+
+
 def build_cards_html(
     moves: list,
     family_map: dict,
@@ -102,10 +246,15 @@ def build_cards_html(
     list_back_url: str = "",
     series_badge: str = "",
     tag_map: dict | None = None,
+    move_index: dict | None = None,
+    next_map: dict | None = None,
+    current_page_dir: str = "",
+    local_ids: set[str] | None = None,
 ) -> str:
-    """為列表頁與家族專頁共用同一套卡片產生邏輯，維持一致的 Lite Embed 與 SEO 結構。"""
+    """為列表頁與家族專頁共用同一套卡片產生邏輯，維持一致的 Lite Embed、學習路徑與 SEO 結構。"""
     cards = []
     tag_map = tag_map or {}
+    local_ids = local_ids if local_ids is not None else {m["id"] for m in moves}
     for m in moves:
         fam = family_map[m["family"]]
         step_str = f"Step {m['step']:02d}/100"
@@ -128,6 +277,7 @@ def build_cards_html(
             if tag_labels
             else ""
         )
+        path_html = build_path_html(m, move_index, next_map, current_page_dir, local_ids)
         back_link_html = (
             f'<a class="family-step-meta" href="{html.escape(list_back_url)}#{html.escape(m["id"])}">總表 ↗</a>'
             if list_back_url
@@ -143,7 +293,11 @@ def build_cards_html(
               </div>
               <h3 class="glossary-card-title">
                 <a href="#{html.escape(m['id'])}">{html.escape(m['name'])}</a>
-              </h3>{card_tags_html}
+              </h3>{card_tags_html}{path_html}
+            </div>
+            <div class="card-practice-row">
+              <button type="button" class="practice-toggle-btn" data-toggle="practiced" data-move-id="{html.escape(m['id'])}" aria-pressed="false">○ 已練</button>
+              <button type="button" class="practice-toggle-btn" data-toggle="saved" data-move-id="{html.escape(m['id'])}" aria-pressed="false">☆ 收藏</button>
             </div>
             <div class="glossary-card-actions">
               <button type="button" class="yt-toggle-btn" data-yt-id="{html.escape(m['youtubeId'])}" data-list-id="{html.escape(m['playlistId'])}" data-title="{html.escape(m['name'])}" aria-expanded="false">▶ 觀看示範</button>
@@ -195,7 +349,21 @@ def build_jsonld_html(title: str, description: str, page_url: str, series_label:
     )
 
 
-def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url: str, series_label: str, families: list, moves: list, grid_id: str, tags: list | None = None) -> None:
+def render_page(
+    target_html: Path,
+    prefix: str,
+    title: str,
+    desc: str,
+    page_url: str,
+    series_label: str,
+    families: list,
+    moves: list,
+    grid_id: str,
+    tags: list | None = None,
+    move_index: dict | None = None,
+    next_map: dict | None = None,
+    current_page_dir: str = "",
+) -> None:
     family_map = {f["id"]: f for f in families}
     tag_map = {t["id"]: t for t in (tags or [])}
     content = target_html.read_text(encoding="utf-8")
@@ -203,8 +371,120 @@ def render_page(target_html: Path, prefix: str, title: str, desc: str, page_url:
     content = replace_block(content, f"{prefix}_FILTERS", build_filters_html(families, moves, f"{series_label} 群組篩選"))
     if tags:
         content = replace_block(content, f"{prefix}_TAG_FILTERS", build_tag_filters_html(tags, moves, f"{series_label} 互動機制標籤篩選"))
-    content = replace_block(content, f"{prefix}_CARDS", build_cards_html(moves, family_map, grid_id, tag_map=tag_map))
+    content = replace_block(
+        content,
+        f"{prefix}_CARDS",
+        build_cards_html(
+            moves,
+            family_map,
+            grid_id,
+            tag_map=tag_map,
+            move_index=move_index,
+            next_map=next_map,
+            current_page_dir=current_page_dir,
+        ),
+    )
     target_html.write_text(content, encoding="utf-8")
+
+
+def build_family_skill_path_html(
+    fam: dict,
+    kind: str,
+    sections: list,
+    move_index: dict,
+    next_map: dict,
+    all_family_map: dict,
+) -> str:
+    """為家族專頁產生學習路徑地圖：跨家族前置／延伸連結＋家族內部衍生鏈＋抽卡直達連結。"""
+    fam_id = fam["id"]
+    primary_series = "on2-pw" if kind == "partnerwork" else "on2-fw"
+    primary_moves = sections[0]["moves"] if sections else []
+    primary_ids = {m["id"] for m in primary_moves}
+    local_ids = {m["id"] for s in sections for m in s["moves"]}
+
+    prereq_families: set[str] = set()
+    next_families: set[str] = set()
+    for m in primary_moves:
+        for pid in m.get("prerequisites", []):
+            pfam = move_index[pid]["move"]["family"]
+            if pfam != fam_id:
+                prereq_families.add(pfam)
+        for nid in next_map.get(m["id"], []):
+            nfam = move_index[nid]["move"]["family"]
+            if nfam != fam_id:
+                next_families.add(nfam)
+
+    # 僅挑出「在本家族主系列內有後續動作」的節點，組裝精簡的家族內遞進列
+    chain_rows = []
+    for m in primary_moves:
+        internal_nexts = [nid for nid in next_map.get(m["id"], []) if nid in primary_ids]
+        if not internal_nexts:
+            continue
+        src_href = f"#{m['id']}" if m["id"] in local_ids else resolve_move_href(m["id"], move_index, f"salsa/families/{fam_id}", local_ids)
+        next_chips = []
+        for nid in internal_nexts:
+            nm = move_index[nid]["move"]
+            n_href = f"#{nid}" if nid in local_ids else resolve_move_href(nid, move_index, f"salsa/families/{fam_id}", local_ids)
+            next_chips.append(
+                f'<a class="path-chip path-chip--next" href="{html.escape(n_href)}">#{nm["step"]:02d} {html.escape(nm["name"])}</a>'
+            )
+        chain_rows.append(
+            f'          <div class="family-chain-row">'
+            f'<a class="path-chip path-chip--prereq" href="{html.escape(src_href)}">#{m["step"]:02d} {html.escape(m["name"])}</a>'
+            f'<span class="family-chain-arrow" aria-hidden="true">→</span>'
+            f'<div class="card-path-chips">{"".join(next_chips)}</div>'
+            f'</div>'
+        )
+
+    cross_blocks = []
+    if prereq_families:
+        links = "".join(
+            f'<a class="family-nav-pill" href="../{html.escape(fid)}/">← {html.escape(all_family_map[fid]["label"])}</a>'
+            for fid in sorted(prereq_families)
+            if fid in all_family_map
+        )
+        cross_blocks.append(
+            f'          <div class="family-cross-group">'
+            f'<span class="card-path-label">跨家族前置</span>'
+            f'<div class="card-path-chips">{links}</div></div>'
+        )
+    if next_families:
+        links = "".join(
+            f'<a class="family-nav-pill" href="../{html.escape(fid)}/">{html.escape(all_family_map[fid]["label"])} →</a>'
+            for fid in sorted(next_families)
+            if fid in all_family_map
+        )
+        cross_blocks.append(
+            f'          <div class="family-cross-group">'
+            f'<span class="card-path-label">延伸家族</span>'
+            f'<div class="card-path-chips">{links}</div></div>'
+        )
+
+    chains_html = (
+        '        <div class="family-chain-list">\n' + "\n".join(chain_rows) + "\n        </div>\n"
+        if chain_rows
+        else '        <p class="family-path-empty">此家族目前以獨立風格動作為主，未強制設定單一先後順序；可依個人偏好挑選或交給抽卡工具隨機練習。</p>\n'
+    )
+    cross_html = (
+        '        <div class="family-cross-links">\n' + "\n".join(cross_blocks) + "\n        </div>\n"
+        if cross_blocks
+        else ""
+    )
+
+    practice_href = f"../../practice/?series={primary_series}&family={fam_id}&mode=path"
+    return (
+        '      <section class="family-skill-path" aria-label="本家族學習路徑">\n'
+        '        <div class="family-skill-path-header">\n'
+        '          <div>\n'
+        '            <div class="family-guide-label">SKILL PATH · 學習路徑地圖</div>\n'
+        '            <h2 class="family-skill-path-title">本家族前後關係與延伸方向</h2>\n'
+        '          </div>\n'
+        f'          <a class="family-banner-link" href="{html.escape(practice_href)}">🎲 用此家族抽卡練習 →</a>\n'
+        '        </div>\n'
+        + cross_html
+        + chains_html
+        + '      </section>\n'
+    )
 
 
 def build_family_page(
@@ -215,6 +495,8 @@ def build_family_page(
     prev_fam: dict | None,
     next_fam: dict | None,
     tag_map: dict | None = None,
+    move_index: dict | None = None,
+    next_map: dict | None = None,
 ) -> None:
     """生成單一動作家族專頁 /salsa/families/<family-id>/index.html（保留總表，額外提供專攻練習視圖）。"""
     fam_id = fam["id"]
@@ -324,6 +606,14 @@ def build_family_page(
 
     # 各拍點／系列卡片區塊
     family_map = {fam_id: fam}
+    all_family_map = {af["id"]: af for af in all_families}
+    local_ids = {m["id"] for s in sections for m in s["moves"]}
+    page_dir = f"salsa/families/{fam_id}"
+    skill_path_html = (
+        build_family_skill_path_html(fam, kind, sections, move_index, next_map, all_family_map)
+        if move_index and next_map
+        else ""
+    )
     sections_html_parts = []
     for s in sections:
         cards_html = build_cards_html(
@@ -333,6 +623,10 @@ def build_family_page(
             list_back_url=s["list_url"],
             series_badge=s["short_label"],
             tag_map=tag_map,
+            move_index=move_index,
+            next_map=next_map,
+            current_page_dir=page_dir,
+            local_ids=local_ids,
         )
         sections_html_parts.append(
             f"""      <section id="{html.escape(s['anchor'])}" aria-label="{html.escape(s['series_label'])}">
@@ -410,6 +704,7 @@ def build_family_page(
         <div class="nav-links">
           <a href="../../../dance/" class="nav-link">Dance 雙人舞專區</a>
           <a href="../../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="../../practice/" class="nav-link">🎲 練舞抽卡</a>
           <a href="../" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🗂️ 動作家族</a>
           <a href="../../on2/footwork/" class="nav-link">🦶 On2 百式</a>
           <a href="../../on2/partnerwork/" class="nav-link">🤝 Partnerwork</a>
@@ -448,6 +743,7 @@ def build_family_page(
       </section>
 
 {guide_html}
+{skill_path_html}
 {chr(10).join(sections_html_parts)}
 
       <nav class="family-nav-section" aria-label="其他 Salsa 動作家族導覽">
@@ -474,6 +770,7 @@ def build_family_page(
     </div>
   </main>
 
+  <script src="../../practice-store.js"></script>
   <script src="../../glossary.js"></script>
   <script defer src="https://events.vercount.one/js"></script>
 </body>
@@ -571,6 +868,7 @@ def build_families_index_page(fw_entries: list, pw_entries: list) -> None:
         <div class="nav-links">
           <a href="../../dance/" class="nav-link">Dance 雙人舞專區</a>
           <a href="../" class="nav-link">📖 Salsa 總覽</a>
+          <a href="../practice/" class="nav-link">🎲 練舞抽卡</a>
           <a href="./" class="nav-link active" style="color: var(--accent-warm); font-weight: 700;">🗂️ 動作家族</a>
           <a href="../on2/footwork/" class="nav-link">🦶 On2 百式</a>
           <a href="../on2/partnerwork/" class="nav-link">🤝 Partnerwork</a>
@@ -644,6 +942,7 @@ def build_families_index_page(fw_entries: list, pw_entries: list) -> None:
 
 def main() -> None:
     data = json.loads(MOVES_JSON.read_text(encoding="utf-8"))
+    move_index, next_map = build_skill_path_index(data)
 
     render_page(
         REPO_ROOT / "salsa" / "on2" / "footwork" / "index.html",
@@ -655,6 +954,9 @@ def main() -> None:
         data["footworkFamilies"],
         data["footworkMoves"],
         "on2-footwork-grid",
+        move_index=move_index,
+        next_map=next_map,
+        current_page_dir="salsa/on2/footwork",
     )
 
     render_page(
@@ -668,6 +970,9 @@ def main() -> None:
         data["partnerworkMoves"],
         "on2-partnerwork-grid",
         tags=data.get("partnerworkTags", []),
+        move_index=move_index,
+        next_map=next_map,
+        current_page_dir="salsa/on2/partnerwork",
     )
 
     render_page(
@@ -680,6 +985,9 @@ def main() -> None:
         data["footworkFamilies"],
         data["on1FootworkMoves"],
         "on1-footwork-grid",
+        move_index=move_index,
+        next_map=next_map,
+        current_page_dir="salsa/on1/footwork",
     )
 
     # 組裝並生成 10 個 Footwork 家族與 3 個 Partnerwork 家族專頁
@@ -751,6 +1059,8 @@ def main() -> None:
             prev_fam,
             next_fam,
             tag_map=pw_tag_map if entry["kind"] == "partnerwork" else None,
+            move_index=move_index,
+            next_map=next_map,
         )
 
     build_families_index_page(fw_entries, pw_entries)
