@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "ReviewLatch：唯讀歷史稽核與 Fail-Closed 合併門禁資料流",
+    "viewBox": [1072, 540],
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "readonly-audit",
+        "label": "唯讀 X-Ray 稽核鏈",
+        "focus": ["gh_api", "collector", "evaluator", "audit_report"],
+        "note": "透過 gh api argv 採集合併時刻快照，60s 早停護欄避免漏頁與 search 一致性誤差。"
+      },
+      {
+        "id": "untrusted-input",
+        "label": "非信任評論與防偽層",
+        "focus": ["pr_comments", "sanitizer", "evaluator", "gate_decision"],
+        "note": "攔截 NFKC 混淆字、隱藏 HTML 註解、@codex 與 /gemini 觸發指令及偽造收據。"
+      },
+      {
+        "id": "guarded-write",
+        "label": "顯式寫入與雙讀鎖",
+        "focus": ["policy", "gate_decision", "publish_status", "guarded_merge"],
+        "note": "預設 dry-run；執行合併前重讀完整雙快照並帶入預期 head SHA，逾時絕不重試。"
+      }
+    ]
+  },
+  "stages": [
+    { "label": "GitHub 來源" },
+    { "label": "證據採集" },
+    { "label": "純函式決策" },
+    { "label": "稽核與判定" },
+    { "label": "顯式寫入" }
+  ],
+  "nodes": [
+    { "id": "gh_api", "type": "external", "label": "REST / GraphQL", "sublabel": "PR · checks", "stage": 0, "row": 0, "width": 134, "tag": "gh api argv", "brand": "github" },
+    { "id": "pr_comments", "type": "external", "label": "PR 評論與 Thread", "sublabel": "非信任邊界", "stage": 0, "row": 2, "width": 134, "tag": "untrusted" },
+    { "id": "collector", "type": "backend", "label": "src/github.ts", "sublabel": "60s 早停 · 雙讀", "stage": 1, "row": 1, "width": 134, "tag": "commit_id: null 哨兵" },
+    { "id": "policy", "type": "security", "label": "reviewlatch.json", "sublabel": "Pinned App ID", "stage": 2, "row": 0, "width": 134, "tag": "Schema v1" },
+    { "id": "evaluator", "type": "backend", "label": "gate.ts · history.ts", "sublabel": "零 I/O 純函式", "stage": 2, "row": 1, "width": 144, "tag": "HEAD == reviewed" },
+    { "id": "sanitizer", "type": "security", "label": "review-loop.ts", "sublabel": "防偽與收據", "stage": 2, "row": 2, "width": 134, "tag": "agy-review-state:v1" },
+    { "id": "audit_report", "type": "database", "label": "audit-history 報告", "sublabel": "25 repo / 500 PR", "stage": 3, "row": 0, "width": 134, "tag": "read-only JSON" },
+    { "id": "gate_decision", "type": "security", "label": "Decision / Reasons", "sublabel": "326/326 對抗測試", "stage": 3, "row": 2, "width": 134, "tag": "en / zh / id" },
+    { "id": "publish_status", "type": "cloud", "label": "Commit Status", "sublabel": "先 pending", "stage": 4, "row": 0, "width": 134, "tag": "含 PR 編號", "brand": "github-actions" },
+    { "id": "guarded_merge", "type": "backend", "label": "mergePullRequest", "sublabel": "--expect-head", "stage": 4, "row": 2, "width": 134, "tag": "絕不自動重試" }
+  ],
+  "flows": [
+    { "id": "api-to-collector", "from": "gh_api", "to": "collector", "label": "分頁原始資料", "classification": "GitHub API", "variant": "emphasis" },
+    { "id": "comments-to-collector", "from": "pr_comments", "to": "collector", "label": "thread 與評論", "classification": "untrusted", "variant": "security" },
+    { "id": "collector-to-eval", "from": "collector", "to": "evaluator", "label": "凍結快照", "classification": "verified", "variant": "emphasis", "route": "straight", "labelDy": -26 },
+    { "id": "collector-to-san", "from": "collector", "to": "sanitizer", "label": "原始 Markdown", "classification": "untrusted", "variant": "security" },
+    { "id": "policy-to-eval", "from": "policy", "to": "evaluator", "label": "策略規則", "classification": "trusted", "variant": "security", "fromSide": "bottom", "toSide": "top", "labelDy": 20 },
+    { "id": "san-to-eval", "from": "sanitizer", "to": "evaluator", "label": "驗證後收據", "classification": "sanitized", "variant": "default", "fromSide": "top", "toSide": "bottom", "labelDy": -20 },
+    { "id": "eval-to-audit", "from": "evaluator", "to": "audit_report", "label": "歷史缺口", "classification": "telemetry", "variant": "dashed" },
+    { "id": "eval-to-decision", "from": "evaluator", "to": "gate_decision", "label": "判定理由", "classification": "decision", "variant": "emphasis" },
+    { "id": "decision-to-status", "from": "gate_decision", "to": "publish_status", "label": "顯式 --publish", "classification": "write", "variant": "dashed" },
+    { "id": "decision-to-merge", "from": "gate_decision", "to": "guarded_merge", "label": "顯式 --execute", "classification": "write", "variant": "security", "route": "straight", "labelDy": 48 }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "25-Repo / 500-PR 實證基準",
+      "items": [
+        "Baseline 僅 14.2% (71/500) 零缺口，43.0% (215/500) 含人類審查缺口",
+        "57 筆未解 Thread 中有 44 筆 (77.2%) 已在 HEAD 取得 APPROVED",
+        "28 筆 staleReview 中有 20 筆 (71.4%) 集中在 AI tooling 族群"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "實測抓到的邊界缺陷",
+      "items": [
+        "Force-push GC 導致 REST 回傳 commit_id: null，初版 fail-closed 中止",
+        "修為 UNKNOWN_COMMIT_SHA 哨兵：APPROVED 不放行，阻斷審查仍保留",
+        "4 輪紅藍對抗強化 14 檔，326/326 測試通過且 0% 誤報"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "單一責任分層",
+      "items": [
+        "純函式核心 zero I/O，支援離線重播與 Node >=18 / Bun >=1.4.2 雙執行",
+        "Unpinned classic statuses (35.8%) 列為遙測而非預設誤殺",
+        "GitHub Branch Protection 仍是伺服器端最終權威"
+      ]
+    }
+  ]
+}

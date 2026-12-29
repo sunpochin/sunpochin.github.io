@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "三件式自建 Harness：跨數天自主衝刺與安全停損工作流",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "orient-and-handoff",
+        "label": "定向實作與無損交接",
+        "focus": ["onboard", "implement", "handoff", "hook", "radar"],
+        "note": "方法論指導最小改動，Compaction Guard 錨點與 Radar 讓跨 session 續跑零搜檔開銷。"
+      },
+      {
+        "id": "review-and-gate",
+        "label": "審查收據與交付門禁",
+        "focus": ["radar", "review_loop", "gate_check", "human_merge"],
+        "note": "以 GitHub agy-review-state:v1 收據作為輪次真相，鎖定 HEAD SHA 交由人類授權。"
+      },
+      {
+        "id": "stop-and-protect",
+        "label": "受保護狀態與 3 輪停損",
+        "focus": ["radar", "protected", "review_loop", "stop_loss", "escalate"],
+        "note": "WAITING_USER、BLOCKED_GATE 與 3 輪停損一律停在安全閘門，絕不盲目續跑。"
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "playbook", "label": "方法論與交接錨點" },
+    { "id": "continuity", "label": "連續層 · session-radar" },
+    { "id": "gate", "label": "門禁與授權 · reviewlatch" },
+    { "id": "exceptions", "label": "受保護狀態與停損", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "orient", "label": "定向與實作", "fromCol": 0, "toCol": 1 },
+    { "id": "handoff_phase", "label": "交接與續跑", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "deliver", "label": "審查與交付", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "radar_group", "label": "O(1) 探索與安全分類", "lane": "continuity", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "stop_group", "label": "Fail-Closed 保護閘門", "lane": "exceptions", "fromCol": 3, "toCol": 4, "variant": "security" }
+  ],
+  "mainPath": ["onboard", "implement", "handoff", "hook", "radar", "review_loop", "gate_check", "human_merge"],
+  "nodes": [
+    { "id": "onboard", "lane": "playbook", "col": 0, "width": 124, "type": "frontend", "label": "awm-onboarding", "sublabel": "讀 AGENTS.md 與入口" },
+    { "id": "implement", "lane": "playbook", "col": 1, "width": 124, "type": "backend", "label": "awm-debugging", "sublabel": "最小改動與測試驗證" },
+    { "id": "handoff", "lane": "playbook", "col": 2, "width": 130, "type": "database", "label": "SHA-256 錨點", "sublabel": "Compaction Guard", "tag": "rev pin" },
+    { "id": "hook", "lane": "continuity", "col": 2, "width": 144, "type": "messagebus", "label": "auto_archive_hook", "sublabel": "Stop / SessionStart", "tag": "<1ms O(1)", "brand": "python" },
+    { "id": "radar", "lane": "continuity", "col": 3, "width": 144, "type": "backend", "label": "resume_paused.py", "sublabel": "6 態分類 · 0.1s 掃描", "tag": "SSRF 防護", "brand": "python" },
+    { "id": "protected", "lane": "continuity", "col": 4, "width": 138, "type": "security", "label": "WAITING / BLOCKED", "sublabel": "預設不批次續跑" },
+    { "id": "review_loop", "lane": "gate", "col": 3, "width": 138, "type": "security", "label": "跨模型 PR 審查", "sublabel": "agy-review-state:v1", "tag": "max 3 rounds", "brand": "github" },
+    { "id": "gate_check", "lane": "gate", "col": 4, "width": 142, "type": "security", "label": "reviewlatch gate", "sublabel": "0 未解 · HEAD 雙讀鎖", "tag": "fail-closed", "brand": "github-actions" },
+    { "id": "human_merge", "lane": "gate", "col": 5, "width": 132, "type": "external", "label": "授權合併 / 發布", "sublabel": "GitHub Ruleset 把關" },
+    { "id": "stop_loss", "lane": "exceptions", "col": 3, "width": 134, "type": "security", "label": "3 輪停損 → idle", "sublabel": "disputed / 額度異常" },
+    { "id": "escalate", "lane": "exceptions", "col": 4, "width": 124, "type": "external", "label": "待人類決策", "sublabel": "零靜默繞過" }
+  ],
+  "edges": [
+    { "from": "onboard", "to": "implement", "label": "定向完成" },
+    { "from": "implement", "to": "handoff", "label": "達上下文門檻", "variant": "emphasis" },
+    { "from": "handoff", "to": "hook", "label": "relay 事件", "variant": "dashed" },
+    { "from": "hook", "to": "radar", "label": "掃描葉節點", "variant": "emphasis" },
+    { "from": "radar", "to": "review_loop", "label": "PAUSED_* 續跑", "variant": "emphasis" },
+    { "from": "review_loop", "to": "gate_check", "label": "收據 clean", "variant": "security" },
+    { "from": "gate_check", "to": "human_merge", "label": "ready=true", "variant": "emphasis" },
+    { "from": "radar", "to": "protected", "label": "含閘門訊號", "variant": "security", "role": "error" },
+    { "from": "review_loop", "to": "stop_loss", "label": "round >= 3", "variant": "security", "role": "error" },
+    { "from": "stop_loss", "to": "escalate", "label": "回報摘要", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "三層單一真相來源",
+      "items": [
+        "行為層：5 套零依賴文字手冊；連續層：0.1s / 0 探索 tokens",
+        "門禁層：純函式 PR 狀態機 + 跨模型審查輪次收據"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "離線合成基準（23 地雷 + 13 對照）",
+      "items": [
+        "裸 Agent：2/23 (8.7%) 攔截、4/13 誤報 (F1 13.8%)",
+        "Harness：23/23 (100%) 攔截、0/13 誤報 (確定性不變量)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "人類控制與相容邊界",
+      "items": [
+        "Compaction Guard 為選配宿主伴侶，不耦合核心 CLI",
+        "合併、發布與破壞性指令永遠留給人類與 Ruleset"
+      ]
+    }
+  ]
+}

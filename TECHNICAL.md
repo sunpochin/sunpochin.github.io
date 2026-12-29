@@ -722,9 +722,29 @@ life/
 
 ---
 
-## 28. Salsa Skill Path 學習路徑與練舞抽卡專頁 (`/salsa/practice/` + `salsa/practice-store.js`)
+## 28. 2026 技術深度長文與 Archify 互動架構圖專區 (`/work/deep-dives/`，#124)
 
 ### 28.1 設計決策
+1. **專區分層與零額外建置步驟**：
+   - 新增 `/work/deep-dives/` 總覽頁、共用樣式表 `styles.css` 與三篇深度長文（`family-health-note-rls-edge-security.html`、`reviewlatch-empirical-oss-audit.html`、`three-piece-agent-harness.html`），延續全站純靜態 HTML 與 Clean Editorial Slate 設計系統，不引入額外前端框架或建置相依。
+   - 三張互動式架構圖以 `archify` 產製並同時保留typed JSON 原始規格與 standalone `.html` 產出於 `/work/deep-dives/diagrams/`，皆通過 `--quality showcase` 9/9 驗證與無頭瀏覽器 `visual-check`；文章頁採同源 `loading="lazy"` `<iframe>` 嵌入並附全螢幕連結（不受限於僅針對 YouTube 的 Lite Embed 規範，初次載入零外部網路請求）。
+2. **語系與證據誠實原則**：
+   - Archify 內建 Viewer UI 僅支援 `en` 與 `zh-CN`，故省略 `meta.locale` 並在文章圖說與頁尾明確揭露固定按鈕文字回退為英文，以確保繁體中文內容與精確技術識別碼不被誤標或混雜。
+   - ReviewLatch 實證文章先以已驗證的 25-repo / 500-PR 基準上架並預留 `[KH-2]` 佔位區，隨後依 `reviewlatch` PR #35（`docs/empirical-150-audit.md` 與 `docs/data/empirical-150-summary.json`）補齊 **149 / 150 倉（2,980 筆 PR）** 實測數據、8 大生態系分層表與 `review.user: null`／`POST /graphql -i` 配額標頭發現，同時保留 25-repo 欄位作為對照基準不覆寫；三件式 Harness 文章亦明列離線合成基準之驗證界線。
+   - 依全站 SEO／AIEO 規範維持公開可索引，同步更新 `work/index.html` 入口連結、`sitemap.xml` 與 `llms.txt`（各文章皆含 canonical、Open Graph 與 Schema.org `TechArticle` / `BreadcrumbList` JSON-LD）。
+
+### 28.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **一併提交 `.visual-check.*` 截圖與 JSON sidecar** | 單次驗證會產生 18 個、逾 3 MB 的臨時 PNG/JSON 產物，會無謂膨脹靜態站 repo；僅保留可重現的 JSON 規格與正式交付 HTML。 |
+| **直接複製 `work/index.html` 中已過期的 Cloudflare Worker 舊敘事** | 查證 `family-health-note/TECHNICAL.md` 與 `blood-pressure-notifier/index.ts` 後確認舊 Worker 已於 2026-09-07 停用、共用 Telegram 群組於 2026-10-09 退場；新長文必須以實際原始碼為準。 |
+| **將 `archify` `meta.locale` 設為 `zh-CN`** | 會讓繁體中文架構圖混入簡體 Viewer UI 按鈕與錯置 `<html lang="zh-CN">`，不如省略並誠實揭露英文固定 UI 回退。 |
+
+---
+
+## 29. Salsa Skill Path 學習路徑與練舞抽卡專頁 (`/salsa/practice/` + `salsa/practice-store.js`)
+
+### 29.1 設計決策
 1. **Single Source of Truth + 建置期 DAG 驗證**：
    - `salsa/moves.json` 僅儲存正向 `prerequisites`（限定同系列）與跨系列鏡像對應 `relatedMoves`（避免將 `partner-mirror` 鏡像練習誤標為硬性前置條件）。
    - `scripts/build-glossary.py` 自動反向算出 `nextMoves`，並驗證所有 ID 存在、無自我引用且透過 DFS 確保為有向無環圖（DAG），再以 `posixpath.relpath` 產生跨頁相對連結渲染至總表卡片與 13 個 `/salsa/families/*` 學習路徑地圖。
@@ -734,7 +754,7 @@ life/
    - 「照學習路徑遞進」模式會依據 DAG 拓撲深度優先從篩選池抽出具有直接前後關係的動作鏈；若範圍內尚無串聯邊（如 `classic-style`），誠實顯示提示並退回隨機搭配。
    - 全程恪遵 Lite YouTube Embed（點擊播放才載入 `youtube-nocookie.com`）與 SEO/AIEO 公開索引規範（完整 `canonical`、`Open Graph`、`WebApplication` + `BreadcrumbList` JSON-LD，同步 `sitemap.xml` 與 `llms.txt`）。
 
-### 28.2 排除的替代方案 (Rejected Alternatives)
+### 29.2 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
 | **在 `moves.json` 同時手寫 `prerequisites` 與 `nextMoves`** | 雙向手寫極易出現單邊漏改或不同步，改由 `build-glossary.py` 與 `practice.js` 反向計算更可靠。 |
