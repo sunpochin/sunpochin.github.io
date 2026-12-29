@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  向下相容之 Sitemap 入口（等同 sitemap_index.xml）
-  為何保留 sitemap.xml 並改為 sitemapindex 格式：
-  GitHub Pages 為純靜態託管，無法對 sitemap.xml 設定 HTTP 301 重定向至 sitemap_index.xml；
-  將原 sitemap.xml 轉為合法的 <sitemapindex> 可確保既有的 Google Search Console 舊提交設定不中斷，
-  並立即自動發現 sitemap-main.xml 與包含 616 篇文章的 sitemap-flamenco.xml。
+  向下相容之全站 Sitemap Index（與 sitemap_index.xml 同步）
+  為何保留 sitemap.xml 並改為 sitemapindex：
+  GitHub Pages 無法針對 sitemap.xml 設定 HTTP 301 重定向，將原檔升級為合法的 <sitemapindex>
+  可確保既有已提交至 Search Console 的 sitemap.xml 不中斷並立即解鎖 616 篇 Flamenco 文章。
 -->
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://sunpochin.github.io/sitemap-main.xml</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://sunpochin.github.io/sitemap-flamenco.xml</loc>

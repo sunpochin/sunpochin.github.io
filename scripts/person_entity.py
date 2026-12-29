@@ -99,6 +99,9 @@ def audit_site_jsonld(repo_root: Path) -> int:
         rel = html_path.relative_to(repo_root).as_posix()
         if rel.endswith("_template.html"):
             continue
+        # 跳過 Archify 自動產製的獨立互動架構圖嵌入頁（由深度長文以 iframe 引用，重跑 archify 會覆寫手改內容）
+        if rel.startswith("work/deep-dives/diagrams/"):
+            continue
         txt = html_path.read_text(encoding="utf-8")
         # 跳過純 meta refresh 跳轉 stub 頁
         if 'http-equiv="refresh"' in txt.lower():

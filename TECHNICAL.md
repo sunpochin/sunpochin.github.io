@@ -599,6 +599,15 @@ life/
 | **純客戶端 `fetch('moves.json')` 動態渲染詞條** | 部分輕量爬蟲與 AI 檢索器不會等待非同步 JS 渲染，將導致 100 招舞步名稱無法被穩定收錄。 |
 | **在頁面初始靜態放置 100 個 YouTube `<iframe>`** | 會觸發數十 MB 的播放器腳本與追蹤請求，嚴重拖慢手機首屏載入。 |
 
+### 22.3 動作家族專頁升級 (`/salsa/families/*` — Issue #114)
+1. **雙軌並存架構**：完整保留既有的百式總表（`/salsa/on2/footwork/` 100 招等），並由同一份 `salsa/moves.json` 與 `scripts/build-glossary.py` 自動額外生成 13 個動作家族專頁（10 Footwork + 3 Partnerwork）與總覽頁 `/salsa/families/`。
+2. **UI/UX 與內容厚度**：
+   - 於 `moves.json` 家族定義中新增 `focus`、`music`、`practiceTip` 三項導讀欄位，避免空殼頁。
+   - 若該家族同時具備 On2 與 On1 詞條（如 Suzy Q、Pachanga、Flare），同頁分區並列方便跨拍點對照。
+   - 補齊 `.glossary-card` 的 `scroll-margin-top`，並於 `salsa/glossary.js` 將篩選狀態寫回 URL（`?family=&q=`），避免從家族專頁返回時遺失狀態。
+   - 每頁 `og:image` 指向代表動作影片縮圖（`i.ytimg.com/vi/<id>/hqdefault.jpg`），提升 LINE / IG 社群分享預覽品質。
+3. **排除將 149 招直接全數拆成獨立單招頁**：目前單招層級僅有影片與 Step 編號、尚未撰寫逐招文字拆解，直接拆成 149 頁對活人 UX 反而造成頻繁跳頁，且易被判定為 Thin Content；改以 13 個高厚度家族頁（Topic Hubs）兼顧主題練習、On2/On1 對照與 SEO/GEO 權重集中。
+
 ---
 
 ## 23. 雙人舞部落格站內遷移架構 (`/dance/blog/` + `scripts/build-blog.py`)
@@ -674,19 +683,78 @@ life/
 
 ---
 
-## 26. SEO / AIEO Phase 1：基礎爬蟲解鎖與舊站權重移轉（Issues #104–#108）
+## 26. `/dance/` 頂部 2026 年度 Salsa 音樂獎票選焦點入口
 
-### 26.1 問題背景
-完成 616 篇 `/flamenco/` 典藏搬遷後，全站突破 710 個公開頁面，但仍存在五大搜尋與 AI 爬蟲瓶頸：
+### 26.1 背景與目標
+為即將展開的「2026 年度 Salsa 音樂獎票選」（`https://salsa-awards-2026.pages.dev/`，期間 `2026.12.22 – 12.31`）在 `/dance/` 入口頁提供最明顯且直覺的首屏導流，確保桌面與手機訪客進站第一眼即能掌握票選亮點並點擊投票。
+
+### 26.2 設計決策
+1. **雙重曝光入口（非 Sticky 頂端快訊條 ＋ `<main>` 最上方高對比焦點大卡）**：
+   - 於 `<body>` 最頂端、sticky `.site-header` 之外放置 `.awards-top-ribbon`，讓訪客在頁首（y=0）立即看到投票時間與 CTA，同時避免捲動時長期佔用手機固定導覽列的可視高度。
+   - 於 `<main class="main-content life-main">` 最上方放置深墨底金邊的 `.awards-spotlight-card`（整卡單一 `<a>` 連結），清楚呈現 50 首精選、選出 Top 3、免登入邊聽邊投、IG 限動黑膠圖卡與 2027.01.03 揭曉時間。
+2. **樣式隔離（僅修改 `dance/styles.css`）**：
+   - 新增樣式與 `.life-main` 微調全部限定於 `dance/styles.css`，不更動全站共用 `styles.css`，並支援 `@media (max-width: 720px)` RWD 與 `@media (prefers-reduced-motion: reduce)` 無障礙降噪。
+
+### 26.3 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **將活動快訊條放進 sticky `.site-header` 內** | `styles.css` 將 `.site-header` 設為 `position: sticky; top: 0;`，塞入快訊條會在手機捲動瀏覽下方清單時長期遮擋過多螢幕高度。 |
+| **僅做成一般 `.life-link-item` 列表項** | 與下方常駐連結視覺同質化，在活動期間缺乏足夠的辨識度與倒數／獎勵提示。 |
+
+---
+
+## 27. Partnerwork 雙軌分類架構：主家族 + 八大互動機制標籤 (`salsa/moves.json` + `docs/ai/salsa-glossary.md`)
+
+### 27.1 設計決策
+1. **為何採用「主家族（Single Family）＋ 八大互動標籤（Multi-Tag）」雙軌制**：
+   - 雙人動作往往跨越多種力學機制（例如 `Copa Right Turn` 既是 Right Turn 又是 `#6 Check` 與 `#7 Counter Balance`；`Shadow Titanic` 同時涉及 `#1 Position`、`#2 旋轉`、`#4 換手` 與 `#5 手位高度`）。
+   - 保留現有 3 大主家族（`right-turn`、`left-turn`、`foundation-cbl`）確保已建立的 `/salsa/families/<id>/` SEO 專頁網址完全不變（Zero Breaking URLs），同時在 `salsa/moves.json` 新增 `partnerworkTags`（參照 Martin Hong《Salsa 雙人的基本規則－框架》八大互動維度：`position`、`turn-spin`、`cbl`、`hand-change`、`hand-height`、`check`、`counter-balance`、`leader-turn`）。
+2. **多維交集篩選與角色提示**：
+   - `salsa/glossary.js` 支援主群組 × 互動標籤（可複選 AND 交集）× 關鍵字搜尋，並同步至網址 `?family=...&tags=...&q=...`。
+   - 選取單一互動標籤時，`.tag-banner` 會動態顯示對應的 **Leader 練習重點** 與 **Follower 練習重點**。
+   - `scripts/build-glossary.py` 亦將標籤寫入卡片 `.card-tags` 與 Schema.org `DefinedTerm` 描述，提升 AI 與搜尋引擎索引完整度。
+
+### 27.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **直接拆掉 `foundation-cbl`、改為 6 個單選主群組** | 會讓 `/salsa/families/foundation-cbl/` 網址失效，且像 `Copa Right Turn` 仍無法同時出現在「右轉」與「Check」篩選結果中。 |
+| **僅在 `docs/ai/salsa-glossary.md` 紀錄原則、不實作前端篩選** | 使用者無法直接在 `/salsa/on2/partnerwork/` 快速找出所有含 Check、Counter Balance 或 Leader 自轉的雙人招式。 |
+
+---
+
+## 28. 2026 技術深度長文與 Archify 互動架構圖專區 (`/work/deep-dives/`，#124)
+
+### 28.1 設計決策
+1. **專區分層與零額外建置步驟**：
+   - 新增 `/work/deep-dives/` 總覽頁、共用樣式表 `styles.css` 與三篇深度長文（`family-health-note-rls-edge-security.html`、`reviewlatch-empirical-oss-audit.html`、`three-piece-agent-harness.html`），延續全站純靜態 HTML 與 Clean Editorial Slate 設計系統，不引入額外前端框架或建置相依。
+   - 三張互動式架構圖以 `archify` 產製並同時保留typed JSON 原始規格與 standalone `.html` 產出於 `/work/deep-dives/diagrams/`，皆通過 `--quality showcase` 9/9 驗證與無頭瀏覽器 `visual-check`；文章頁採同源 `loading="lazy"` `<iframe>` 嵌入並附全螢幕連結（不受限於僅針對 YouTube 的 Lite Embed 規範，初次載入零外部網路請求）。
+2. **語系與證據誠實原則**：
+   - Archify 內建 Viewer UI 僅支援 `en` 與 `zh-CN`，故省略 `meta.locale` 並在文章圖說與頁尾明確揭露固定按鈕文字回退為英文，以確保繁體中文內容與精確技術識別碼不被誤標或混雜。
+   - ReviewLatch 實證文章先以已驗證的 25-repo / 500-PR 基準上架並預留 `[KH-2]` 佔位區，隨後依 `reviewlatch` PR #35（`docs/empirical-150-audit.md` 與 `docs/data/empirical-150-summary.json`）補齊 **149 / 150 倉（2,980 筆 PR）** 實測數據、8 大生態系分層表與 `review.user: null`／`POST /graphql -i` 配額標頭發現，同時保留 25-repo 欄位作為對照基準不覆寫；三件式 Harness 文章亦明列離線合成基準之驗證界線。
+   - 依全站 SEO／AIEO 規範維持公開可索引，同步更新 `work/index.html` 入口連結、`sitemap.xml` 與 `llms.txt`（各文章皆含 canonical、Open Graph 與 Schema.org `TechArticle` / `BreadcrumbList` JSON-LD）。
+
+### 28.2 排除的替代方案 (Rejected Alternatives)
+| 替代方案 | 排除原因 (Why Rejected) |
+| :--- | :--- |
+| **一併提交 `.visual-check.*` 截圖與 JSON sidecar** | 單次驗證會產生 18 個、逾 3 MB 的臨時 PNG/JSON 產物，會無謂膨脹靜態站 repo；僅保留可重現的 JSON 規格與正式交付 HTML。 |
+| **直接複製 `work/index.html` 中已過期的 Cloudflare Worker 舊敘事** | 查證 `family-health-note/TECHNICAL.md` 與 `blood-pressure-notifier/index.ts` 後確認舊 Worker 已於 2026-09-07 停用、共用 Telegram 群組於 2026-10-09 退場；新長文必須以實際原始碼為準。 |
+| **將 `archify` `meta.locale` 設為 `zh-CN`** | 會讓繁體中文架構圖混入簡體 Viewer UI 按鈕與錯置 `<html lang="zh-CN">`，不如省略並誠實揭露英文固定 UI 回退。 |
+
+---
+
+## 29. SEO / AIEO Phase 1：基礎爬蟲解鎖與舊站權重移轉（Issues #104–#108）
+
+### 29.1 問題背景
+完成 616 篇 `/flamenco/` 典藏搬遷後，全站突破 725 個公開頁面，但仍存在五大搜尋與 AI 爬蟲瓶頸：
 1. `sitemap.xml` 僅收錄 `/flamenco/` 首頁，未暴露 616 篇獨立文章網址與 `lastmod`，且 `robots.txt` 尚未明確放行新一代 AI 搜尋爬蟲（`OAI-SearchBot`、`ChatGPT-User`、`Claude-SearchBot`、`Applebot`）。
 2. `/flamenco/index.html` 為兼顧首屏效能僅靜態輸出前 30 篇，第 31–616 篇仰賴 `flamenco.js` 動態分頁，導致不執行 JavaScript 的 AI 搜尋爬蟲幾乎看不到 95% 歷史文章。
 3. 各分區頁面的 Schema.org `Person` 定義各自為政且缺少統一 `@id`、`sameAs` 與完整跨領域 `knowsAbout`，搜尋與 AI 知識圖譜難以將「前端工程師」與「佛拉明哥／拉丁音樂研究者」聚合為同一實體。
 4. 舊部落格 `flamenco-pachinko.blogspot.com` 累積近 20 年網域權重與外鏈，尚未建立跨網域 Canonical 訊號與訪客搬遷導流橋接。
 5. 靜態站點每次發布新內容需被動等待 Bing / Google 重新爬取，影響 ChatGPT Search（底層依賴 Bing）的收錄時效。
 
-### 26.2 設計決策與實作架構
+### 29.2 設計決策與實作架構
 1. **分拆式 Sitemap Index 與 RFC 9309 `robots.txt`（#104）**：
-   - 建立 `sitemap_index.xml` 指向 `sitemap-main.xml`（主站 93 頁，由 `scripts/build-blog.py` 維護部落格區塊）與 `sitemap-flamenco.xml`（由 `scripts/build-flamenco.py` 每次自動產出 `/flamenco/`、`/flamenco/archive/` 與全部 616 篇含精確 `lastmod` 之獨立網址）。
+   - 建立 `sitemap_index.xml` 指向 `sitemap-main.xml`（主站 111 頁，含 `/salsa/families/*` 與 `/work/deep-dives/*`，並由 `scripts/build-blog.py` 維護部落格區塊）與 `sitemap-flamenco.xml`（由 `scripts/build-flamenco.py` 每次自動產出 `/flamenco/`、`/flamenco/archive/` 與全部 616 篇含精確 `lastmod` 之獨立網址）。
    - 因 GitHub Pages 無法為 `sitemap.xml` 設定 HTTP 301 重定向，將原 `sitemap.xml` 升級為與 `sitemap_index.xml` 內容一致之合法 `<sitemapindex>`，確保既有 Search Console 提交不中斷且立即解鎖 616 篇文章。
    - `robots.txt` 指向 `sitemap_index.xml`，並逐一放行 `Googlebot`、`Bingbot`、`Applebot`、`OAI-SearchBot`、`ChatGPT-User`、`GPTBot`、`PerplexityBot`、`Claude-SearchBot`、`ClaudeBot`、`Google-Extended`；依 RFC 9309 規則於每組皆明確保留 `Disallow: /dance/knowledge/_template.html`。
 2. **零 JS 純靜態全目錄頁 `/flamenco/archive/`（#105）**：
@@ -694,22 +762,22 @@ life/
    - 全頁零可執行 `<script>`、檔案僅約 175.5 KB（遠低於 200 KB 上限），並於 `/flamenco/index.html` 頁首與分頁列下方、文章頁尾、`sitemap-flamenco.xml` 及 `llms.txt` 全面串聯。
 3. **全站統一 Personal Entity Graph（#106）**：
    - 新增 `scripts/person_entity.py` 作為唯一事實來源，定義 Canonical `"@id": "https://sunpochin.github.io/#person"`、已驗證之 `sameAs`（GitHub、LinkedIn、Spotify、舊 Blogger、Hashnode）與跨領域 `knowsAbout`（前端架構、TypeScript、自動化測試、Flamenco、Salsa Musicality、Brazilian Zouk、Fado、Sevdah 等）。
-   - 四大主入口頁（`/`、`/work/`、`/dance/`、`/flamenco/`）在 `@graph` 中保留完整 `Person` 節點；其餘 707 個公開文章與子頁（涵蓋 `build-blog.py`、`build-flamenco.py`、`build-glossary.py` 與靜態知識／Svetlana 頁面）採用含 `@type`、`@id`、`name`、`url` 之精簡參照，兼顧跨頁知識圖譜串聯與單頁 Google Rich Results 驗證不缺 `name` 欄位。
-   - 內建 `python3 scripts/person_entity.py --check` 自動化稽核指令，可於 1 秒內驗證全站 711 個公開 HTML 的 JSON-LD 語法與實體參照一致性。
+   - 四大主入口頁（`/`、`/work/`、`/dance/`、`/flamenco/`）在 `@graph` 中保留完整 `Person` 節點；其餘 725 個公開文章與子頁（涵蓋 `build-blog.py`、`build-flamenco.py`、`build-glossary.py`、`/salsa/families/*`、`/work/deep-dives/*` 與靜態知識／Svetlana 頁面）採用含 `@type`、`@id`、`name`、`url` 之精簡參照，兼顧跨頁知識圖譜串聯與單頁 Google Rich Results 驗證不缺 `name` 欄位。
+   - 內建 `python3 scripts/person_entity.py --check` 自動化稽核指令（略過 `_template.html`、`meta refresh` 跳轉頁與 `work/deep-dives/diagrams/` 由 Archify 產製之獨立 iframe 架構圖），可於 1 秒內驗證全站 729 個公開 HTML 的 JSON-LD 語法與實體參照一致性。
 4. **Blogger 舊站單行外部腳本橋接（#107）**：
    - `scripts/build-flamenco.py` 自動產出 `flamenco/blogger-map.json`（616 筆純 pathname → 新站網址對照表，相容 `.blogspot.tw` 等區域網域與 `?m=1` 行動版參數）與 `flamenco/blogger-bridge.js`。
    - 橋接腳本非同步讀取對照表後優先覆寫／插入 `<link rel="canonical">` 供 Googlebot WRS 辨識搬遷，並注入獨立樣式前綴之頂部搬遷橫幅；預留 `AUTO_REDIRECT` 開關、`data-auto-redirect="true"` 屬性與 `?noredirect=1` 除錯豁免參數，以及網路失敗／未知路徑安全退回 `/flamenco/`。
    - 撰寫 [`docs/blogger-migration-guide.md`](docs/blogger-migration-guide.md) 提供 30 秒一次性貼上步驟與未來純靜態 XML Canonical 升級路線。
 5. **GitHub Actions IndexNow 自動推播與驗證清單（#108）**：
    - 於根目錄建立公開網域驗證檔 `fd997637de0948b188f55f93c2aa50f6.txt`（依 IndexNow 協議刻意公開，非機密憑證）。
-   - 新增零依賴推播腳本 `scripts/submit-indexnow.py` 與 `.github/workflows/indexnow.yml`：當 `main` 分支有 `.html` 新增或修改時自動透過 `git diff` 篩出公開頁（自動略過 `_template.html`、`meta refresh` 跳轉頁與 `noindex` 頁），單次自動推播上限 100 筆（優先淺層入口頁），並以腳本內異常攔截 + `continue-on-error: true` 雙重防呆確保不阻擋部署；同時支援 `workflow_dispatch`（預設 `core` 12 個核心入口與 `dry_run` 模式）。
+   - 新增零依賴推播腳本 `scripts/submit-indexnow.py` 與 `.github/workflows/indexnow.yml`（採最小權限 `contents: read`、40 碼 commit SHA 釘選外部 Actions、`persist-credentials: false`、`timeout-minutes: 5` 與全環境變數傳參防注入）：當 `main` 分支有 `.html` 新增、修改、複製或更名（`--diff-filter=AMCR -z`）時自動透過 `git diff` 篩出公開頁（自動略過 `_template.html`、`work/deep-dives/diagrams/`、`meta refresh` 跳轉頁與 `noindex` 頁），單次自動推播上限 100 筆（優先淺層入口頁），並以腳本內異常攔截 + `continue-on-error: true` 雙重防呆確保不阻擋部署；同時支援 `workflow_dispatch`（預設 `core` 12 個核心入口與 `dry_run` 模式）。
    - 撰寫 [`docs/search-console-setup.md`](docs/search-console-setup.md) 供站長於上線後 5 分鐘完成 GSC、Bing Webmaster Tools 與 IndexNow 端對端驗證。
 
-### 26.3 排除的替代方案 (Rejected Alternatives)
+### 29.3 排除的替代方案 (Rejected Alternatives)
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
 | **把 616 篇 Flamenco 網址全部塞回單一 `sitemap.xml`** | 單檔將突破 4,300 行且 `build-blog.py` 與 `build-flamenco.py` 容易互相覆寫；拆分 `sitemap_index.xml` → `sitemap-main.xml` + `sitemap-flamenco.xml` 更利於 GSC 分區診斷與獨立自動化維護。 |
-| **在 707 篇子頁僅寫 `"author": {"@id": "..."}` 而不附 `name`** | Google Rich Results Test 針對單頁獨立檢查 `Article` / `BlogPosting` 結構化資料時，缺少 `author.name` 會產生警告；採精簡四欄位（`@type`、`@id`、`name`、`url`）可同時滿足跨頁圖譜與單頁驗證。 |
+| **在子頁僅寫 `"author": {"@id": "..."}` 而不附 `name`** | Google Rich Results Test 針對單頁獨立檢查 `Article` / `BlogPosting` 結構化資料時，缺少 `author.name` 會產生警告；採精簡四欄位（`@type`、`@id`、`name`、`url`）可同時滿足跨頁圖譜與單頁驗證。 |
 | **在 `sameAs` 臆測尚未提供的 Instagram / YouTube 個人頻道網址** | 錯誤或 404 的 `sameAs` 會污染實體圖譜可信度；現階段僅放入經 GitHub Profile 與站內實證的 5 個真實官方檔案，日後補齊新帳號時只需編輯 `scripts/person_entity.py` 單檔即可同步。 |
 | **於 repo 根目錄直接新增 616 份 `/YYYY/MM/*.html` 舊 Blogger 路徑跳轉檔** | 會大幅污染主站根目錄結構且維護成本高；先採零侵入的單行 `blogger-bridge.js` 即可完成 Canonical 與導流，並於 `docs/blogger-migration-guide.md` 保留進階靜態 XML 升級方案供日後按需評估。 |
 | **在 `.github/workflows/indexnow.yml` 內用純 Bash/jq 手拼 JSON 與路徑過濾** | Bash 處理含空白／特殊字元檔名、HTML 內容 `meta refresh` 檢查與本機 `--dry-run` 測試均較脆弱；改以零依賴 `scripts/submit-indexnow.py` 更易測試與維護。 |

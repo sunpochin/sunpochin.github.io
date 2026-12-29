@@ -37,7 +37,7 @@ done
 2. [ ] 點擊左側 **「Sitemap」**：
    - 在「新增新的 Sitemap」填入 **`sitemap_index.xml`** 並點擊 **「提交」**。
    - 重新整理後展開 `sitemap_index.xml`，確認同時抓到：
-     - `sitemap-main.xml`（主站 ~93 頁）
+     - `sitemap-main.xml`（主站 111 頁）
      - `sitemap-flamenco.xml`（Flamenco 典藏 618 頁）
    - 若原本已提交過舊的 `sitemap.xml`，由於本站已將 `sitemap.xml` 轉為向下相容之 `<sitemapindex>`，不會產生錯誤；確認 `sitemap_index.xml` 狀態為「成功」後，可選擇移除重複的舊 `sitemap.xml` 項目保持報表整潔。
 3. [ ] 使用頂部 **「網址審查（URL Inspection）」** 手動請求優先建立索引：

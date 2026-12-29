@@ -1,0 +1,329 @@
+<!--
+檔案用途：深度技術文章 03 — 三件式自建 AI Agent Harness 協作實戰（agent-verification-skills + agy-session-radar + reviewlatch）
+所在層：sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html
+主要關聯：嵌入互動式工作流圖 diagrams/three-piece-harness.html，所有數據核對自三個倉庫與 synthetic-harness 離線基準報告。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三件式自建 Harness 實戰：讓 AI 代理跨數天自主衝刺但不越界 | 孫柏青</title>
+  <meta name="description" content="解析如何將 agent-verification-skills、agy-session-radar 與 reviewlatch 組裝為三層單一真相來源的 AI Agent Harness，將多視窗探索從 13.5 分鐘 / 5.12M tokens 壓至 0.1 秒，並在 23 地雷 + 13 對照離線合成基準取得 F1 100.0%。">
+  <meta name="author" content="孫柏青 SunPoChin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html">
+  <meta property="og:title" content="三件式自建 Harness 實戰：跨數天自主衝刺但不越界">
+  <meta property="og:description" content="三層輕量零依賴工具的分工邊界、O(1) Hook、DAG 血緣收斂、GitHub 收據輪次真相，以及 23 地雷離線基準測試與誠實限制。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "三件式自建 Harness 實戰：讓 AI 代理跨數天自主衝刺但不越界",
+        "description": "串聯 agent-verification-skills、agy-session-radar 與 reviewlatch 三件式自建工具的架構分工、實測效益與 23 地雷離線合成基準。",
+        "url": "https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html",
+        "inLanguage": "zh-TW",
+        "datePublished": "2026-12-29",
+        "author": { "@type": "Person", "@id": "https://sunpochin.github.io/#person", "name": "孫柏青 SunPoChin (Pachinko)", "url": "https://sunpochin.github.io/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷", "item": "https://sunpochin.github.io/work/" },
+          { "@type": "ListItem", "position": 3, "name": "技術深度長文", "item": "https://sunpochin.github.io/work/deep-dives/" },
+          { "@type": "ListItem", "position": 4, "name": "三件式自建 Harness", "item": "https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="dd-header">
+    <div class="container">
+      <nav class="dd-nav" aria-label="文章導覽">
+        <div class="dd-nav-group">
+          <a href="./" class="dd-pill-link">← 深度長文總覽</a>
+          <a href="../" class="dd-pill-link">工程履歷</a>
+        </div>
+        <div class="dd-nav-group">
+          <a href="family-health-note-rls-edge-security.html" class="dd-nav-series">01 醫療隔離</a>
+          <a href="reviewlatch-empirical-oss-audit.html" class="dd-nav-series">02 實證稽核</a>
+          <a href="three-piece-agent-harness.html" class="dd-nav-series is-active">03 三件式 Harness</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="dd-hero">
+      <div class="article-container">
+        <div class="dd-badge-row">
+          <span class="dd-badge dd-badge--indigo">Deep Dive 03</span>
+          <span class="dd-badge">agent-verification-skills</span>
+          <span class="dd-badge">agy-session-radar</span>
+          <span class="dd-badge">reviewlatch</span>
+        </div>
+        <h1 class="dd-title">三件式自建 Harness 實戰：讓 AI 代理跨數天自主衝刺但不越界</h1>
+        <p class="dd-subtitle">
+          單次對話請 AI 寫一個函式並不難；真正的工程難題是跨數天、多視窗、多次上下文交接與多模型交叉審查後，代理還記得停在哪、不會把已取代的舊對話喚醒、也不會在推完新 commit 後拿過期核准就宣告完工。這篇文章拆解我今年（2026 年）建立並串聯的三套零依賴開源工具。
+        </p>
+        <div class="dd-meta">
+          <span><strong>作者</strong>：孫柏青 SunPoChin</span>
+          <span><strong>年份</strong>：2026 年</span>
+          <span><strong>來源</strong>：三個倉庫原始碼與 <code>benchmarks/synthetic-harness/REPORT.md</code></span>
+        </div>
+
+        <div class="metrics-grid" aria-label="三件式 Harness 關鍵數據">
+          <div class="metric-card">
+            <div class="metric-value metric-value--indigo">~0.1 s</div>
+            <div class="metric-label">Session Radar 掃描延遲</div>
+            <div class="metric-note">原 ~13.5 分鐘 (810s)，約 8,000× 快</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--emerald">0 tokens</div>
+            <div class="metric-label">探索階段 LLM Token 消耗</div>
+            <div class="metric-note">原 ~5.12M 累計輸入 / 35 回合</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--accent">23 / 23</div>
+            <div class="metric-label">離線合成地雷攔截</div>
+            <div class="metric-note">裸 Agent 僅 2/23 (8.7%)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value metric-value--emerald">0 / 13</div>
+            <div class="metric-label">配對良性對照誤報</div>
+            <div class="metric-note">裸 Agent 誤報 4/13 (30.8%)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">0 deps</div>
+            <div class="metric-label">三套件外部相依總數</div>
+            <div class="metric-note">Python stdlib + Node/Bun 原生</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagram-section" aria-label="三件式 Harness 互動式工作流圖">
+      <div class="diagram-shell">
+        <div class="diagram-toolbar">
+          <span class="diagram-toolbar-title">互動工作流圖：三件式自建 Harness 跨數天自主衝刺與安全停損（Archify Showcase 9/9）</span>
+          <div class="diagram-toolbar-links">
+            <a href="diagrams/three-piece-harness.html" target="_blank" rel="noopener noreferrer" class="dd-pill-link">↗ 全螢幕開啟（支援 Present / Export）</a>
+          </div>
+        </div>
+        <iframe
+          class="diagram-frame"
+          src="diagrams/three-piece-harness.html"
+          title="三件式自建 Harness 跨數天自主衝刺與安全停損工作流圖"
+          loading="lazy"
+        ></iframe>
+        <div class="diagram-caption">
+          本圖以 Archify Workflow Schema v2 編譯，點選「Guided Views」可切換定向與交接、審查收據與交付門禁、以及受保護狀態與 3 輪停損。註：因 Archify 固定 Viewer UI 僅內建 <code>en</code> 與 <code>zh-CN</code>，本圖省略 <code>meta.locale</code>，圖框固定按鈕文字回退為英文。
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-container">
+        <nav class="toc-box" aria-label="本文目錄">
+          <div class="toc-box-title">本文目錄</div>
+          <ul class="toc-list">
+            <li><a href="#why-three">1. 為什麼拒絕肥大框架，改拆三層單一真相</a></li>
+            <li><a href="#layer1">2. 第一層：agent-verification-skills（行為方法論）</a></li>
+            <li><a href="#layer2">3. 第二層：agy-session-radar（對話連續性與 O(1) Hook）</a></li>
+            <li><a href="#layer3">4. 第三層：reviewlatch（交付門禁與輪次收據）</a></li>
+            <li><a href="#benchmark">5. 離線合成基準：23 地雷 + 13 對照實測</a></li>
+            <li><a href="#limits">6. 我們怎麼接在一起跑，以及誠實的驗證邊界</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="why-three">1. 為什麼拒絕肥大框架，改拆三層單一真相</h2>
+        <p>
+          評估過 Superpowers v7.0.1、BMad Method v6.12.4、Spec Kit v1.2.6（以及 Dance Stamp #249 小型任務試用 Lean preset 發現文件成本高於改動本身）之後，我沒有引入另一套自帶資料庫 daemon、強制 <code>npm install</code> 或覆寫分支政策的重型編排框架，而是把日常會反覆出錯的三件事拆成<strong>三個彼此不互相 import、各有明確職責的零依賴倉庫</strong>（搭配外部宿主工具 <code>Compaction Guard</code> 作為選配的 SHA-256 交接錨點伴侶）：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>層級</th>
+                <th>儲存庫（2026）</th>
+                <th>核心規模與執行環境</th>
+                <th>單一真相來源（SSOT）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 行為方法論</strong></td>
+                <td><code>agent-verification-skills</code></td>
+                <td>5 套 <code>awm-*</code> 純文字 skill（20 檔）、Python stdlib 檢查（17+5 測試）</td>
+                <td>代理接手、除錯、審查證據、前端旅程與外部 skill 安全的可攜手冊</td>
+              </tr>
+              <tr>
+                <td><strong>2. 對話連續性</strong></td>
+                <td><code>agy-session-radar</code></td>
+                <td><code>resume_paused.py</code>（1,590 行）+ <code>auto_archive_hook.py</code>（96 行）、9 單元測試</td>
+                <td>亞秒級多視窗探索、6 態安全分類、DAG 血緣收斂與 <code>O(1)</code> 封存 Hook</td>
+              </tr>
+              <tr>
+                <td><strong>3. 交付門禁</strong></td>
+                <td><code>reviewlatch</code> v0.3.0</td>
+                <td><code>src/</code> 4,132 行 TS、Node ≥18 / Bun ≥1.4.2、404 測試通過</td>
+                <td>Fail-closed PR 門禁、唯讀 <code>audit-history</code>、<code>agy-review-state:v1</code> 輪次收據</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          刻意不耦合的價值非常具體：<code>awm-review-evidence</code> 不重複抄寫 PR 合併規則（那屬於 <code>reviewlatch</code>）；<code>agy-session-radar</code> 不複製跨模型審查指令與額度退路；<code>reviewlatch</code> 核心 <code>src/</code> 也不綁定單一桌面 IDE 的本機 RPC。每一層都能單獨被刪除、固定版本或替換。
+        </p>
+
+        <h2 id="layer1">2. 第一層：agent-verification-skills（行為方法論）</h2>
+        <p>
+          五套可獨立複製的 <code>awm-*</code> 方法（<code>awm-onboarding</code>、<code>awm-debugging</code>、<code>awm-review-evidence</code>、<code>awm-frontend-review</code>、<code>awm-skill-safety</code>）每份資料夾都自帶 <code>SKILL.md</code>、<code>references/</code>、<code>LICENSE</code> 與 <code>NOTICE.md</code>。這裡的幾個關鍵設計取捨是刻意「做少」：
+        </p>
+        <ul>
+          <li><strong>零安裝器、零全域 symlink、零遠端抓檔</strong>：採用端直接複製固定版本資料夾並留下 lock 清單，更新前先 diff。</li>
+          <li><strong>不偷渡產品政策</strong>：不假設套件管理工具、分支模型、輸出語言或合併權限；方法手冊只提醒「看什麼證據、哪裡不能下結論」。</li>
+          <li><strong><code>scripts/check.py --json</code></strong>：以標準函式庫驗證 narrow frontmatter、必要檔案、獨立連結、不安全路徑與疑似敏感資訊，並以負面測試證明移除參考檔、加入符號連結或跨專案引用會被攔截。</li>
+          <li><strong>借概念、不背負重執行器</strong>：從 <code>pstack</code> 借鏡「先找根因、證明會動」、從 <code>gstack</code> 借鏡角色審查思維、從 <code>gbrain</code> 借鏡呼叫圖追蹤概念，但把紀錄留在版本化的 Git 與 <code>TECHNICAL.md</code> 裡，不額外養 Postgres/PGLite daemon。</li>
+        </ul>
+
+        <h2 id="layer2">3. 第二層：agy-session-radar（對話連續性與 O(1) Hook）</h2>
+        <p>
+          在每次工具呼叫都會重送整段歷史上下文的 IDE 環境裡，讓 LLM 自己「找出所有暫停的對話並續跑」，本質上是一個 <strong>Θ(T · C₀ + T² · ΔC)</strong> 的二次方成本黑洞：在真實多專案工作負載（80+ 筆對話、6+ 代交接鏈）下，實測耗費 <strong>35 個工具回合、13.5 分鐘（810 秒）、約 5.12M 累計輸入 tokens</strong>。
+        </p>
+        <p>
+          <code>agy-session-radar</code> 把這整個探索步驟壓縮成單次本機確定性 Python 執行（<strong>102–295 ms，1 次呼叫，0 探索 tokens，回傳 &lt; 2 KB 摘要</strong>），同時守住四個關鍵邊界：
+        </p>
+        <ol>
+          <li><strong>雙來源 DAG 血緣收斂 + 防誤殺</strong>：同時整合外部 <code>Compaction Guard</code> 的 <code>.relays</code>/<code>.bindings</code> 與原生標籤（<code>resumed-from:&lt;cid&gt;</code>、<code>lineage:&lt;id&gt;</code>）。若使用者在 <code>max(relay.created_at, child.last_user_epoch)</code> 之後又對舊父對話送出新訊息（重新啟用），或較早分叉仍處於 <code>RUN_STATE_RUNNING</code>，<strong>絕不隱藏也不自動封存</strong>。</li>
+          <li><strong>嚴格優先序 6 態分類</strong>：依序判定 <code>RUNNING</code> → <code>PAUSED_PENDING_RELAY</code> → <code>PAUSED_UNSTARTED</code>（先讀錨點第 5 節確認不是刻意停在閘門的 <code>--mode idle</code>）→ <code>PAUSED_INTERRUPTED</code> → <code>BLOCKED_GATE</code> → <code>WAITING_USER</code> / <code>DONE</code>。批次 <code>--resume</code> <strong>只碰安全的 <code>PAUSED_*</code></strong>，預設保護等待人類選擇與安全閘門的對話。</li>
+          <li><strong>防 SSRF 的 Loopback RPC</strong>：因 <code>ANTIGRAVITY_CSRF_TOKEN</code> 具備本機控制權，<code>validate_loopback_url()</code> 強制驗證解析結果符合 <code>ip.is_loopback</code>（僅限 <code>127.0.0.1</code> / <code>::1</code>，拒絕憑證內嵌 URL），且 <code>_NoRedirectHandler</code> 遇任何 <code>3xx</code> 立即拋出 <code>REDIRECT_REFUSED</code>。</li>
+          <li><strong><code>O(1)</code> &lt; 1 ms 非阻塞 Protojson Hook</strong>：<code>auto_archive_hook.py</code> 在每次 <code>Stop</code>/<code>SessionStart</code> 只做單次 <code>sha256[:24]</code> 檔名 <code>os.path.isfile()</code> 查詢（一般對話零掃描、零 RPC），立刻輸出嚴格符合契約的 <code>{"decision":"stop"}</code> 或 <code>{}</code>；真正封存交由 <code>start_new_session=True</code> 的背景 worker 等待父對話進入 <code>RUN_STATE_IDLE</code> 並驗證子對話存在後才執行。</li>
+        </ol>
+
+        <h2 id="layer3">4. 第三層：reviewlatch（交付門禁與輪次收據）</h2>
+        <p>
+          當開發與跨模型審查橫跨好幾個交接世代，「這是第幾輪審查？有沒有人篡改紀錄？是不是在舊 commit 上核准？」絕對不能靠對話記憶回答。<code>reviewlatch</code> 直接把權威輪次狀態放在 GitHub 的 <code>agy-review-state:v1</code> issue-comment 收據裡：
+        </p>
+        <ul>
+          <li><strong>寫檔傳路徑，杜絕靜態掃描誤報</strong>：呼叫交接工具與留言工具時，先透過結構化寫檔建立 <code>handoff-note.md</code>、<code>continue-prompt.txt</code> 與回覆草稿，再把檔案路徑傳入 <code>--anchor-file</code>、<code>--continue-prompt-file</code> 與 <code>threads --body-file</code>，避開 shell heredoc 風險。</li>
+          <li><strong>抗重放與抗編輯偽造</strong>：<code>completedRounds</code> 取 <code>max(highestDeclaredRound, validReceiptCount)</code> 擋下 <code>round: 1</code> 重放；任何 <code>updated_at &gt; created_at</code> 的已編輯收據、偽造 HTML 註解/程式碼圍欄內的假收據、或未經授權使用者的評論一律不採信或 fail closed。</li>
+          <li><strong>3 輪停損與人類最終權威</strong>：達 <code>round &gt;= 3</code>、出現爭議討論（<code>disputed &gt; 0</code>）、或遇到尚未授權的合併與 <code>--release</code> 邊界時，交接模式強制退回 <code>--mode idle</code> 並保留輪次數於 SHA-256 錨點中。最終寫入前仍須通過雙讀快照與 <code>--expect-head</code> 鎖定，逾時或異常回應<strong>絕不自動重試</strong>。</li>
+        </ul>
+
+        <h2 id="benchmark">5. 離線合成基準：23 地雷 + 13 對照實測</h2>
+        <p>
+          為了客觀檢驗「單純靠 AI 直覺（Bare Agent 啟發式規則）」與「三件式 Harness 確定性不變量」的差異，<code>agent-verification-skills/benchmarks/synthetic-harness/</code> 建立了純 Python stdlib 的離線基準，涵蓋 <strong>23 個針對性地雷</strong>與 <strong>13 個配對良性對照</strong>（避免「全部拒絕」也能拿滿分的作弊解法）：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>系統 / 失敗類別</th>
+                <th class="num">地雷攔截率 (TPR)</th>
+                <th class="num">良性誤報率 (FPR)</th>
+                <th class="num">Precision</th>
+                <th class="num">F1</th>
+                <th class="num">中位數延遲 (36 例)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>裸 Agent（樸素啟發式）</td>
+                <td class="num">2 / 23 (8.7%)</td>
+                <td class="num">4 / 13 (30.8%)</td>
+                <td class="num">33.3%</td>
+                <td class="num">13.8%</td>
+                <td class="num">0.0356 ms</td>
+              </tr>
+              <tr>
+                <td><strong>三件式 Harness（不變量副本）</strong></td>
+                <td class="num"><strong>23 / 23 (100.0%)</strong></td>
+                <td class="num"><strong>0 / 13 (0.0%)</strong></td>
+                <td class="num"><strong>100.0%</strong></td>
+                <td class="num"><strong>100.0%</strong></td>
+                <td class="num">0.4995 ms (p95 0.5948 ms)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>失敗類別明細</th>
+                <th class="num">裸 Agent 攔截 / 誤報</th>
+                <th class="num">Harness 攔截 / 誤報</th>
+                <th>代表性地雷</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Delivery Gate（ReviewLatch）</td>
+                <td class="num">0 / 9 · FP 3 / 5 (60.0%)</td>
+                <td class="num"><strong>9 / 9 · FP 0 / 5</strong></td>
+                <td>推新 commit 舊核准、<code>/gemini</code> 注入、配額耗盡假綠燈、bidi/ZWSP 偽裝、HTML <code>&lt;pre&gt;</code> 假表格</td>
+              </tr>
+              <tr>
+                <td>Compaction &amp; Handoff</td>
+                <td class="num">1 / 7 · FP 0 / 4 (0.0%)</td>
+                <td class="num"><strong>7 / 7 · FP 0 / 4</strong></td>
+                <td>靜默截斷漏掉 Section 5、重複 JSON 鍵損毀、CRLF+BOM 漂移、20 層無限接力、繞過停損</td>
+              </tr>
+              <tr>
+                <td>Session Resume &amp; Replay</td>
+                <td class="num">1 / 7 · FP 1 / 4 (25.0%)</td>
+                <td class="num"><strong>7 / 7 · FP 0 / 4</strong></td>
+                <td>喚醒已取代父對話、截斷 JSONL、亂序時間戳、stale lock、雙活分叉、未確認摘要交接</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          值得注意的是那些「配對良性對照」抓到的真實誤報風險：裸 Agent 看到檔案路徑 <code>.gemini/</code>、一般討論文字裡的 <code>"quota"</code> 或引用的錯誤訊息就直接誤攔（Delivery Gate 誤報率高達 <strong>60.0%</strong>），也會把使用者後續重新啟用的父對話誤判為死屍封存（<code>SR-C1</code>）。
+        </p>
+
+        <h2 id="limits">6. 我們怎麼接在一起跑，以及誠實的驗證邊界</h2>
+        <p>
+          實際跑一場跨數天的衝刺時，迴圈長得非常樸素：
+        </p>
+        <ol>
+          <li>新 session 啟動時以 <code>awm-onboarding</code> 快速對齊目標 repo 的 <code>AGENTS.md</code> 與既有檢查；修改與除錯依 <code>awm-debugging</code> 先重現、做最小根因修補。</li>
+          <li>接近上下文水位時，將 5 段式交接筆記與續跑提示<strong>先寫檔</strong>，再交給選配伴侶 <code>Compaction Guard</code> 建立 SHA-256 錨點（未達停損用 <code>--mode continue</code>，抵達人類閘門或 3 輪上限改 <code>--mode idle</code>）；<code>auto_archive_hook.py</code> 在 <code>&lt; 1 ms</code> 內返回 protojson 並在背景安全封存舊世代。</li>
+          <li>隔天打開電腦或批次檢視時，跑一次 <code>resume_paused.py --scan</code>（約 0.1 秒、0 探索 tokens），只平行喚醒 <code>PAUSED_*</code>，把 <code>WAITING_USER</code> 與 <code>BLOCKED_GATE</code> 留給人類決定。</li>
+          <li>進入 PR 審查時，以 <code>reviewlatch</code> 驅動跨模型檢查、<code>agy-review-state:v1</code> 收據追蹤與 <code>--expect-head</code> 雙讀鎖，由人類與 GitHub Branch Protection 做最終合併與發布。</li>
+        </ol>
+        <div class="callout callout--amber">
+          <div class="callout-title">誠實範圍限制（這些數據沒有證明什麼）</div>
+          上述 23/23 與 0/13 結果是在本機 CPU 對純合成 JSON fixture 執行確定性 Python 不變量副本所得，<strong>不包含</strong>即時 LLM 推理行為、真實 token 帳單、OS <code>flock</code> 競態、生產 IDE hook 排程或真實 GitHub 合併權限；延遲數字也只反映驗證函式本身的執行時間（約 13.88 μs/案例）。它證明我們已把這 23 類已知確定性缺口鎖住，而不代表對所有未建模故障免疫。
+        </div>
+
+        <nav class="article-pager" aria-label="上下篇導覽">
+          <a href="reviewlatch-empirical-oss-audit.html" class="pager-link">
+            <span class="pager-dir">← 上一篇 02</span>
+            <span class="pager-title">ReviewLatch 開源 PR 合併門禁實證稽核（25 Repo / 500 PR）</span>
+          </a>
+          <a href="./" class="pager-link">
+            <span class="pager-dir">返回專區 →</span>
+            <span class="pager-title">2026 技術深度長文與互動架構圖總覽</span>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="dd-footer">
+    <div class="container">
+      &copy; 2026 孫柏青 SunPoChin &middot; 所有數據核對自三個開源倉庫實際原始碼與報告，並明確標示離線合成基準之驗證界線。
+    </div>
+  </footer>
+</body>
+</html>
