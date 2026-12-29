@@ -25,6 +25,7 @@ on:
         default: false
         type: boolean
 
+# 最小權限原則：僅讀取 repo 檔案以執行 git diff，不需要寫入或 Pages 權限
 permissions:
   contents: read
 
@@ -35,15 +36,19 @@ concurrency:
 jobs:
   notify-indexnow:
     runs-on: ubuntu-latest
+    # 限制最長執行時間，避免外部 API 或網路異常造成 runner 長時間掛起
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        # 釘選 40 碼 commit SHA 防止 tag 遭上游異動，並關閉憑證留存降低 token 暴露面
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # 保留完整歷史，確保 multi-commit merge push 時 git diff before..after 不會失敗
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
@@ -59,7 +64,8 @@ jobs:
         run: |
           EXTRA_ARGS=()
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            EXTRA_ARGS+=(--manual-urls "${INPUT_URLS:-core}")
+            # 採用 --manual-urls=... 等號形式傳參，防止使用者輸入以 "-" 開頭時被 argparse 誤判為其他旗標
+            EXTRA_ARGS+=("--manual-urls=${INPUT_URLS:-core}")
             if [[ "$INPUT_DRY_RUN" == "true" ]]; then
               EXTRA_ARGS+=(--dry-run)
             fi

@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -27,18 +28,21 @@ SITE_HOST = "sunpochin.github.io"
 SITE_BASE = f"https://{SITE_HOST}"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 KEY_PATTERN = re.compile(r"^[0-9a-f]{32}\.txt$")
+# 驗證 Git SHA 參數格式（7~40 碼 hex 或 HEAD），避免惡意以 "-" 開頭觸發 git diff 參數注入
+GIT_REF_PATTERN = re.compile(r"^(?:[0-9a-fA-F]{7,40}|HEAD(?:~\d+)?)$")
 
 # 預設單次 push 自動推播上限：避免全站改版樣板一次更動 616 篇時瞬間洗版，同時保護推播配額
 DEFAULT_PUSH_LIMIT = 100
 MANUAL_DISPATCH_LIMIT = 1000
 
-# 永遠排除的非公開或舊跳轉路徑前綴／檔名
+# 永遠排除的非公開、舊跳轉或 iframe 嵌入專用架構圖路徑前綴／檔名
 EXCLUDED_PREFIXES = (
     "docs/",
     "scripts/",
     ".github/",
     ".agents/",
     "life/",
+    "work/deep-dives/diagrams/",
 )
 EXCLUDED_SUFFIXES = ("_template.html",)
 
@@ -93,11 +97,14 @@ def is_public_html_file(rel_path: str, repo_root: Path) -> bool:
         return False
 
     head_chunk = full_path.read_text(encoding="utf-8", errors="ignore")[:4096].lower()
-    # 排除舊路徑 meta refresh 跳轉頁與明確標記 noindex 的頁面，避免浪費爬蟲配額
+    # 排除舊路徑 meta refresh 跳轉頁與明確標記 noindex 的頁面（同時相容 name/content 任意屬性順序），避免浪費爬蟲配額
     if 'http-equiv="refresh"' in head_chunk or "http-equiv='refresh'" in head_chunk:
         return False
-    if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', head_chunk):
-        return False
+    for meta_tag in re.findall(r"<meta\b[^>]*>", head_chunk):
+        if re.search(r'name=["\']robots["\']', meta_tag) and re.search(
+            r'content=["\'][^"\']*noindex', meta_tag
+        ):
+            return False
     return True
 
 
@@ -112,22 +119,37 @@ def html_path_to_url(rel_path: str) -> str:
 
 
 def detect_changed_html_urls(before_sha: str, after_sha: str, repo_root: Path) -> list[str]:
-    """透過 git diff 偵測本次 push 新增或更新（A/M）的公開 HTML 頁面。"""
+    """透過 git diff 偵測本次 push 新增、修改、複製或更名（A/M/C/R）後的公開 HTML 頁面。"""
     zero_sha = "0" * 40
-    diff_range = (
-        [f"{before_sha}..{after_sha}"]
-        if before_sha and before_sha != zero_sha
-        else ["HEAD~1..HEAD"]
-    )
-    cmd = ["git", "-C", str(repo_root), "diff", "--name-only", "--diff-filter=AM", *diff_range]
+    if before_sha and before_sha != zero_sha:
+        if not GIT_REF_PATTERN.match(before_sha) or not GIT_REF_PATTERN.match(after_sha):
+            print(f"::warning::略過不合法的 Git SHA 參數：{before_sha}..{after_sha}")
+            return []
+        diff_range = [f"{before_sha}..{after_sha}"]
+    else:
+        diff_range = ["HEAD~1..HEAD"]
+
+    # 必須納入 R（Rename）與 C（Copy），因為 Git 預設啟用重新命名偵測，只篩 AM 會漏掉純更名的頁面新路徑；
+    # 搭配 -z 以 NUL 分隔避免含空白或非 ASCII 檔名被 core.quotepath 轉義，並以 "--" 阻斷參數注入。
+    cmd = [
+        "git",
+        "-C",
+        str(repo_root),
+        "diff",
+        "-z",
+        "--name-only",
+        "--diff-filter=AMCR",
+        *diff_range,
+        "--",
+    ]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         print(f"::warning::git diff 無法比對 ({' '.join(diff_range)})：{res.stderr.strip()}")
         return []
 
     urls: list[str] = []
-    for line in res.stdout.splitlines():
-        rel = line.strip()
+    for entry in res.stdout.split("\0"):
+        rel = entry.strip()
         if rel and is_public_html_file(rel, repo_root):
             urls.append(html_path_to_url(rel))
 
@@ -148,7 +170,11 @@ def parse_manual_urls(raw_input: str) -> list[str]:
             continue
         if token.startswith("/"):
             token = f"{SITE_BASE}{token}"
-        if not token.startswith(f"{SITE_BASE}/"):
+        elif token == SITE_BASE:
+            token = f"{SITE_BASE}/"
+        parsed = urllib.parse.urlsplit(token)
+        # 嚴格比對 https 與完整網域，避免非本站網址或異常 scheme 被誤送至 IndexNow
+        if parsed.scheme != "https" or parsed.netloc != SITE_HOST or not parsed.path.startswith("/"):
             print(f"::warning::忽略非本站網域網址：{token}")
             continue
         urls.append(token)
