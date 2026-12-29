@@ -326,6 +326,35 @@
       }
     };
 
+    // 點擊同頁學習路徑錨點時，若目標卡片正被篩選隱藏，自動重設本區篩選以免跳轉無反應
+    section._revealCardIfHidden = (targetId) => {
+      const targetCard = cards.find((c) => c.id === targetId);
+      if (!targetCard || !targetCard.classList.contains('is-hidden')) return;
+
+      activeFamily = 'all';
+      activeTags.clear();
+      activeProgressFilter = 'all';
+      if (searchInput) searchInput.value = '';
+
+      if (filterContainer) {
+        const allBtn = filterContainer.querySelector('.filter-pill[data-family="all"]');
+        filterContainer.querySelectorAll('.filter-pill').forEach((el) => {
+          const isAll = el === allBtn;
+          el.classList.toggle('is-active', isAll);
+          el.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        updateFamilyBanner(allBtn);
+      }
+      updateTagButtonsUI();
+      updateTagBanner();
+      progressButtons.forEach((b) => {
+        const isAll = b.dataset.progressFilter === 'all';
+        b.classList.toggle('is-active', isAll);
+        b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+      });
+      applyFilters(true);
+    };
+
     // 載入頁面時還原網址中的 ?family=、?tags= 與 ?q= 狀態，支援分享篩選結果與返回保留狀態
     const initParams = new URLSearchParams(window.location.search);
     const initQuery = initParams.get('q') || '';
@@ -365,6 +394,22 @@
   syncAllCards();
 
   document.addEventListener('click', (event) => {
+    const pathChip = event.target.closest('.path-chip[href^="#"]');
+    if (pathChip) {
+      const rawHash = pathChip.getAttribute('href').slice(1);
+      let targetId = rawHash;
+      try {
+        targetId = decodeURIComponent(rawHash);
+      } catch (_err) {
+        // 保留原始片段值作為回退
+      }
+      const section = pathChip.closest('[data-glossary-section]');
+      if (section && typeof section._revealCardIfHidden === 'function') {
+        section._revealCardIfHidden(targetId);
+      }
+      return;
+    }
+
     const toggleBtn = event.target.closest('.practice-toggle-btn');
     if (toggleBtn && store) {
       const card = toggleBtn.closest('.glossary-card');
@@ -425,7 +470,15 @@
     btn.setAttribute('aria-expanded', 'true');
   });
 
-  window.addEventListener('storage', () => {
+  window.addEventListener('storage', (event) => {
+    // 僅針對練舞進度相關 key 同步，避免同站其他頁面的 localStorage 寫入觸發多餘重繪
+    if (
+      store &&
+      event.key &&
+      ![store.PRACTICED_KEY, store.SAVED_KEY, store.HISTORY_KEY].includes(event.key)
+    ) {
+      return;
+    }
     syncAllCards();
     document.querySelectorAll('[data-glossary-section]').forEach((section) => {
       if (typeof section._refreshProgress === 'function') section._refreshProgress();

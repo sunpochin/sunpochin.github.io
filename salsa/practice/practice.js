@@ -13,6 +13,7 @@
       dataKey: 'partnerworkMoves',
       familyKey: 'partnerworkFamilies',
       hasTags: true,
+      icon: '🤝',
       label: 'On2 Partnerwork',
       listUrl: '../on2/partnerwork/',
     },
@@ -20,6 +21,7 @@
       dataKey: 'footworkMoves',
       familyKey: 'footworkFamilies',
       hasTags: false,
+      icon: '🦶',
       label: 'On2 Footwork',
       listUrl: '../on2/footwork/',
     },
@@ -27,6 +29,7 @@
       dataKey: 'on1FootworkMoves',
       familyKey: 'footworkFamilies',
       hasTags: false,
+      icon: '🦶',
       label: 'On1 Footwork',
       listUrl: '../on1/footwork/',
     },
@@ -41,6 +44,9 @@
     excludePracticed: false,
     onlySaved: false,
     combo: [],
+    // 記錄「當前畫面這組」抽出時的系列與模式，避免切換篩選按鈕尚未重抽時標示錯亂
+    comboSeries: 'on2-pw',
+    comboMode: 'random',
     resetArmed: false,
     resetTimer: null,
   };
@@ -195,6 +201,27 @@
     if (savedEl) savedEl.textContent = `${saved.size} 招`;
   }
 
+  function syncSeriesButtonCounts() {
+    if (!rawData) return;
+    // 依 moves.json 動態同步系列招數，日後新增 Step 30–100 無須手動改 HTML 數字
+    el.seriesGroup.querySelectorAll('[data-series]').forEach((btn) => {
+      const cfg = SERIES_CONFIG[btn.dataset.series];
+      if (!cfg) return;
+      const total = (rawData[cfg.dataKey] || []).length;
+      btn.textContent = `${cfg.icon} ${cfg.label} (${total})`;
+    });
+  }
+
+  function updateTagPillsUI() {
+    // 原地更新標籤按鈕狀態而非重建整個容器，保留鍵盤操作焦點
+    el.tagGroup.querySelectorAll('[data-tag]').forEach((btn) => {
+      const tid = btn.dataset.tag;
+      const active = tid === 'all' ? state.tags.size === 0 : state.tags.has(tid);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   function renderFamilyAndTagPills() {
     const cfg = SERIES_CONFIG[state.series];
     const moves = getSeriesMoves(state.series);
@@ -202,9 +229,11 @@
     const counts = new Map();
     moves.forEach((m) => counts.set(m.family, (counts.get(m.family) || 0) + 1));
 
-    // 切換系列後若舊的 family 不屬於新系列，安全退回 all
+    let sanitized = false;
+    // 切換系列或網址帶入未知 family 時安全退回 all
     if (state.family !== 'all' && !counts.has(state.family)) {
       state.family = 'all';
+      sanitized = true;
     }
 
     el.familyGroup.innerHTML = '';
@@ -234,6 +263,14 @@
       const tagCounts = new Map();
       moves.forEach((m) => (m.tags || []).forEach((tid) => tagCounts.set(tid, (tagCounts.get(tid) || 0) + 1)));
 
+      // 過濾網址帶入的無效 ?tags= 參數，避免篩選池鎖死在 0 招且無任何標籤亮起
+      Array.from(state.tags).forEach((tid) => {
+        if (!tagCounts.has(tid)) {
+          state.tags.delete(tid);
+          sanitized = true;
+        }
+      });
+
       el.tagGroup.innerHTML = '';
       const allTagBtn = document.createElement('button');
       allTagBtn.type = 'button';
@@ -257,8 +294,13 @@
       });
     } else {
       el.tagField.hidden = true;
-      state.tags.clear();
+      if (state.tags.size > 0) {
+        state.tags.clear();
+        sanitized = true;
+      }
     }
+
+    if (sanitized) updateUrlParams();
   }
 
   function updatePoolHint() {
@@ -299,7 +341,7 @@
       return { moves: shuffle(pool).slice(0, targetCount), notice: '' };
     }
 
-    // Path 模式：先找篩選池內具備直接前後關係的動作鏈，讓組合作為連貫練習順序
+    // Path 模式：優先沿單條前驅→進階鏈往深處走（A → B → C），走到底才補鄰近分支或同池動作
     const poolMap = new Map(pool.map((m) => [m.id, m]));
     const seeds = shuffle(
       pool.filter((m) => (nextMap.get(m.id) || []).some((nid) => poolMap.has(nid)))
@@ -310,20 +352,32 @@
       const seed = seeds[0];
       const visited = new Set([seed.id]);
       chosen.push(seed);
-      const frontier = [seed.id];
+      // 先沿單一子節點往下延伸，避免高分支起點（如 Basic Step）只抽出同層兄弟動作
+      let cursorId = seed.id;
+      while (chosen.length < targetCount) {
+        const nextCandidates = shuffle(
+          (nextMap.get(cursorId) || []).filter((nid) => poolMap.has(nid) && !visited.has(nid))
+        );
+        if (nextCandidates.length === 0) break;
+        const pickedId = nextCandidates[0];
+        visited.add(pickedId);
+        chosen.push(poolMap.get(pickedId));
+        cursorId = pickedId;
+      }
 
-      while (chosen.length < targetCount && frontier.length > 0) {
-        const currentId = frontier.shift();
-        const nextCandidates = shuffle((nextMap.get(currentId) || []).filter((nid) => poolMap.has(nid) && !visited.has(nid)));
-        for (const nid of nextCandidates) {
+      // 若單條鏈深度不足目標招數，再從已選動作的鄰近延伸分支補齊
+      for (let i = 0; i < chosen.length && chosen.length < targetCount; i += 1) {
+        const branchCandidates = shuffle(
+          (nextMap.get(chosen[i].id) || []).filter((nid) => poolMap.has(nid) && !visited.has(nid))
+        );
+        for (const nid of branchCandidates) {
           if (chosen.length >= targetCount) break;
           visited.add(nid);
           chosen.push(poolMap.get(nid));
-          frontier.push(nid);
         }
       }
 
-      // 若同一條鏈仍不足目標數量，優先補齊同池中其他尚未選入的動作
+      // 若同一連通分支仍不足目標數量，補齊同池中其他尚未選入的動作
       if (chosen.length < targetCount) {
         const rest = shuffle(pool.filter((m) => !visited.has(m.id)));
         chosen = chosen.concat(rest.slice(0, targetCount - chosen.length));
@@ -368,6 +422,34 @@
     return row;
   }
 
+  function syncComboCardToggleUI() {
+    // 原地更新已練／收藏按鈕狀態，避免重繪整張卡片導致正在播放的 YouTube 影片被中斷或鍵盤焦點遺失
+    const practicedSet = store ? store.getPracticed() : new Set();
+    const savedSet = store ? store.getSaved() : new Set();
+
+    el.comboList.querySelectorAll('.practice-combo-card').forEach((card) => {
+      const moveId = card.dataset.moveId;
+      if (!moveId) return;
+      const isPracticed = practicedSet.has(moveId);
+      const isSaved = savedSet.has(moveId);
+      card.classList.toggle('is-practiced', isPracticed);
+
+      const pBtn = card.querySelector('[data-toggle="practiced"]');
+      if (pBtn) {
+        pBtn.classList.toggle('is-active', isPracticed);
+        pBtn.setAttribute('aria-pressed', isPracticed ? 'true' : 'false');
+        pBtn.textContent = isPracticed ? '✓ 已練' : '○ 已練';
+      }
+
+      const sBtn = card.querySelector('[data-toggle="saved"]');
+      if (sBtn) {
+        sBtn.classList.toggle('is-active', isSaved);
+        sBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+        sBtn.textContent = isSaved ? '★ 已藏' : '☆ 收藏';
+      }
+    });
+  }
+
   function renderCombo() {
     el.comboList.innerHTML = '';
     el.copyBtn.disabled = state.combo.length === 0;
@@ -378,8 +460,8 @@
       return;
     }
 
-    const cfg = SERIES_CONFIG[state.series];
-    const modeText = state.mode === 'path' ? '🧭 學習路徑遞進' : '🎲 隨機組合';
+    const cfg = SERIES_CONFIG[state.comboSeries] || SERIES_CONFIG[state.series];
+    const modeText = state.comboMode === 'path' ? '🧭 學習路徑遞進' : '🎲 隨機組合';
     el.resultHeading.textContent = `${cfg.label}・${state.combo.length} 招練習組合`;
     el.resultSubheading.textContent = `模式：${modeText}（可單獨「換這招」或直接點「▶ 觀看示範」）`;
 
@@ -387,7 +469,7 @@
     const savedSet = store ? store.getSaved() : new Set();
 
     state.combo.forEach((move, idx) => {
-      if (idx > 0 && state.mode === 'path') {
+      if (idx > 0 && state.comboMode === 'path') {
         const prev = state.combo[idx - 1];
         const connector = document.createElement('div');
         connector.className = 'practice-combo-connector';
@@ -494,10 +576,11 @@
       pBtn.setAttribute('aria-pressed', isPracticed ? 'true' : 'false');
       pBtn.textContent = isPracticed ? '✓ 已練' : '○ 已練';
       pBtn.addEventListener('click', () => {
+        if (!store) return;
         store.togglePracticed(move.id);
+        syncComboCardToggleUI();
         renderSummary();
         updatePoolHint();
-        renderCombo();
       });
       actions.appendChild(pBtn);
 
@@ -508,10 +591,11 @@
       sBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
       sBtn.textContent = isSaved ? '★ 已藏' : '☆ 收藏';
       sBtn.addEventListener('click', () => {
+        if (!store) return;
         store.toggleSaved(move.id);
+        syncComboCardToggleUI();
         renderSummary();
         updatePoolHint();
-        renderCombo();
       });
       actions.appendChild(sBtn);
 
@@ -564,7 +648,10 @@
       meta.className = 'practice-history-meta';
       const seriesLabel = (SERIES_CONFIG[entry.series] || {}).label || entry.series;
       const modeLabel = entry.mode === 'path' ? '路徑遞進' : '隨機';
-      const dateStr = entry.createdAt ? entry.createdAt.slice(5, 16).replace('T', ' ') : '';
+      const dateStr =
+        typeof entry.createdAt === 'string' && entry.createdAt
+          ? entry.createdAt.slice(5, 16).replace('T', ' ')
+          : '';
       meta.textContent = `${seriesLabel}・${modeLabel}${dateStr ? `・${dateStr}` : ''}`;
       info.appendChild(meta);
 
@@ -575,6 +662,8 @@
       loadBtn.addEventListener('click', () => {
         if (SERIES_CONFIG[entry.series]) state.series = entry.series;
         state.mode = entry.mode === 'path' ? 'path' : 'random';
+        state.comboSeries = state.series;
+        state.comboMode = state.mode;
         state.combo = moves.map((x) => x.move);
         syncControlButtons();
         renderFamilyAndTagPills();
@@ -602,6 +691,8 @@
 
     const result = pickCombo(pool, state.count, state.mode);
     state.combo = result.moves;
+    state.comboSeries = state.series;
+    state.comboMode = state.mode;
     showNotice(result.notice);
     renderCombo();
 
@@ -625,14 +716,18 @@
       return;
     }
     state.combo[slotIdx] = candidates[Math.floor(Math.random() * candidates.length)];
+    // Path 模式單招重抽後重新依拓撲深度排序，確保前後遞進關係不倒置
+    if (state.comboMode === 'path') {
+      state.combo.sort((a, b) => (depthMap.get(a.id) || 0) - (depthMap.get(b.id) || 0) || a.step - b.step);
+    }
     showNotice('');
     renderCombo();
   }
 
   function copyComboText() {
     if (state.combo.length === 0) return;
-    const cfg = SERIES_CONFIG[state.series];
-    const modeLabel = state.mode === 'path' ? '學習路徑遞進' : '隨機組合';
+    const cfg = SERIES_CONFIG[state.comboSeries] || SERIES_CONFIG[state.series];
+    const modeLabel = state.comboMode === 'path' ? '學習路徑遞進' : '隨機組合';
     const lines = [
       `Salsa 練舞抽卡（${cfg.label}・${modeLabel}）`,
       ...state.combo.map((m, idx) => `${idx + 1}. Step ${String(m.step).padStart(2, '0')} ${m.name}`),
@@ -709,7 +804,7 @@
       } else {
         state.tags.add(tid);
       }
-      renderFamilyAndTagPills();
+      updateTagPillsUI();
       updatePoolHint();
       updateUrlParams();
     });
@@ -719,6 +814,7 @@
         state.count = Number(btn.dataset.count);
         syncControlButtons();
         updateUrlParams();
+        if (rawData && getFilteredPool().length > 0) drawCombo();
       });
     });
 
@@ -727,6 +823,7 @@
         state.mode = btn.dataset.mode;
         syncControlButtons();
         updateUrlParams();
+        if (rawData && getFilteredPool().length > 0) drawCombo();
       });
     });
 
@@ -758,9 +855,9 @@
       state.resetArmed = false;
       el.resetBtn.textContent = '清除本機紀錄';
       if (store) store.clearProgress();
+      syncComboCardToggleUI();
       renderSummary();
       updatePoolHint();
-      renderCombo();
       renderHistory();
       showNotice('已清除所有本機練習與收藏紀錄。');
     });
@@ -797,10 +894,18 @@
       btn.setAttribute('aria-expanded', 'true');
     });
 
-    window.addEventListener('storage', () => {
+    window.addEventListener('storage', (event) => {
+      // 僅針對練舞進度相關 key 同步，避免其他分頁寫入無關資料時觸發重繪
+      if (
+        store &&
+        event.key &&
+        ![store.PRACTICED_KEY, store.SAVED_KEY, store.HISTORY_KEY].includes(event.key)
+      ) {
+        return;
+      }
+      syncComboCardToggleUI();
       renderSummary();
       updatePoolHint();
-      renderCombo();
       renderHistory();
     });
   }
@@ -816,6 +921,7 @@
     .then((data) => {
       rawData = data;
       buildIndexes(data);
+      syncSeriesButtonCounts();
       syncControlButtons();
       renderFamilyAndTagPills();
       renderSummary();

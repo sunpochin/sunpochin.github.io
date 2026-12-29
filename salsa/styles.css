@@ -1061,7 +1061,7 @@
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.practice-primary-btn:hover {
+.practice-primary-btn:hover:not(:disabled) {
   transform: translateY(-1px);
   opacity: 0.93;
 }
@@ -1081,8 +1081,16 @@
   transition: all 0.15s ease;
 }
 
-.practice-secondary-btn:hover {
+.practice-secondary-btn:hover:not(:disabled) {
   border-color: var(--accent-warm-border);
+}
+
+/* 覆寫按鈕自訂背景與指標樣式，讓 disabled 狀態具明確視覺回饋且不觸發 hover 位移 */
+.practice-primary-btn:disabled,
+.practice-secondary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .practice-secondary-btn.is-danger {

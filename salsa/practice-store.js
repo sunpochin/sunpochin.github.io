@@ -45,8 +45,14 @@
   }
 
   function getHistory() {
+    // 嚴格驗證 ids 與 createdAt 型別，避免本機儲存資料受損時在載入頁觸發例外
     return readArray(HISTORY_KEY).filter(
-      (entry) => entry && typeof entry === 'object' && Array.isArray(entry.ids)
+      (entry) =>
+        entry &&
+        typeof entry === 'object' &&
+        Array.isArray(entry.ids) &&
+        entry.ids.every((id) => typeof id === 'string') &&
+        (entry.createdAt === undefined || typeof entry.createdAt === 'string')
     );
   }
 
