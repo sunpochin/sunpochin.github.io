@@ -251,7 +251,7 @@
               </div>
             </div>
             <p class="layer-summary">
-              在多專案平行開窗與多代 handoff 之後，若讓 LLM 自己掃描 <code>ListConversations</code> 與 `.jsonl` 紀錄檔，會退化為 <code>O(N&sup2;)</code> 探索風暴（實測 80+ 對話需 35 回合、13.5 分鐘、~5.12M input tokens）。Session Radar 以確定性 6 態狀態機（<code>PAUSED_UNSTARTED</code> / <code>INTERRUPTED</code> / <code>PENDING_RELAY</code> / <code>WAITING_USER</code> / <code>BLOCKED_GATE</code> / <code>RUNNING|DONE</code>）與僅認 loopback（<code>127.0.0.1</code> / <code>::1</code>）且禁轉址的 RPC 精準復原安全葉節點，並在 <code>Stop</code> / <code>SessionStart</code> 以 <code>&lt; 1 ms</code> 非同步歸檔已被取代的父對話。
+              在多專案平行開窗與多代 handoff 之後，若讓 LLM 自己掃描 <code>ListConversations</code> 與 <code>.jsonl</code> 紀錄檔，會退化為 <code>O(N&sup2;)</code> 探索風暴（實測 80+ 對話需 35 回合、13.5 分鐘、~5.12M input tokens）。Session Radar 以確定性 6 態狀態機（<code>PAUSED_UNSTARTED</code> / <code>INTERRUPTED</code> / <code>PENDING_RELAY</code> / <code>WAITING_USER</code> / <code>BLOCKED_GATE</code> / <code>RUNNING|DONE</code>）與僅認 loopback（<code>127.0.0.1</code> / <code>::1</code>）且禁轉址的 RPC 精準復原安全葉節點，並在 <code>Stop</code> / <code>SessionStart</code> 以 <code>&lt; 1 ms</code> 非同步歸檔已被取代的父對話。
             </p>
             <div class="metrics-grid">
               <div class="metric-box">

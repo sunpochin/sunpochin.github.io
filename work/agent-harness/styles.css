@@ -221,9 +221,16 @@ body {
 }
 
 .btn-primary {
-  background: var(--accent-cyan);
+  /* 淺色模式採深海藍底搭配白字以達 WCAG AA 對比（> 5.9:1） */
+  background: #0369a1;
   color: #ffffff;
   border: 1px solid transparent;
+}
+
+html[data-theme="dark"] .btn-primary {
+  /* 深色模式亮青底若配白字對比僅 2.14:1，改配深底墨色以達 WCAG AAA（> 8.7:1） */
+  background: var(--accent-cyan);
+  color: #0b1120;
 }
 
 .btn-secondary {
@@ -375,7 +382,8 @@ body {
   width: 100%;
   height: 760px;
   border: 0;
-  background: #ffffff;
+  /* 跟隨當前主題底色，避免深色模式載入架構圖前出現白屏閃爍 */
+  background: var(--bg-surface);
 }
 
 .diagram-caption {
