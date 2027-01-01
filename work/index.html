@@ -20,7 +20,7 @@
   <meta property="og:title" content="孫柏青 | 資深前端工程師與作品集 (Engineering & Work)">
   <meta property="og:description" content="SunPoChin 的前端工程、系統架構與專案作品展示。專注於高效能 Web 應用、家庭照護營運系統與無依賴輕量架構。">
   <link rel="canonical" href="https://sunpochin.github.io/work/">
-  <!-- SEO／AIEO 結構化資料：資深前端工程師履歷與作品集實體描述 -->
+  <!-- SEO／AIEO 結構化資料：資深前端工程師履歷並串聯全站統一 #person 實體 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,13 +30,36 @@
         "name": "孫柏青 | 資深前端工程師與作品集",
         "url": "https://sunpochin.github.io/work/",
         "inLanguage": "zh-TW",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "孫柏青 SunPoChin",
-          "jobTitle": "Senior Frontend Engineer",
-          "url": "https://sunpochin.github.io/",
-          "knowsAbout": ["Frontend Architecture", "React", "TypeScript", "Automated Testing", "Caregiving Web Apps"]
-        }
+        "mainEntity": { "@id": "https://sunpochin.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sunpochin.github.io/#person",
+        "name": "孫柏青 SunPoChin (Pachinko)",
+        "alternateName": ["Pachinko", "SunPoChin", "孫柏青"],
+        "url": "https://sunpochin.github.io/",
+        "image": "https://sunpochin.github.io/assets/images/sunpochin-outdoor.jpg",
+        "jobTitle": "Senior Frontend Engineer & Music Culture Researcher",
+        "sameAs": [
+          "https://github.com/sunpochin",
+          "https://www.linkedin.com/in/sunpochin/",
+          "https://open.spotify.com/user/sunpochin",
+          "https://flamenco-pachinko.blogspot.com/",
+          "https://sunpochin.hashnode.dev/"
+        ],
+        "knowsAbout": [
+          "Frontend Architecture",
+          "TypeScript",
+          "React",
+          "Automated Testing",
+          "Caregiving Web Apps",
+          "Flamenco",
+          "Salsa Musicality",
+          "Bachata",
+          "Brazilian Zouk",
+          "Fado",
+          "Sevdah"
+        ]
       },
       {
         "@type": "BreadcrumbList",

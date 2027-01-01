@@ -14,6 +14,8 @@ import posixpath
 import re
 from pathlib import Path
 
+from person_entity import person_compact
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MOVES_JSON = REPO_ROOT / "salsa" / "moves.json"
 BASE_URL = "https://sunpochin.github.io"
@@ -335,6 +337,9 @@ def build_jsonld_html(title: str, description: str, page_url: str, series_label:
         "description": description,
         "url": page_url,
         "inLanguage": ["zh-TW", "en"],
+        # 透過全站統一 #person @id 標註字彙表整理者與發布者
+        "creator": person_compact(),
+        "publisher": person_compact(),
         "hasDefinedTerm": defined_terms,
     }
     return (
@@ -536,6 +541,9 @@ def build_family_page(
         "description": f"{fam_desc} 收錄 {total_count} 招示範與練習要訣，來源：Diego Rivera y Yaritza。",
         "url": page_url,
         "inLanguage": ["zh-TW", "en"],
+        # 透過全站統一 #person @id 串聯家族專頁與作者個人實體圖譜
+        "creator": person_compact(),
+        "publisher": person_compact(),
         "hasDefinedTerm": defined_terms,
     }
     breadcrumb_jsonld = {
@@ -795,14 +803,29 @@ def build_families_index_page(fw_entries: list, pw_entries: list) -> None:
             )
         return "\n".join(items)
 
-    breadcrumb_jsonld = {
+    # 以 @graph 同時宣告 CollectionPage（串聯全站 #person @id）與 BreadcrumbList，確保總覽頁符合實體圖譜稽核
+    page_jsonld = {
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{BASE_URL}/dance/"},
-            {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": f"{BASE_URL}/salsa/"},
-            {"@type": "ListItem", "position": 4, "name": "動作家族專頁", "item": page_url},
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": page_url,
+                "name": f"Salsa 動作家族專頁總覽（{total_families} 類）",
+                "description": "依動作家族專攻練習 Salsa：彙整 10 個 Footwork 家族與 3 個 Partnerwork 家族專頁，支援 On2 / On1 同頁對照。",
+                "url": page_url,
+                "inLanguage": ["zh-TW", "en"],
+                "author": person_compact(),
+                "publisher": person_compact(),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Dance 雙人舞筆記", "item": f"{BASE_URL}/dance/"},
+                    {"@type": "ListItem", "position": 3, "name": "Salsa 字彙表", "item": f"{BASE_URL}/salsa/"},
+                    {"@type": "ListItem", "position": 4, "name": "動作家族專頁", "item": page_url},
+                ],
+            },
         ],
     }
 
@@ -831,7 +854,7 @@ def build_families_index_page(fw_entries: list, pw_entries: list) -> None:
   <link rel="stylesheet" href="../styles.css">
 
   <script type="application/ld+json">
-{json.dumps(breadcrumb_jsonld, ensure_ascii=False, indent=2)}
+{json.dumps(page_jsonld, ensure_ascii=False, indent=2)}
   </script>
 </head>
 <body>
