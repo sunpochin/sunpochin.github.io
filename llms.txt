@@ -47,3 +47,7 @@
 - [三件式自建 Harness 實戰：跨數天自主衝刺但不越界](https://sunpochin.github.io/work/deep-dives/three-piece-agent-harness.html): 串聯 agent-verification-skills、agy-session-radar 與 reviewlatch，附 23 地雷 + 13 對照離線合成基準。
 - [家健錄 Family Health Note](https://sunpochin.github.io/family-health-note/): 家庭健康紀錄與血壓管理應用介紹。
 - [Care Translate](https://sunpochin.github.io/care-translate/): 照護情境翻譯工具介紹。
+
+## AI Agent Harness 參考架構 (Reference Architecture)
+- [Five-Piece Production Agent Harness 參考架構 (/work/agent-harness/)](https://sunpochin.github.io/work/agent-harness/): 結合 Compaction Guard、Antigravity Session Radar、Agent Verification Skills、ReviewLatch 與 Archify 的五件式 AI Coding Agent 可靠性閉環，含 30 秒實證掃描與驗證界線說明。
+- [Five-Piece Production Agent Harness 互動架構圖 (Trace Motion)](https://sunpochin.github.io/work/agent-harness/diagram.html): 經 Archify `deliver --quality showcase`（9/9）與無頭 Chrome `visual-check` 驗證的互動式 5 階段流程圖。

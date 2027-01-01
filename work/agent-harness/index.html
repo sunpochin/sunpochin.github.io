@@ -1,0 +1,457 @@
+<!--
+  檔案用途：Five-Piece Production Agent Harness Reference Architecture 旗艦參考架構總覽頁
+  所在層：work/agent-harness/index.html
+  主要關聯：嵌入 harness-loop.workflow.json 編譯產出之 diagram.html，並連回五個專案 GitHub Repository 與 /work/
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Five-Piece Production Agent Harness 參考架構 | 孫柏青 SunPoChin</title>
+  <meta name="description" content="結合 Compaction Guard、Antigravity Session Radar、Agent Verification Skills、ReviewLatch 與 Archify 的五件式 AI Coding Agent 生產級可靠性閉環參考架構與實測指標。">
+  <meta name="keywords" content="AI Agent Harness, Compaction Guard, Session Radar, Agent Verification Skills, ReviewLatch, Archify, PR Merge Gate, 孫柏青, SunPoChin">
+  <meta name="author" content="孫柏青 SunPoChin">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sunpochin.github.io/work/agent-harness/">
+  <meta property="og:title" content="Five-Piece Production Agent Harness 參考架構 | 孫柏青 SunPoChin">
+  <meta property="og:description" content="從長上下文接力、亞秒級中斷復原、證據鏈紀律、Fail-Closed 合併門禁到可追溯架構圖的五件式 Agent 可靠性閉環。">
+  <link rel="canonical" href="https://sunpochin.github.io/work/agent-harness/">
+
+  <!-- SEO / AIEO 結構化資料：明確標註文章主體、麵包屑與五件式開源組件關係 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Five-Piece Production Agent Harness Reference Architecture",
+        "description": "Production reliability loop combining Compaction Guard, Antigravity Session Radar, Agent Verification Skills, ReviewLatch, and Archify.",
+        "url": "https://sunpochin.github.io/work/agent-harness/",
+        "inLanguage": "zh-TW",
+        "author": {
+          "@type": "Person",
+          "@id": "https://sunpochin.github.io/#person",
+          "name": "孫柏青 SunPoChin (Pachinko)",
+          "url": "https://sunpochin.github.io/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://sunpochin.github.io/#person",
+          "name": "孫柏青 SunPoChin (Pachinko)",
+          "url": "https://sunpochin.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "工程履歷與作品集", "item": "https://sunpochin.github.io/work/" },
+          { "@type": "ListItem", "position": 3, "name": "Five-Piece Agent Harness 參考架構", "item": "https://sunpochin.github.io/work/agent-harness/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 依系統偏好在首次繪製前預先套用主題，避免深淺色閃爍 -->
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('agent-harness-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="參考架構頁面導覽">
+        <div class="nav-group">
+          <a href="../" class="nav-pill">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>返回工程履歷 (/work/)</span>
+          </a>
+          <a href="../../" class="nav-pill">首頁</a>
+        </div>
+        <div class="nav-group">
+          <a href="diagram.html" target="_blank" rel="noopener noreferrer" class="nav-pill">全螢幕互動架構圖</a>
+          <button type="button" id="theme-toggle" class="nav-pill" aria-label="切換深淺色主題">
+            <span id="theme-toggle-label">切換深淺色</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Reference Architecture &bull; 5-Stage Reliability Loop</div>
+        <h1>Five-Piece Production Agent Harness</h1>
+        <p class="hero-lead">
+          當多模型 Coding Agent 跨過長對話、平行視窗、多輪審查與 GitHub 合併關卡時，單靠 Prompt 規範會在長上下文與邊界條件下靜默失效。本參考架構將 3 套自建確定性系統與 2 套整合／貢獻的開源工具串成端對端閉環：<strong>上下文接力 → 亞秒級斷線復原 → 證據鏈紀律 → Fail-Closed 合併門禁 → 可追溯架構圖</strong>。
+        </p>
+        <div class="hero-actions">
+          <a href="#interactive-diagram" class="btn btn-primary">檢視 Trace Motion 互動架構圖</a>
+          <a href="#executive-scan" class="btn btn-secondary">30 秒核心實證數據</a>
+          <a href="diagram.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">獨立分頁開啟 diagram.html</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30 秒快速掃描卡片：讓工程主管或審查者一眼掌握五個階段的角色、實證指標與 Repo 連結 -->
+    <section id="executive-scan" class="section" aria-labelledby="scan-heading">
+      <div class="container">
+        <h2 id="scan-heading" class="section-heading">30-Second Executive Scan</h2>
+        <p class="section-sub">五個階段各守一個失敗邊界（資料全部直接取自各 Repository 實測紀錄與測試報告，明確區分自建套件與整合／貢獻之開源專案）。</p>
+
+        <div class="scan-grid">
+          <article class="scan-card">
+            <span class="scan-stage">Stage 1 &bull; Context Handoff</span>
+            <h3 class="scan-title">Compaction Guard</h3>
+            <div class="scan-metric">196.8s &rarr; 8.8s TTFT</div>
+            <p class="scan-desc">260k/300k 警戒與 SHA-256 錨點接力；實測 3,034 回合省下 16.4%（~2.9 小時）等待並消除 340 次失憶重讀。</p>
+            <a class="scan-link" href="https://github.com/Riho-He/antigravity-compaction-guard" target="_blank" rel="noopener noreferrer">Riho-He/antigravity-compaction-guard &nearr;</a>
+          </article>
+
+          <article class="scan-card">
+            <span class="scan-stage">Stage 2 &bull; Session Recovery</span>
+            <h3 class="scan-title">Session Radar</h3>
+            <div class="scan-metric">102–295 ms &bull; 0 tok</div>
+            <p class="scan-desc">確定性 6 態掃描取代 ~13.5 分鐘 / ~5.12M tokens 的多輪搜尋（~8,000&times; 加速），附 &lt;1 ms 自動歸檔 Hook。</p>
+            <a class="scan-link" href="https://github.com/sunpochin/antigravity-session-radar" target="_blank" rel="noopener noreferrer">sunpochin/antigravity-session-radar &nearr;</a>
+          </article>
+
+          <article class="scan-card">
+            <span class="scan-stage">Stage 3 &bull; Behavioral Discipline</span>
+            <h3 class="scan-title">Verification Skills</h3>
+            <div class="scan-metric">23/23 Catch &bull; 0% FP</div>
+            <p class="scan-desc">5 套零依賴 <code>awm-*</code> 證據鏈手冊；36 案例離線合成基準達 100% F1（對比裸啟發式基線 8.7% 攔截、30.8% 誤報）。</p>
+            <a class="scan-link" href="https://github.com/sunpochin/agent-verification-skills" target="_blank" rel="noopener noreferrer">sunpochin/agent-verification-skills &nearr;</a>
+          </article>
+
+          <article class="scan-card">
+            <span class="scan-stage">Stage 4 &bull; Merge Gate</span>
+            <h3 class="scan-title">ReviewLatch</h3>
+            <div class="scan-metric">374/374 &bull; 526 Tests</div>
+            <p class="scan-desc">HEAD == 審查 SHA 鎖與雙次讀取；5 輪紅藍對抗 100% 攔截（0% 誤報），已實證稽核 149 組織 2,980 筆合併 PR。</p>
+            <a class="scan-link" href="https://github.com/sunpochin/reviewlatch" target="_blank" rel="noopener noreferrer">sunpochin/reviewlatch &nearr;</a>
+          </article>
+
+          <article class="scan-card">
+            <span class="scan-stage">Stage 5 &bull; Traceable Maps</span>
+            <h3 class="scan-title">Archify</h3>
+            <div class="scan-metric">9/9 Showcase Gate</div>
+            <p class="scan-desc">Typed JSON IR 確定性編譯為可探索 HTML/SVG，支援 Trace Motion、4 解析度無頭瀏覽器驗證與 Delta Diff。</p>
+            <a class="scan-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer">tt-a1i/archify &nearr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動式 Archify 圖表嵌入區 -->
+    <section id="interactive-diagram" class="section" aria-labelledby="diagram-heading">
+      <div class="container">
+        <h2 id="diagram-heading" class="section-heading">Interactive Trace-Motion Architecture Diagram</h2>
+        <p class="section-sub">下方直接嵌入由 <code>harness-loop.workflow.json</code> 經 Archify <code>deliver --quality showcase</code> 編譯與 <code>visual-check</code> 驗證的獨立互動圖（點擊上方 <strong>Live</strong> 或 <strong>Play story</strong> 可重播 5 階段信號軌跡）。</p>
+
+        <div class="diagram-frame-wrap">
+          <div class="diagram-toolbar">
+            <div class="diagram-toolbar-title">
+              <span>Five-Piece Production Agent Harness Loop</span>
+              <span class="pill-self">schema v2 &bull; showcase 9/9</span>
+            </div>
+            <div class="diagram-toolbar-links">
+              <a href="diagram.html" target="_blank" rel="noopener noreferrer">獨立視窗開啟 diagram.html &nearr;</a>
+              <a href="harness-loop.workflow.json" target="_blank" rel="noopener noreferrer">檢視原始規格 JSON &nearr;</a>
+            </div>
+          </div>
+          <iframe
+            class="diagram-iframe"
+            src="diagram.html"
+            title="Five-Piece Production Agent Harness Loop Interactive Diagram"
+            loading="lazy"
+          ></iframe>
+          <p class="diagram-caption">
+            註：Archify 內建 Viewer 控制列目前僅原生支援 <code>en</code> 與 <code>zh-CN</code> 介面語言，為避免簡體字串混入繁體中文履歷站點，本互動圖採用英文標籤與 <code>meta.locale: "en"</code>。圖內支援主題切換、<code>PATH / MAP / LENS</code>、搜尋、節點聚焦與 PNG/SVG/WebM 匯出。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五件式分層架構細節與歸屬說明 -->
+    <section id="architecture-layers" class="section" aria-labelledby="layers-heading">
+      <div class="container">
+        <h2 id="layers-heading" class="section-heading">Five-Stage Architecture &amp; Verified Evidence</h2>
+        <p class="section-sub">每一層只對單一失敗模態負責，並透過檔案鎖、SHA-256 雜湊或 GitHub Commit OID 銜接下一層。</p>
+
+        <div class="layers-stack">
+          <!-- Stage 1 -->
+          <article class="layer-card">
+            <div class="layer-header">
+              <div>
+                <h3 class="layer-title">1. Compaction Guard &mdash; Durable Context Handoff</h3>
+              </div>
+              <div class="badge-row">
+                <span class="pill-oss">External OSS Integration + Fork</span>
+                <span class="pill-self">v1.6.0 &bull; Python stdlib</span>
+              </div>
+            </div>
+            <p class="layer-summary">
+              解決長對話超過 300k–400k tokens 與 30 分鐘閒置 KV-Cache 過期後的「冷啟動首字延遲懸崖」與內建壓縮失憶問題。在 260k watermark / 300k cliff 時觸發，將五段式交接筆記與工作樹修訂摘要以 <code>0700/0600</code> 權限寫入 repo 外的私有錨點庫（<code>~/.antigravity-anchors</code>），並以 SHA-256 固定接續視窗目標。
+            </p>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-value">196.77 s &rarr; 8.83 s</div>
+                <div class="metric-label">200k+ 冷快取 TTFT P90 回到 0–100k P50 速度</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">&minus;16.4% (~2.9 小時)</div>
+                <div class="metric-label">10 條 500k+ 真實對話（3,034 回合）反事實節省時間</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">340 次失憶重讀</div>
+                <div class="metric-label">取代 21 次內建壓縮（中位凍結 72.0 s）的重複讀檔</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">1.10 ms P50 / 98.25% 靜默</div>
+                <div class="metric-label">Hook P99 1.73 ms；健康上下文完全不打擾</div>
+              </div>
+            </div>
+            <div class="layer-footer">
+              <span>銜接介面：<code>~/.antigravity-anchors</code>（<code>.relays</code> / <code>.bindings</code>）</span>
+              <div class="layer-links">
+                <a href="https://github.com/Riho-He/antigravity-compaction-guard" target="_blank" rel="noopener noreferrer">上游 Repo (Riho-He) &nearr;</a>
+                <a href="https://github.com/sunpochin/antigravity-compaction-guard" target="_blank" rel="noopener noreferrer">Fork (sunpochin) &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="layer-card">
+            <div class="layer-header">
+              <div>
+                <h3 class="layer-title">2. Antigravity Session Radar &mdash; Sub-300 ms Interrupted Session Recovery</h3>
+              </div>
+              <div class="badge-row">
+                <span class="pill-self">Self-Built &bull; v0.1.0</span>
+                <span class="pill-self">Python stdlib &bull; 9/9 Unit Tests</span>
+              </div>
+            </div>
+            <p class="layer-summary">
+              在多專案平行開窗與多代 handoff 之後，若讓 LLM 自己掃描 <code>ListConversations</code> 與 <code>.jsonl</code> 紀錄檔，會退化為 <code>O(N&sup2;)</code> 探索風暴（實測 80+ 對話需 35 回合、13.5 分鐘、~5.12M input tokens）。Session Radar 以確定性 6 態狀態機（<code>PAUSED_UNSTARTED</code> / <code>INTERRUPTED</code> / <code>PENDING_RELAY</code> / <code>WAITING_USER</code> / <code>BLOCKED_GATE</code> / <code>RUNNING|DONE</code>）與僅認 loopback（<code>127.0.0.1</code> / <code>::1</code>）且禁轉址的 RPC 精準復原安全葉節點，並在 <code>Stop</code> / <code>SessionStart</code> 以 <code>&lt; 1 ms</code> 非同步歸檔已被取代的父對話。
+            </p>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-value">102–295 ms (~0.1 s)</div>
+                <div class="metric-label">對比 ~13.5 分鐘 LLM 探索，提速約 8,000&times;</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">0 探索 Tokens</div>
+                <div class="metric-label">從 ~5.12M cumulative tokens 與 35 回合降為 1 次掃描</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">&lt; 1 ms O(1) Hook</div>
+                <div class="metric-label">單檔 <code>stat</code> 檢查即時返回，背景 Worker 確認子會話後歸檔</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">2 類人工安全門保護</div>
+                <div class="metric-label"><code>WAITING_USER</code> 與 <code>BLOCKED_GATE</code> 預設禁止自動續跑</div>
+              </div>
+            </div>
+            <div class="layer-footer">
+              <span>銜接介面：<code>--cross-vendor-review</code> 轉交 ReviewLatch SSOT</span>
+              <div class="layer-links">
+                <a href="https://github.com/sunpochin/antigravity-session-radar" target="_blank" rel="noopener noreferrer">sunpochin/antigravity-session-radar &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="layer-card">
+            <div class="layer-header">
+              <div>
+                <h3 class="layer-title">3. Agent Verification Skills &mdash; Evidence-Chain Behavioral Discipline</h3>
+              </div>
+              <div class="badge-row">
+                <span class="pill-self">Self-Built &bull; 5 Portable Skills</span>
+                <span class="pill-self">22/22 Tests + check.py</span>
+              </div>
+            </div>
+            <p class="layer-summary">
+              五套獨立可複製、零專案鎖定的行為手冊（<code>awm-onboarding</code>、<code>awm-debugging</code>、<code>awm-review-evidence</code>、<code>awm-frontend-review</code>、<code>awm-skill-safety</code>），規範 Agent 在動手前先定位入口與既有檢查、除錯時不准弱化斷言、審查與交接必須綁定實際 source revision，並在導入外部技能前檢查側寫與邊界。倉庫內的 <code>synthetic-harness</code> 則以純 Python 確定性模型驗證跨層不變量。
+            </p>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-value">23/23 (100.0%) Catch</div>
+                <div class="metric-label">對比 Bare Agent 啟發式基線 2/23 (8.7%)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">0/13 (0.0%) FP</div>
+                <div class="metric-label">對比 Bare Agent 4/13 (30.8%) 誤殺，F1 從 13.8% 升至 100%</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">0.4995 ms 中位延遲</div>
+                <div class="metric-label">離線確定性驗證器套件（13.88 &mu;s/case，純本地 CPU）</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">5 套獨立 Skill</div>
+                <div class="metric-label">遵循 Agent Skills 規範，無外部套件相依</div>
+              </div>
+            </div>
+            <div class="layer-footer">
+              <span>銜接介面：產出綁定 exact SHA 的驗證證據鏈交給 ReviewLatch</span>
+              <div class="layer-links">
+                <a href="https://github.com/sunpochin/agent-verification-skills" target="_blank" rel="noopener noreferrer">sunpochin/agent-verification-skills &nearr;</a>
+                <a href="https://github.com/sunpochin/agent-verification-skills/tree/main/benchmarks/synthetic-harness" target="_blank" rel="noopener noreferrer">Synthetic Benchmark &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="layer-card">
+            <div class="layer-header">
+              <div>
+                <h3 class="layer-title">4. ReviewLatch &mdash; Fail-Closed Multi-Model Merge Gate</h3>
+              </div>
+              <div class="badge-row">
+                <span class="pill-self">Self-Built &bull; npm v0.3.0</span>
+                <span class="pill-self">526 Pass / 14 Files</span>
+              </div>
+            </div>
+            <p class="layer-summary">
+              不取代 GitHub Branch Protection，而是補上跨模型 AI 開發的最後一哩決定論鎖扣：強制 <code>HEAD == reviewed commit SHA</code>、攔截未解決 Review Threads、檢查 pinned GitHub App ID、封鎖相依分支、合併前執行雙次讀取並附帶 <code>--expect-head</code>。純決策核心、GitHub 讀取與寫入操作嚴格分離，並具備多語言 CLI（<code>en</code> / <code>zh</code> / <code>id</code> / <code>ja</code> / <code>ko</code> / <code>es</code>）與 <code>handoff-plan</code> 整合。
+            </p>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-value">149/150 組織 (2,980 PR)</div>
+                <div class="metric-label">8 生態系唯讀實證：僅 12.1% 乾淨，57.7% 含人類審查/討論缺口</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">42.3% (126/298)</div>
+                <div class="metric-label">帶未解對話合併的 PR 中，早已拿到 HEAD 正式 <code>APPROVED</code></div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">374/374 對抗基準</div>
+                <div class="metric-label">5 輪紅藍對抗 100% 攔截、0% 誤報（含 5 種 bot parser 邊界）</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">526 Pass / 0 Fail</div>
+                <div class="metric-label">14 測試檔、3,145 assertions，零執行期相依套件</div>
+              </div>
+            </div>
+            <div class="layer-footer">
+              <span>銜接介面：<code>reviewlatch status / gate / merge --expect-head</code></span>
+              <div class="layer-links">
+                <a href="https://github.com/sunpochin/reviewlatch" target="_blank" rel="noopener noreferrer">sunpochin/reviewlatch &nearr;</a>
+                <a href="https://github.com/sunpochin/reviewlatch/blob/main/docs/empirical-150-audit.md" target="_blank" rel="noopener noreferrer">150-Repo 實證報告 &nearr;</a>
+                <a href="https://github.com/sunpochin/reviewlatch/blob/main/docs/adversarial-benchmark.md" target="_blank" rel="noopener noreferrer">紅藍對抗報告 &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="layer-card">
+            <div class="layer-header">
+              <div>
+                <h3 class="layer-title">5. Archify &mdash; Traceable Architecture Visualization &amp; Delta Diff</h3>
+              </div>
+              <div class="badge-row">
+                <span class="pill-oss">Open-Source Integration + Fork</span>
+                <span class="pill-self">v2.17.0-dev.1 &bull; Node.js</span>
+              </div>
+            </div>
+            <p class="layer-summary">
+              由 Typed JSON IR（非手寫飄移座標）確定性編譯為單檔可探索 HTML/SVG，覆蓋 5 種圖表語義（<code>architecture</code> / <code>workflow</code> / <code>sequence</code> / <code>dataflow</code> / <code>lifecycle</code>）。本頁上方互動圖即通過 <code>validate --quality showcase</code>（9 項圖論／間距檢查 0 錯誤）、<code>deliver</code>（紀錄 spec 與 HTML 的 SHA-256 雜湊）與無頭 Chrome <code>visual-check</code>（1440&times;900 至 2048&times;1320 雙主題零溢位），亦支援 PR 審查前的 Before / Delta / After 架構差異比較。
+            </p>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-value">9/9 Showcase Gate</div>
+                <div class="metric-label">本頁圖表通過正交箭頭、標籤間距、交叉與節奏全部 9 項檢查</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">4 視口 &times; 2 主題</div>
+                <div class="metric-label">1440&times;900 / 1600&times;1000 / 1920&times;1080 / 2048&times;1320 實測通過</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">SHA-256 交付收據</div>
+                <div class="metric-label">雙向綁定規格 JSON 與輸出 HTML，失敗不覆蓋舊產物</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value">Compare Delta Diff</div>
+                <div class="metric-label">審查架構 PR 時明確比對新增、移除、移動與改道邊線</div>
+              </div>
+            </div>
+            <div class="layer-footer">
+              <span>本頁產物收據：<code>harness-loop.workflow.json</code> &rarr; <code>diagram.html</code></span>
+              <div class="layer-links">
+                <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer">上游 Repo (tt-a1i/archify) &nearr;</a>
+                <a href="https://github.com/sunpochin/archify" target="_blank" rel="noopener noreferrer">Fork (sunpochin/archify) &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 誠實驗證界線 -->
+    <section class="section" aria-labelledby="bounds-heading">
+      <div class="container">
+        <div class="bounds-box">
+          <h2 id="bounds-heading">Verification Boundaries &amp; Attribution Honesty</h2>
+          <ul>
+            <li><strong>權屬明確區分：</strong><code>antigravity-session-radar</code>、<code>agent-verification-skills</code> 與 <code>reviewlatch</code> 為本人（<code>sunpochin</code>）自建專案；<code>antigravity-compaction-guard</code>（<code>Riho-He</code>）與 <code>archify</code>（<code>tt-a1i</code>）為本人整合使用並維護 Fork 之第三方開源專案。</li>
+            <li><strong>基準測試邊界：</strong><code>Compaction Guard</code> 的 3,034 回合節省比例為歷史日誌反事實重播；<code>AVS synthetic-harness</code>（23/23）衡量純本地確定性規則，不代表真實 LLM 在線推論表現；<code>ReviewLatch</code> 的 149 組織 2,980 筆 PR 稽核採嚴格基準模式（未載入各專案私有 <code>reviewlatch.json</code>），無法單靠公開 API 區分團隊有意直推與意外繞過。</li>
+            <li><strong>伺服器端最終權威：</strong>所有客戶端／Agent Harness 門禁皆為合作式安全護欄；GitHub Branch Protection / Rulesets 仍為伺服器端唯一強制授權邊界。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> 孫柏青 SunPoChin &bull; <a href="../">Engineering Portfolio (/work/)</a> &bull; <a href="https://github.com/sunpochin" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // 提供深淺色手動切換與年份更新；僅調整 DOM 屬性與 localStorage，不影響圖表內部狀態
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const toggleBtn = document.getElementById('theme-toggle');
+      const labelEl = document.getElementById('theme-toggle-label');
+      const updateLabel = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (labelEl) labelEl.textContent = isDark ? '切換淺色模式' : '切換深色模式';
+      };
+      updateLabel();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('agent-harness-theme', next);
+          } catch (_) {}
+          updateLabel();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

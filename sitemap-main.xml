@@ -288,6 +288,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- AGENT_HARNESS_SITEMAP_START -->
+  <url>
+    <loc>https://sunpochin.github.io/work/agent-harness/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://sunpochin.github.io/work/agent-harness/diagram.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <!-- AGENT_HARNESS_SITEMAP_END -->
   <url>
     <loc>https://sunpochin.github.io/family-health-note/</loc>
     <lastmod>2026-10-14</lastmod>
